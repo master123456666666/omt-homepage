@@ -1,69 +1,97 @@
 {
  "hero": [
   {
-   "sp": "look-hero1-sp.jpg",
-   "url": "/categories/7077795",
-   "label": "OLD ORDER",
-   "title": "Turbo 2000",
-   "sub": "Snow Black ／ Glacier White",
+   "pc": "aw-hero1-pc.jpg",
+   "sp": "aw-hero1-sp.jpg",
+   "url": "/categories/7824873",
+   "label": "OLD ORDER — 2026 A/W",
+   "title": "Free",
+   "sub": "Core Black ／ Titan Silver ／ Cloud Beige",
    "more": {
     "ja": "商品を見る",
     "en": "SHOP NOW"
-   },
-   "pcat": "7077795",
-   "pc": "look-hero1-pc.jpg"
+   }
   },
   {
-   "sp": "look-hero2-sp.jpg",
-   "url": "/categories/6372098",
-   "label": "Ocai",
-   "title": "X-Runner",
-   "sub": {
-    "ja": "Moon Grey ／ Snowy White ほか全4色展開",
-    "en": "Moon Grey / Snowy White and more — 4 colors"
-   },
+   "pc": "aw-hero2-pc.jpg",
+   "sp": "aw-hero2-sp.jpg",
+   "url": "/categories/7824805",
+   "label": "OLD ORDER — 2026 A/W",
+   "title": "Bowling",
+   "sub": "Bourbon Brown ／ Pinot Noir ／ Vanilla Champagne",
    "more": {
     "ja": "商品を見る",
     "en": "SHOP NOW"
-   },
-   "pk": "X-Runner",
-   "pcat": "6372098",
-   "pc": "look-hero2-pc.jpg"
+   }
   },
   {
-   "sp": "look-hero3-sp.jpg",
-   "url": "/categories/7270859",
-   "label": "OLD ORDER",
-   "title": "ONE WEEK",
-   "sub": "Roland Cocoa ／ Wimbledon Mint",
+   "pc": "aw-hero3-pc.jpg",
+   "sp": "aw-hero3-sp.jpg",
+   "url": "/categories/7824838",
+   "label": "OLD ORDER — 2026 A/W",
+   "title": "Soccer",
+   "sub": "Retro Silver ／ Cactus Brown",
    "more": {
     "ja": "商品を見る",
     "en": "SHOP NOW"
-   },
-   "pcat": "7270859",
-   "pc": "look-hero3-pc.jpg"
+   }
+  },
+  {
+   "pc": "aw-hero4-pc.jpg",
+   "sp": "aw-hero4-sp.jpg",
+   "url": "/categories/7824954",
+   "label": "Ocai — 2026 A/W",
+   "title": "Terrain",
+   "sub": "Foliage Green ／ Canyon Black",
+   "more": {
+    "ja": "商品を見る",
+    "en": "SHOP NOW"
+   }
   }
  ],
  "ticker": [
   {
+   "t": {
+    "ja": "2026 A/W 新作",
+    "en": "2026 A/W NEW ARRIVALS"
+   },
+   "u": "/categories/7824806"
+  },
+  {
+   "t": "Free",
+   "u": "/categories/7824873"
+  },
+  {
+   "t": "Bowling",
+   "u": "/categories/7824805"
+  },
+  {
+   "t": "Soccer",
+   "u": "/categories/7824838"
+  },
+  {
+   "t": "Lazy",
+   "u": "/categories/7725467"
+  },
+  {
+   "t": "Track",
+   "u": "/categories/7377747"
+  },
+  {
+   "t": "Ocai Terrain",
+   "u": "/categories/7824954"
+  },
+  {
+   "t": "Ocai Kwondo Shoes",
+   "u": "/categories/7824953"
+  },
+  {
+   "t": "Ocai Float",
+   "u": "/categories/7824944"
+  },
+  {
    "t": "Turbo GT",
    "u": "/categories/6372100"
-  },
-  {
-   "t": "Turbo 2000",
-   "u": "/categories/7077795"
-  },
-  {
-   "t": "ONE WEEK",
-   "u": "/categories/7270859"
-  },
-  {
-   "t": "Ocai X-Runner",
-   "u": "/categories/6372098"
-  },
-  {
-   "t": "BBiMP QBoots",
-   "u": "/categories/6372099"
   },
   {
    "t": {
@@ -71,22 +99,15 @@
     "en": "BEST SELLERS"
    },
    "u": "/categories/7346651"
-  },
-  {
-   "t": {
-    "ja": "新着",
-    "en": "NEW ARRIVALS"
-   },
-   "u": "/categories/7346655"
   }
  ],
  "nav": [
   {
    "t": {
-    "ja": "新着",
+    "ja": "新作",
     "en": "NEW"
    },
-   "u": "/categories/7346655"
+   "u": "/categories/7824806"
   },
   {
    "t": {
@@ -112,12 +133,12 @@
    "u": "/categories/6372100"
   },
   {
-   "t": "Turbo 2000",
-   "u": "/categories/7077795"
+   "t": "Free",
+   "u": "/categories/7824873"
   },
   {
-   "t": "ONE WEEK",
-   "u": "/categories/7270859"
+   "t": "Bowling",
+   "u": "/categories/7824805"
   },
   {
    "t": {
@@ -132,7 +153,7 @@
   "title": "Brands",
   "items": [
    {
-    "img": "look-brand-oo.jpg",
+    "img": "aw-brand-oo.jpg",
     "name": "OLD ORDER",
     "u": "/categories/6372097",
     "text": {
@@ -141,7 +162,7 @@
     }
    },
    {
-    "img": "look-brand-ocai.jpg",
+    "img": "aw-brand-ocai.jpg",
     "name": "Ocai",
     "u": "/categories/6372098",
     "text": {
@@ -162,6 +183,56 @@
  },
  "banners": [
   {
+   "before": 6372100,
+   "l": "aw-b-lazy-l.jpg",
+   "s": "aw-b-lazy-s.jpg",
+   "u": "/categories/7725467",
+   "label": "OLD ORDER — 2026 A/W",
+   "title": "Lazy",
+   "text": {
+    "ja": "ベルベットのような光沢の Rouge Velvet。足もとに深い赤を。",
+    "en": "Rouge Velvet — a deep red with a velvet-like sheen."
+   },
+   "more": {
+    "ja": "Lazy を見る",
+    "en": "SHOP LAZY"
+   }
+  },
+  {
+   "before": 6401864,
+   "l": "aw-b-turbos-l.jpg",
+   "s": "aw-b-turbos-s.jpg",
+   "u": "/categories/6401864",
+   "label": "OLD ORDER — 2026 A/W",
+   "title": "Turbo S",
+   "text": {
+    "ja": "Turbo S に新色 Black Cambon。黒と白のはっきりした組み合わせ。",
+    "en": "Turbo S in the new Black Cambon — a bold black-and-white mix."
+   },
+   "more": {
+    "ja": "Turbo S を見る",
+    "en": "SHOP TURBO S"
+   },
+   "pcat": "6401864"
+  },
+  {
+   "before": 6372101,
+   "l": "aw-b-tlite-l.jpg",
+   "s": "aw-b-tlite-s.jpg",
+   "u": "/categories/6372101",
+   "label": "OLD ORDER — 2026 A/W",
+   "title": "Turbo Lite",
+   "text": {
+    "ja": "薄底の Turbo Lite に新色。Brown Tales・Scarlet Echo・Slip Silver ほか。",
+    "en": "New colors for the low-profile Turbo Lite — Brown Tales, Scarlet Echo, Slip Silver and more."
+   },
+   "more": {
+    "ja": "Turbo Lite を見る",
+    "en": "SHOP TURBO LITE"
+   },
+   "pcat": "6372101"
+  },
+  {
    "before": 7077795,
    "l": "look-b-2000-l.jpg",
    "s": "look-b-2000-s.jpg",
@@ -180,14 +251,14 @@
   },
   {
    "before": 7270859,
-   "l": "look-b-oneweek-l.jpg",
-   "s": "look-b-oneweek-s.jpg",
+   "l": "aw-b-oneweek-l.jpg",
+   "s": "aw-b-oneweek-s.jpg",
    "u": "/categories/7270859",
-   "label": "OLD ORDER",
+   "label": "OLD ORDER — 2026 A/W",
    "title": "ONE WEEK",
    "text": {
-    "ja": "薄底ですっきりとしたシルエット。Wimbledon Mint・Roland Cocoa を含む全9色展開。",
-    "en": "A slim, low-profile silhouette. Nine colors including Wimbledon Mint and Roland Cocoa."
+    "ja": "ONE WEEK に新色 Cognac Brown。秋冬の装いになじむ茶色。",
+    "en": "ONE WEEK in the new Cognac Brown — an easy autumn/winter brown."
    },
    "more": {
     "ja": "ONE WEEK を見る",
@@ -196,22 +267,36 @@
    "pcat": "7270859"
   },
   {
-   "before": 6372098,
-   "l": "look-b-ocai-l.jpg",
-   "s": "look-b-ocai-s.jpg",
-   "u": "/categories/6372098",
-   "label": "Ocai",
-   "title": "X-Runner",
+   "before": 7377747,
+   "l": "aw-b-track-l.jpg",
+   "s": "aw-b-track-s.jpg",
+   "u": "/categories/7377747",
+   "label": "OLD ORDER — 2026 A/W",
+   "title": "Track",
    "text": {
-    "ja": "流れるようなラインが特徴の Ocai のランナーモデル。Moon Grey／Galaxy Silver／Snowy White／Storm Brown の全4色展開。",
-    "en": "Ocai's runner with flowing lines. Moon Grey, Galaxy Silver, Snowy White and Storm Brown."
+    "ja": "Mica White・Meteorite Black の2色。",
+    "en": "Available in Mica White and Meteorite Black."
+   },
+   "more": {
+    "ja": "Track を見る",
+    "en": "SHOP TRACK"
+   }
+  },
+  {
+   "before": 6372098,
+   "l": "aw-b-ocai-l.jpg",
+   "s": "aw-b-ocai-s.jpg",
+   "u": "/categories/6372098",
+   "label": "Ocai — 2026 A/W",
+   "title": "Ocai",
+   "text": {
+    "ja": "Kwondo Shoes・Float・Terrain・Blanc High。Ocai の新作がそろいました。",
+    "en": "Kwondo Shoes, Float, Terrain and Blanc High — new from Ocai."
    },
    "more": {
     "ja": "Ocai を見る",
     "en": "SHOP OCAI"
-   },
-   "pk": "X-Runner",
-   "pcat": "6372098"
+   }
   },
   {
    "before": 6372099,
@@ -234,9 +319,9 @@
  ],
  "rank": 7346651,
  "tabs": {
-  "all": "look-tab-all.jpg",
-  "OLDORDER": "look-tab-oo.jpg",
-  "OCAI": "look-tab-ocai.jpg",
+  "all": "aw-tab-all.jpg",
+  "OLDORDER": "aw-tab-oo.jpg",
+  "OCAI": "aw-tab-ocai.jpg",
   "BBIMP": "look-tab-bbimp.jpg"
  },
  "blocks": [
@@ -293,18 +378,18 @@
   },
   {
    "type": "feature",
-   "before": 7346655,
-   "l": "look-new-l.jpg",
-   "s": "look-new-s.jpg",
-   "u": "/categories/7346655",
+   "before": 7824806,
+   "l": "aw-new-l.jpg",
+   "s": "aw-new-s.jpg",
+   "u": "/categories/7824806",
    "label": "NEW ARRIVAL",
    "title": {
-    "ja": "新作 発売中",
-    "en": "New Arrivals — Now Available"
+    "ja": "2026 A/W 新作",
+    "en": "2026 A/W New Arrivals"
    },
    "text": {
-    "ja": "OLD ORDER・Ocai の新作18型、すべて発売中です。",
-    "en": "18 new styles from OLD ORDER and Ocai — all available now."
+    "ja": "OLD ORDER・Ocai・BBiMP の 2026 A/W 新作、発売中です。全国どこでも送料無料でお届けします。",
+    "en": "2026 A/W new arrivals from OLD ORDER, Ocai and BBiMP — now available, with free worldwide shipping."
    },
    "more": {
     "ja": "新作を見る",
@@ -313,13 +398,121 @@
   },
   {
    "type": "tiles",
-   "after": 7346655,
+   "after": 7824806,
    "title": "MODELS",
    "sub": {
     "ja": "モデルから探す",
     "en": "Shop by model"
    },
    "items": [
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/08a22fccfc600b150389fb7f42bae543.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Free",
+     "u": "/categories/7824873",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/52c1380516c72a3cce539e875b782183.jpg?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Bowling",
+     "u": "/categories/7824805",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/f4b059a566df112390a3f50766c2c2f7.jpg?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Soccer",
+     "u": "/categories/7824838",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/46d0ad55cc52eae55bd86b4161fcb2c0.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Lazy",
+     "u": "/categories/7725467",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/340e5e1a5a1edeb587b74ec980f9ea79.jpg?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Track",
+     "u": "/categories/7377747",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/eaf510759db5b66be3aa42bccfd8b1ea.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Waffle",
+     "u": "/categories/7824818",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/06b43760e9fc2bb47bfed039936ebdbb.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Cyper",
+     "u": "/categories/7824837",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/c994aa21a704182ac49f97cb358ecd85.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Canvas Deck",
+     "u": "/categories/7824871",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/a2c3827cb5eda570bce0ebcf9640b31d.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Ocai Float",
+     "u": "/categories/7824944",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/18772326d23d2c030e24916f831df93d.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Ocai Terrain",
+     "u": "/categories/7824954",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/ef2397a3a2f6f3cfce1bb173b9e30d87.jpg?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Ocai Kwondo Shoes",
+     "u": "/categories/7824953",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
+    {
+     "img": "https://baseec-img-mng.akamaized.net/images/item/origin/6c84ba2379000ea5470c2e5b03ec598e.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
+     "name": "Ocai Blanc High",
+     "u": "/categories/7824959",
+     "text": {
+      "ja": "新作",
+      "en": "NEW"
+     }
+    },
     {
      "img": "https://baseec-img-mng.akamaized.net/images/item/origin/b698fd37b6cbfd54f2e3238ba92a0046.png?imformat=generic&q=90&im=Resize,width=800,type=normal",
      "name": "Turbo GT",
@@ -377,29 +570,29 @@
    },
    "items": [
     {
-     "img": "look-wear-1.jpg",
-     "cap": "CANVAS CHAOS",
-     "u": "/categories/7506357"
+     "img": "aw-style-1.jpg",
+     "cap": "Free",
+     "u": "/categories/7824873"
     },
     {
-     "img": "look-wear-2.jpg",
-     "cap": "CANVAS CHAOS",
-     "u": "/categories/7506357"
+     "img": "aw-style-2.jpg",
+     "cap": "Bowling",
+     "u": "/categories/7824805"
     },
     {
-     "img": "look-wear-3.jpg",
-     "cap": "CANVAS CHAOS",
-     "u": "/categories/7506357"
+     "img": "aw-style-3.jpg",
+     "cap": "Lazy",
+     "u": "/categories/7725467"
     },
     {
-     "img": "look-wear-4.jpg",
-     "cap": "CANVAS CHAOS",
-     "u": "/categories/7506357"
+     "img": "aw-style-4.jpg",
+     "cap": "Free",
+     "u": "/categories/7824873"
     },
     {
-     "img": "look-wear-5.jpg",
-     "cap": "CANVAS CHAOS",
-     "u": "/categories/7506357"
+     "img": "aw-style-5.jpg",
+     "cap": "ONE WEEK",
+     "u": "/categories/7270859"
     }
    ]
   },
@@ -415,6 +608,10 @@
     "en": "Shipping"
    },
    "list": [
+    {
+     "ja": "送料は全国どこでも無料です。海外へのお届けも送料無料です。",
+     "en": "Free shipping on every order — in Japan and worldwide."
+    },
     {
      "ja": "海外倉庫より発送いたします。ご注文から2週間以内のお届けを目安としております（通常10営業日前後）。",
      "en": "Orders ship from our overseas warehouse. Please allow up to 2 weeks for delivery (usually about 10 business days)."
