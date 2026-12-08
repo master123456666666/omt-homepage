@@ -297,15 +297,14 @@
    "l": "look-new-l.jpg",
    "s": "look-new-s.jpg",
    "u": "/categories/7346655",
-   "badge": "COMING SOON",
    "label": "NEW ARRIVAL",
    "title": {
-    "ja": "新作 第1弾",
-    "en": "New Arrival Vol.01"
+    "ja": "新作 発売中",
+    "en": "New Arrivals — Now Available"
    },
    "text": {
-    "ja": "OLD ORDER・Ocai より新作18型が登場。オンライン販売は 11/16（月）20:00 スタート。",
-    "en": "18 new styles from OLD ORDER and Ocai. Online sales start Nov 16, 20:00 JST."
+    "ja": "OLD ORDER・Ocai の新作18型、すべて発売中です。",
+    "en": "18 new styles from OLD ORDER and Ocai — all available now."
    },
    "more": {
     "ja": "新作を見る",
