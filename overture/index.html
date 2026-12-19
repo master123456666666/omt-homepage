@@ -295,6 +295,16 @@
   .foot-nav a:hover{color:var(--white)}
   .copyright{margin-top:48px;text-align:center;font-family:var(--en);font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.4)}
 
+  /* ---------- IT & DIGITAL ---------- */
+  .it-lead{font-size:14px;color:var(--text-sub);line-height:2;max-width:760px;margin-bottom:44px}
+  .it-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .it-card{background:var(--white);border:1px solid var(--silver-2);border-top:3px solid var(--black);padding:36px 30px;transition:.3s}
+  .it-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(70,76,86,.14)}
+  .it-card .ic-num{font-family:var(--en);font-weight:800;font-size:11px;letter-spacing:.22em;color:var(--omt-red);margin-bottom:14px}
+  .it-card h3{font-size:17px;font-weight:900;letter-spacing:.04em;margin-bottom:4px}
+  .it-card .ic-cat{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--text-sub);margin-bottom:14px}
+  .it-card p{font-size:13px;color:var(--text-sub);line-height:1.9}
+
   /* ---------- responsive ---------- */
   @media(max-width:840px){
     nav.gnav{position:fixed;inset:64px 0 auto 0;background:var(--white);flex-direction:column;gap:0;padding:8px 0 20px;border-bottom:1px solid var(--gray-2);transform:translateY(-130%);transition:.35s;z-index:99}
@@ -303,7 +313,7 @@
     nav.gnav a::after{display:none}
     .menu-btn{display:block}
     section{padding:72px 0}
-    .brand-cards,.shop-grid{grid-template-columns:1fr}
+    .brand-cards,.shop-grid,.it-grid{grid-template-columns:1fr}
     .event-list{grid-template-columns:1fr}
     .hero-vert{display:none}
     .sec-head::before{font-size:72px;top:-38px}
@@ -421,6 +431,7 @@
       <a href="#shops">SHOPS</a>
       <a href="#data">DATA</a>
       <a href="#fitty">FITTY</a>
+      <a href="#it">IT</a>
       <a href="#events">EVENTS</a><a href="#recruit">RECRUIT</a>
       <a href="#company">COMPANY</a>
       <a href="https://omt-inc.com" target="_blank" rel="noopener">OMT GROUP</a>
@@ -691,8 +702,39 @@
           <b>TikTok</b>
           <span class="ac">@fitty.jp</span>
           <span class="met">総再生数(2026年8月開始)</span>
-          <span class="num">100<small>万回+</small></span>
+          <span class="num">150<small>万回+</small></span>
         </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IT & DIGITAL ============ -->
+<section id="it">
+  <div class="wrap">
+    <div class="sec-head fade" data-num="06">
+      <div class="en">IT &amp; DIGITAL<span>.</span></div>
+      <div class="jp">IT・アプリ開発</div>
+    </div>
+    <p class="it-lead fade">アパレルの現場とECの運営で培った知見をもとに、OverTureは自社でのIT開発を始めています。通販アプリの開発から、ECの売上を伸ばす仕組み、インフルエンサーとブランドをつなぐ仕組みづくりまで、ファッション×ITの事業を広げています。</p>
+    <div class="it-grid">
+      <div class="it-card fade">
+        <div class="ic-num">APP</div>
+        <h3>OMT STORE</h3>
+        <div class="ic-cat">グループ公式通販アプリ</div>
+        <p>OLD ORDER・ROUGE by POMME d'amour・OVERTURE・ALUDEの4ブランドをひとつのアプリに。会員証や新作カレンダー、人気ランキングも入った、OMTグループ公式の通販アプリです。2027年1月公開予定。</p>
+      </div>
+      <div class="it-card fade">
+        <div class="ic-num">EC TOOL</div>
+        <h3>FITTY SALES</h3>
+        <div class="ic-cat">EC売上支援ツール</div>
+        <p>ECサイトでの買い物を後押しする、自社開発の販売支援ツール。自社のECで実際に使いながら磨き、グループ各ブランドの店へ広げています。</p>
+      </div>
+      <div class="it-card fade">
+        <div class="ic-num">MATCHING</div>
+        <h3>インフルエンサー × ブランド</h3>
+        <div class="ic-cat">つなぐ仕組みづくり</div>
+        <p>ファッションメディア「FITTY」の運営で生まれたつながりを活かし、インフルエンサーとブランドをつなぐ仕組みづくりを進めています。SNS運用や通販の売上向上のご相談も受け付けています。</p>
       </div>
     </div>
   </div>
@@ -701,7 +743,7 @@
 <!-- ============ EVENTS ============ -->
 <section id="events"><svg class="dd o2" style="top:320px;left:5%;width:36px;color:rgba(255,255,255,.7);--rot:20deg" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M12 1 L14.6 4.4 L13.6 15 L10.4 15 L9.4 4.4 Z"/><rect fill="currentColor" x="6" y="15.4" width="12" height="2.2" rx="1.1"/><rect fill="currentColor" x="10.9" y="17.8" width="2.2" height="5.4" rx="1"/><circle fill="currentColor" cx="12" cy="24.4" r="1.5"/></svg><svg class="dd o4" style="bottom:210px;right:11%;width:30px;color:#f26daa;--rot:12deg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.9-10-9.2C.4 8.9 1.7 5 5.2 4.3 7.4 3.9 9.5 5 12 7.6 14.5 5 16.6 3.9 18.8 4.3c3.5.7 4.8 4.6 3.2 7.5C19.5 16.1 12 21 12 21z"/></svg><svg class="dd" style="top:120px;right:7%;width:30px;color:rgba(255,255,255,.8);--rot:0deg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0 C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0 Z"/></svg><svg class="dd o3" style="bottom:90px;left:4.5%;width:44px;color:rgba(255,255,255,.75);--rot:8deg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11.5" r="1" fill="currentColor"/><circle cx="15" cy="11.5" r="1" fill="currentColor"/><ellipse cx="12" cy="15.4" rx="3" ry="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="14.6" r=".9" fill="currentColor"/></svg>
   <div class="wrap">
-    <div class="sec-head fade" data-num="06">
+    <div class="sec-head fade" data-num="07">
       <div class="en">NEWS &amp; EVENTS<span>.</span></div>
       <div class="jp">ニュース・イベント</div>
     </div>
@@ -730,7 +772,7 @@
 <!-- ============ HISTORY ============ -->
 <section id="history">
   <div class="wrap">
-    <div class="sec-head fade" data-num="07">
+    <div class="sec-head fade" data-num="08">
       <div class="en">HISTORY<span>.</span></div>
       <div class="jp">沿革</div>
     </div>
@@ -751,7 +793,7 @@
 <!-- ============ RECRUIT ============ -->
 <section id="recruit"><svg class="dd o2" style="top:80px;right:9%;width:34px;color:#f26daa;--rot:12deg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.9-10-9.2C.4 8.9 1.7 5 5.2 4.3 7.4 3.9 9.5 5 12 7.6 14.5 5 16.6 3.9 18.8 4.3c3.5.7 4.8 4.6 3.2 7.5C19.5 16.1 12 21 12 21z"/></svg><svg class="dd o4" style="bottom:100px;left:4%;width:38px;color:#8a5cff;--rot:-10deg" viewBox="0 0 32 22" aria-hidden="true"><path fill="currentColor" d="M14 10 L3 3.5 C1 8 1 13 3 17.5 Z M18 10 L29 3.5 C31 8 31 13 29 17.5 Z"/><circle fill="currentColor" cx="16" cy="10.5" r="3.4"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" d="M14 13.5 L11 20 M18 13.5 L21 20"/></svg>
   <div class="wrap">
-    <div class="sec-head fade" data-num="08">
+    <div class="sec-head fade" data-num="09">
       <div class="en">RECRUIT<span>.</span></div>
       <div class="jp">採用情報</div>
     </div>
@@ -772,7 +814,7 @@
 <!-- ============ COMPANY ============ -->
 <section id="company"><svg class="dd o2" style="top:110px;right:6%;width:40px;color:#f26daa;--rot:10deg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11.5" r="1" fill="currentColor"/><circle cx="15" cy="11.5" r="1" fill="currentColor"/><ellipse cx="12" cy="15.4" rx="3" ry="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="14.6" r=".9" fill="currentColor"/></svg><svg class="dd" style="bottom:130px;left:5%;width:44px;color:#8a5cff;--rot:-12deg" viewBox="0 0 32 22" aria-hidden="true"><path fill="currentColor" d="M14 10 L3 3.5 C1 8 1 13 3 17.5 Z M18 10 L29 3.5 C31 8 31 13 29 17.5 Z"/><circle fill="currentColor" cx="16" cy="10.5" r="3.4"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" d="M14 13.5 L11 20 M18 13.5 L21 20"/></svg>
   <div class="wrap">
-    <div class="sec-head fade" data-num="09">
+    <div class="sec-head fade" data-num="10">
       <div class="en">COMPANY<span>.</span></div>
       <div class="jp">会社概要</div>
     </div>
@@ -783,7 +825,7 @@
       <tr><th>資本金</th><td>300万円</td></tr>
       <tr><th>所在地</th><td>本社: 〒550-0015 大阪府大阪市西区南堀江1-11-1 三共四ツ橋ビル9F<br>OVERTURE WEB SHOP OFFICE: 〒550-0014 大阪府大阪市西区北堀江1-14-9 AVANZA北堀江4F<br>LOVE KILLERデザイン事務所: 〒550-0015 大阪府大阪市西区南堀江1-26-27 412</td></tr>
       <tr><th>TEL</th><td>06-6536-8995(受付時間: 平日 09:00〜18:00)</td></tr>
-      <tr><th>事業内容</th><td>アパレルブランドの企画・製造・販売 / EC運営 / 直営店舗運営 / ファッションメディア「FITTY」の運営</td></tr>
+      <tr><th>事業内容</th><td>アパレルブランドの企画・製造・販売 / EC運営 / 直営店舗運営 / ファッションメディア「FITTY」の運営 / 通販アプリ・ITサービスの開発</td></tr>
       <tr><th>主要取引先</th><td>株式会社パワー・ボム / 株式会社PRESSING / 株式会社BASE / 株式会社マニアジャパン / 激ロックエンターテイメント株式会社</td></tr>
       <tr><th>お問い合わせ</th><td><a href="https://omt-inc.com/#contact" style="text-decoration:underline">お問い合わせフォーム</a></td></tr>
       <tr><th>グループ</th><td><a href="https://omt-inc.com" target="_blank" rel="noopener" style="text-decoration:underline">OMTグループ</a>(株式会社OverTure / 株式会社マニアジャパン / 合同会社tomorrow ark)</td></tr>
@@ -807,6 +849,7 @@
       <a href="#shops">SHOPS</a>
       <a href="#data">DATA</a>
       <a href="#fitty">FITTY</a>
+      <a href="#it">IT</a>
       <a href="#events">EVENTS</a><a href="#recruit">RECRUIT</a>
       <a href="#company">COMPANY</a>
       <a href="https://omt-inc.com" target="_blank" rel="noopener">OMT GROUP</a>
