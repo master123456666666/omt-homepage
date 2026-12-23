@@ -268,11 +268,12 @@ size:{ja:'サイズ',en:'SIZE',zh:'尺寸',ko:'사이즈',ar:'المقاس'},
 shopProduct:{ja:'商品を見る',en:'SHOP PRODUCT',zh:'查看商品',ko:'상품 보기',ar:'عرض المنتج'},
 mayLike:{ja:'おすすめの商品',en:'You may also like',zh:'你可能也會喜歡',ko:'추천 상품',ar:'قد يعجبك أيضًا'},
 igTitle:{ja:'Instagram',en:'Follow Us On Instagram',zh:'追蹤我們的 Instagram',ko:'Instagram 팔로우하기',ar:'تابعنا على Instagram'},
-ofIg:{en:'Follow Us On Instagram'},
-ofNew:{en:'New Arrivals'},ofBest:{en:'Best Sellers'},ofWinter:{en:'Our Winter Edits'},ofTech:{en:'About Order Tech'},ofOffline:{en:'Experience OLD ORDER Offline'},
+ofRel:{en:'You May Also Like',ja:'こちらもおすすめ',zh:'你可能也會喜歡',ko:'이런 상품은 어떠세요',ar:'قد يعجبك أيضاً'},
+ofIg:{en:'Follow Us On Instagram',ja:'Instagramをフォロー',zh:'追蹤我們的 Instagram',ko:'인스타그램 팔로우',ar:'تابعونا على إنستغرام'},
+ofNew:{en:'New Arrivals',ja:'新着アイテム',zh:'新品上市',ko:'신상품',ar:'وصل حديثاً'},ofBest:{en:'Best Sellers',ja:'人気アイテム',zh:'熱門商品',ko:'인기 상품',ar:'الأكثر رواجاً'},ofWinter:{en:'Our Winter Edits',ja:'冬のおすすめ',zh:'冬季精選',ko:'겨울 추천 아이템',ar:'مختارات الشتاء'},ofTech:{en:'About Order Tech',ja:'Order Tech について',zh:'關於 Order Tech',ko:'Order Tech 소개',ar:'عن Order Tech'},ofOffline:{en:'Experience OLD ORDER Offline',ja:'お店で OLD ORDER を体験',zh:'到門市體驗 OLD ORDER',ko:'매장에서 OLD ORDER를 만나보세요',ar:'جرّب OLD ORDER في متاجرنا'},
 ofHeroT:{en:'The ŌGOAL Series'},
-ofFreeT:{en:'Free Shipping'},ofOcai:{en:'Ocai All Items'},ofBbimp:{en:'BBIMP All Items'},ofFreeS:{ja:'全国どこでも送料無料。海外へも送料無料でお届けします。',en:'Free shipping on every order, worldwide.',zh:'全館免運費，寄送海外同樣免費。',ko:'모든 주문 무료 배송, 해외 배송도 무료입니다.',ar:'شحن مجاني لجميع الطلبات إلى جميع أنحاء العالم.'},ofHeroS:{en:'Born on the pitch, made for the street.',ja:'ピッチで生まれて、街へ。',zh:'誕生於球場，走向街頭。',ko:'피치에서 태어나 거리로.'},ofShopNow:{en:'SHOP NOW'},
-ofFtNews:{en:'NEWSLETTER'},ofFtBrand:{en:'SHOP BY BRAND'},ofFtHelp:{en:'GET HELP'},ofFtStory:{en:'OUR STORY'},
+ofFreeT:{en:'Free Shipping',ja:'送料無料',zh:'全館免運',ko:'무료 배송',ar:'شحن مجاني'},ofOcai:{en:'Ocai All Items',ja:'Ocai 全アイテム',zh:'Ocai 全部商品',ko:'Ocai 전체 상품',ar:'جميع منتجات Ocai'},ofBbimp:{en:'BBIMP All Items',ja:'BBIMP 全アイテム',zh:'BBIMP 全部商品',ko:'BBIMP 전체 상품',ar:'جميع منتجات BBIMP'},ofFreeS:{ja:'全国どこでも送料無料。海外へも送料無料でお届けします。',en:'Free shipping on every order, worldwide.',zh:'全館免運費，寄送海外同樣免費。',ko:'모든 주문 무료 배송, 해외 배송도 무료입니다.',ar:'شحن مجاني لجميع الطلبات إلى جميع أنحاء العالم.'},ofHeroS:{en:'Born on the pitch, made for the street.',ja:'ピッチで生まれて、街へ。',zh:'誕生於球場，走向街頭。',ko:'피치에서 태어나 거리로.'},ofShopNow:{en:'SHOP NOW',ja:'商品を見る',zh:'立即選購',ko:'지금 쇼핑하기',ar:'تسوّق الآن'},
+ofFtNews:{en:'NEWSLETTER',ja:'ニュースレター',zh:'電子報',ko:'뉴스레터',ar:'النشرة البريدية'},ofFtBrand:{en:'SHOP BY BRAND',ja:'ブランドから探す',zh:'依品牌選購',ko:'브랜드별 쇼핑',ar:'تسوّق حسب العلامة'},ofFtHelp:{en:'GET HELP',ja:'ヘルプ',zh:'客服與說明',ko:'고객 지원',ar:'المساعدة'},ofFtStory:{en:'OUR STORY',ja:'ストーリー',zh:'品牌故事',ko:'브랜드 스토리',ar:'قصتنا'},
 ofNewsP:{en:'Sign up to our newsletter to receive exclusive offers.',ja:'新作や再入荷のお知らせをメールでお届けします。',zh:'訂閱電子報，搶先收到新品與補貨通知。',ko:'뉴스레터를 구독하고 신상품·재입고 소식을 받아보세요.'},
 ofStory:{en:'Proudly established in 2019, OLD ORDER emerged from a deep-rooted love for street culture and skateboarding. It aims to usher in a new era in sneaker culture, harmoniously merging with skateboarding.',ja:'2019年に生まれた OLD ORDER は、ストリートカルチャーとスケートボードへの深い愛から始まりました。スケートボードと溶け合う、スニーカーの新しい時代をひらいていきます。',zh:'OLD ORDER 創立於 2019 年，源自對街頭文化與滑板的熱愛，致力於開創與滑板自然融合的球鞋新時代。',ko:'2019년에 탄생한 OLD ORDER는 스트리트 컬처와 스케이트보드에 대한 깊은 애정에서 시작되었습니다. 스케이트보드와 어우러지는 스니커즈의 새로운 시대를 열어갑니다.'},
 ofMore:{en:'Explore more',ja:'くわしく見る',zh:'了解更多',ko:'더 알아보기'},
@@ -460,6 +461,8 @@ var ig=document.createElement('section');ig.className='ofIg';ig.innerHTML='<h2 c
 if(sh)sh.parentNode.insertBefore(ig,sh.nextSibling);else host.appendChild(ig);
 if(cfg.ig!==''){fetch(ASSET+'ig.json').then(function(r){return r.json();}).then(function(d){if(!d||!d.posts||!d.posts.length)return;$('.g',ig).innerHTML=d.posts.slice(0,6).map(function(p){return '<a href="'+esc(p.link)+'" target="_blank" rel="noopener"><img src="'+esc(p.img)+'" alt="" loading="lazy"></a>';}).join('');}).catch(function(){});}
 }}
+/* 商品ページの You May Also Like も選んだ言葉に(会長 12/23) */
+(function(){var rh=$('.ofRel .ofH');if(rh)rh.textContent=T('ofRel');})();
 /* ==== 写真に乗せると2枚目(公式と同じ) ==== */
 var sizesP=fetch(ASSET+'sizes.json').then(function(r){return r.json();}).catch(function(){return null;});
 function pathOf(h){var m=String(h||'').match(/\/items\/\d+/);return m?m[0]:String(h||'');}
