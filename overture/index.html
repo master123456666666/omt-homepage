@@ -633,12 +633,12 @@
     <div class="od-charts fade">
       <div class="od-card">
         <h4>会員の年齢構成</h4>
-        <div class="od-donut" id="odDonut" style="background:conic-gradient(#c8102e 0% 3.9%, #1a1a1a 3.9% 86%, #9a9a94 86% 97.8%, #d9d9d4 97.8% 100%)"></div>
+        <div class="od-donut" id="odDonut" style="background:conic-gradient(#c8102e 0% 3.9%, #1a1a1a 3.9% 86.1%, #9a9a94 86.1% 97.9%, #d9d9d4 97.9% 100%)"></div>
         <ul class="od-legend">
           <li><i style="background:#c8102e"></i>10代<small>3.9%</small></li>
-          <li><i style="background:#1a1a1a"></i>20代<small>82.1%</small></li>
+          <li><i style="background:#1a1a1a"></i>20代<small>82.2%</small></li>
           <li><i style="background:#9a9a94"></i>30代<small>11.8%</small></li>
-          <li><i style="background:#d9d9d4"></i>40代以上<small>2.2%</small></li>
+          <li><i style="background:#d9d9d4"></i>40代以上<small>2.1%</small></li>
         </ul>
         <p class="cap">会員の8割超が20代。若い世代に選ばれています。</p>
       </div>
@@ -652,7 +652,7 @@
         <p class="cap">会員の約9割が女性。20代女性を中心に支持されています。</p>
       </div>
     </div>
-    <p class="od-note fade">※2026年12月24日時点。自社会員データより算出(年齢・性別は判明分の比率)しています。</p>
+    <p class="od-note fade">※2026年12月25日時点。自社会員データより算出(年齢・性別は判明分の比率)しています。</p>
   </div>
 </section>
 
@@ -934,7 +934,7 @@
     });
   }
   var donut = document.getElementById('odDonut');
-  var SEGS = [[3.9,'#c8102e'],[86,'#1a1a1a'],[97.8,'#9a9a94'],[100,'#d9d9d4']];
+  var SEGS = [[3.9,'#c8102e'],[86.1,'#1a1a1a'],[97.9,'#9a9a94'],[100,'#d9d9d4']];
   function paintDonut(t){
     var stops = [], prev = 0;
     for (var i = 0; i < SEGS.length; i++) {
