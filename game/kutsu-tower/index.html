@@ -983,7 +983,8 @@ function draw(){
   const gy=H-(mode==='start'?200:H<620?120:165);
   // 雲。はじめの画面だけ左から右へ流れ、はしから出たら反対から入る（遊んでいる間は止まる・会長12/29）。画面の上のはしで切れて見えないように、全体が入ってから出す
   cx.fillStyle='#fff';const ca=Math.max(0,.92-Math.max(0,skyN-6)*.1);
-  for(const[x0,y,k]of mode==='start'?[...CLOUD,[170,-405,.7]]:CLOUD){const x=mode==='start'&&!calm?(x0+70+performance.now()/1000*45)%(W+140)-70:x0,v=gy+y-cam*.6+(mode==='start'?230:0),al=Math.min(1,(v-27*k-4)/24);if(al<=0)continue;cx.globalAlpha=ca*al;cx.beginPath();for(const[a,b,c]of[[-34,4,15],[-14,-6,21],[12,-3,18],[34,5,13]]){cx.moveTo(x+a*k+c*k,v+b*k);cx.arc(x+a*k,v+b*k,c*k,0,7)}cx.rect(x-36*k,v+3*k,72*k,15*k);cx.fill()}
+  const aki=gy-415;   // はじめの画面の、題字と靴の間のあき。広い時だけ、そこにも雲を流す（会長12/29）
+  for(const[x0,y,k]of mode==='start'?[...CLOUD,[170,-405,.7],...aki>45?[[20,aki*.32-88-gy,.8],[215,aki*.72-88-gy,.6]]:[]]:CLOUD){const x=mode==='start'&&!calm?(x0+70+performance.now()/1000*45)%(W+140)-70:x0,v=gy+y-cam*.6+(mode==='start'?230:0),al=Math.min(1,(v-27*k-4)/24);if(al<=0)continue;cx.globalAlpha=ca*al;cx.beginPath();for(const[a,b,c]of[[-34,4,15],[-14,-6,21],[12,-3,18],[34,5,13]]){cx.moveTo(x+a*k+c*k,v+b*k);cx.arc(x+a*k,v+b*k,c*k,0,7)}cx.rect(x-36*k,v+3*k,72*k,15*k);cx.fill()}
   cx.globalAlpha=1;
   cx.save();cx.translate(sx,gy-cam);
   if(skyN>12){cx.fillStyle='#fff';for(const[x,y,s]of STARS)cx.fillRect(x,y*.6,s,s)}
