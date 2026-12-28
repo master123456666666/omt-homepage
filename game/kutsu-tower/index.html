@@ -65,7 +65,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #sh .tn,#shp{display:none}#sh.tana{display:none}#sh.tana.on{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:stretch;gap:10px;max-width:none}#sh.tana>*{width:auto}#sh.tana .tn{display:grid}#sh.tana #shi,#sh.tana #sho{display:none}#sh.tana #shp{display:block;grid-column:1/3;justify-self:center;height:min(44vh,360px);border-radius:4px;border:3px solid #fff}#sh.tana #shm,#sh.tana #shb{grid-column:1/3}#sh.tana #shm{font-size:16px;margin:0}#sh.tana #shx{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}#sh.tana #shs{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);color:#fff}#sh.tana #sht{background:#111;color:#fff;box-shadow:-2px 0 0 #25f4ee,2px 0 0 #fe2c55}#sh.tana #shc{grid-column:1/3}
 #zf{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:10px 18px 16px}#zf button{margin:0!important;font-size:20px}#zs{background:#ff6a2b;color:#fff}
 @media(max-height:600px){#send small{display:none}}
-#kygo{position:absolute;left:12px;top:10px;min-height:48px;padding:3px 10px 4px;background:var(--y);color:var(--ink);border-radius:6px;box-shadow:0 4px 0 #0005;font-size:16px;line-height:1.2;text-align:center;white-space:nowrap}#kygo[hidden]{display:none}#kygo small{display:block;font-size:12px}#kygo:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
+#kygo{position:absolute;left:12px;top:10px;min-height:48px;padding:3px 10px 4px;background:var(--y);color:var(--ink);border-radius:6px;box-shadow:0 4px 0 #0005;font-size:16px;line-height:1.2;text-align:center;white-space:nowrap}#kygo.sub{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;text-shadow:0 2px 0 #0005}#kygo[hidden]{display:none}#kygo small{display:block;font-size:12px}#kygo:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
 #kyou{background:#17364af2;padding:16px 22px 10px}#kyouend{background:#000a;padding:14px 22px}#kyou,#kyouend{overflow:auto;text-align:center;align-items:center}#kyou>*,#kyouend>*{flex:none;width:min(100%,330px)}#kyou [hidden],#kyouend [hidden]{display:none}
 .kyh{display:flex;justify-content:center;align-items:baseline;gap:12px;margin-top:auto}.kyh span{font-size:19px;color:var(--y)}#kyou>p{font-size:16px}.kyp span{display:inline-block}#kyou>.fine,#kyouend>.fine{font-size:14px}
 #kys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;margin:14px 0 12px;padding:10px 8px;background:#f3f1ec;border-radius:4px}#kys img{width:100%;height:32px;object-fit:contain;object-position:bottom;display:block}
@@ -179,6 +179,8 @@ const WORDS={
 'カオスを\n乗せる':["Land\nthe chaos","把混沌\n叠上去"],
 '3足積むと、カオスが来る':["Stack 3 and chaos arrives","叠上3只，混沌就来"],
 'これ、乗った。':["It stayed on.","这也叠上了。"],
+'次はLOW。両方乗せると称号':["LOW is next. Land both for a title","下次是LOW，两款都叠上可得称号"],
+'次はHIGH。両方乗せると称号':["HIGH is next. Land both for a title","下次是HIGH，两款都叠上可得称号"],
 '称号「混沌を積む」':["Title: Chaos Stacker","称号“叠起混沌”"],
 'あと1足だった':["One shoe short","就差1只"],
 '耐えた！':["It held!","撑住了！"],
@@ -488,10 +490,12 @@ function next(f){
   eng.gravity.y=count>=LV()[2]?.6:1.1;kept=false;
   const a=R2(),b=R2(),c=R2(),d=R2(),K=KAZE[kaze(count)],w=K&&(!M||M.wind)&&a<K[1]?(b<.5?-1:1)*(K[2]+c*(K[3]-K[2])):0;
   if(boxNext){boxNext=false;held={s:BOX,k:1,flip:false,wind:0}}else held={...take(),wind:w};
-  if(!testing&&!B&&!M&&!chal&&Z.nw.includes(held.s.id)){Z.nw=Z.nw.filter(i=>i!==held.s.id);saveZ()}
+  deta();
   if(held.gold)beep(1200,.25,'sine',.1);phase=d<.5?-1.57:1.57;cam0()}
+// 新しい靴が手に来たら「出た」と覚える（次に出た時も、取り置きと入れかえた時も）
+function deta(){if(!testing&&!B&&!M&&!chal&&Z.nw.includes(held.s.id)){Z.nw=Z.nw.filter(i=>i!==held.s.id);saveZ()}}
 // 1足だけ取り置き。1回落とすまでに1度だけ入れかえられる
-function keepIt(){if(mode!=='play'||!held||B||kept||(M&&!M.keep))return;kept=true;const h={s:held.s,gold:held.gold,k:held.k,flip:held.flip};Object.assign(held,stash||take());stash=h;beep(520,.08,'triangle',.08)}
+function keepIt(){if(mode!=='play'||!held||B||kept||(M&&!M.keep))return;kept=true;const h={s:held.s,gold:held.gold,k:held.k,flip:held.flip};Object.assign(held,stash||take());stash=h;deta();beep(520,.08,'triangle',.08)}
 function cam0(){camT=Math.min(0,topY()+150)}
 const swing=()=>W/2+Math.sin(phase)*(held?.s===BOX?70:100);
 const holdY=()=>topY()-150;
@@ -499,7 +503,7 @@ function drop(x=swing()){
   if(mode!=='play'||!held)return;
   if(B)bdrop(x);
   cur=make(held.s,x,holdY(),held.flip,held.k);cur.gold=held.gold;cur.wind=held.wind;cur.age=cur.calm=0;cur.hit=false;cur.x0=cur.position.x;Body.setVelocity(cur,{x:0,y:3});
-  Composite.add(eng.world,cur);shoes.push(cur);if(!B&&!M&&!testing){if(an0&1){if(shoes.length>1)oboe(2)}oboe(1);if(cur.wind)oboe(8);if(shoes.length>2&&cur.flip!==shoes[shoes.length-2].flip)oboe(4)}held=null;beep(300,.05,'triangle',.05)}
+  Composite.add(eng.world,cur);shoes.push(cur);if(!B&&!M&&!testing){if(an0&1){if(shoes.length>1)oboe(2)}oboe(1);if(cur.wind)oboe(8);}held=null;beep(300,.05,'triangle',.05)}
 // 落ちたかどうか。台より下／1つ下の靴の横まで滑り落ちた／前に積んだ靴が元の高さから落ちた。横に引っかかっても負け
 const fell=(b,i)=>!b.isStatic&&(b.position.y>25||(i>0&&b.position.y>shoes[i-1].position.y-10)||(b!==cur&&b.y0!=null&&b.position.y>b.y0+30));
 // 崩れた時に、見て分かる事実だけを言う
@@ -542,7 +546,7 @@ function step(){
         [0,7].forEach((n,i)=>setTimeout(()=>beep(660*2**((nota(Math.min(combo-1,13))+n)/12),.2,'sine',.16),i*80));
       }else{combo=0;
         // 大きく傾いてから立て直した、または端にぎりぎり乗った時だけ。1試合2回まで
-        const w=shoes[shoes.length-2],oya=w&&Math.abs(mid(cur)-mid(w))>=SW*.6;
+        const w=shoes[shoes.length-2],kasa=w?Math.min(cur.bounds.max.x,w.bounds.max.x)-Math.max(cur.bounds.min.x,w.bounds.min.x):0,oya=w&&kasa<=.4*Math.min(cur.bounds.max.x-cur.bounds.min.x,w.bounds.max.x-w.bounds.min.x);
         if(!B&&cur.age<=210&&taeN<2&&count>=tae&&!(taifu(was)&&!taifu(count))&&((cur.tilt>=.21&&Math.abs(cur.angle)<.105)||oya)){taeN++;tae=count+4;say(t('耐えた！'),cur);buzz(40);[0,7,12].forEach((n,i)=>setTimeout(()=>beep(392*2**(n/12),.16,'triangle',.16),i*70));kisu('taeta',cur)}
         else if(cur.gold||big)say(cur.gold?t('金の靴！ 2足分'):t('でかい！ 2足分'),cur)}
       // 持っている靴を全部積んだら1周。30足なら30種類で1周
@@ -573,7 +577,7 @@ function osanai(){const e=$('end');e.inert=true;setTimeout(()=>{e.inert=false},1
 const prize=c=>PRIZES.reduce((m,p)=>c>=p[0]?p[1]:m,0);
 
 // ---- ランキング ----  1回ごとの記録 {s:足数,n:名前,t:時刻} を、スマホごとに上から10件残す
-let srv=null;   // サーバーが数えた自分の順位 [{n,s,rank}]
+let srv=null,tail=null,topT=new Map;   // サーバーが数えた自分の順位 [{n,s,rank}]・100位の記録（100人に満たない時は null）・自分の記録がサーバーに届いた時刻
 let plays=[],nick='',now=null,tab='all',others=[],mine=null,saving=false,dirty=false;
 try{plays=JSON.parse(localStorage.getItem('kutsu_plays'))||[];nick=localStorage.getItem('kutsu_nick')||''}catch{}
 if(!plays.length&&best)plays=[{s:best,n:'',t:1}];   // ランキングの前の自己ベストを引きつぐ
@@ -596,10 +600,12 @@ function board(){
   else{const m=new Map;const put=(k,p)=>{const o=m.get(k);if(!o||order(p,o)<0)m.set(k,p)};
     for(const p of plays)put('me/'+name(p),p);for(const o of others)for(const p of o.p)put(o.id+'/'+name(p),p);l=[...m.values()]}
   if(now&&!l.includes(now)){if(tab==='me')l.push(now)}
-  l.sort(order);
+  // 自分の記録は、サーバーの順位と時刻に合わせる。まだ届いていない記録がある間は、手元で数える
+  const own=p=>plays.includes(p)||p===now,sv=p=>srv?.find(q=>q.s===p.s&&name(q)===name(p)),tm=p=>own(p)?topT.get(name(p)+'/'+p.s)??p.t:p.t,cmp=(a,b)=>b.s-a.s||tm(a)-tm(b);
+  l.sort(cmp);const awa=tab==='all'&&!!srv&&l.every(p=>!own(p)||sv(p));
   const isNow=p=>p===now||(tab==='all'&&now&&plays.includes(p)&&name(p)===name(now));
   const at=l.findIndex(isNow),row=(p,i,g)=>{const li=document.createElement('li'),a=document.createElement('b'),b=document.createElement('span'),c=document.createElement('b');
-    const real=tab==='all'&&others.length>=99&&i>=99?srv?.find(q=>q.s===p.s&&(q.n||'')===(p.n||''))?.rank??0:i+1;a.textContent=real?t('{0}位',real):t('100位圏外');b.textContent=name(p)+'';c.textContent=t('{0}足',p.s);li.append(a,b,c);if(isNow(p))li.className='now'+(g?' gap':'');return li};
+    const out=tab==='all'&&tail&&own(p)&&cmp(p,tail)>0,real=out?sv(p)?.rank??0:awa?(own(p)?sv(p).rank:p.r)??i+1:i+1;a.textContent=real?t('{0}位',real):t('100位圏外');b.textContent=name(p)+'';c.textContent=t('{0}足',p.s);li.append(a,b,c);if(isNow(p))li.className='now'+(g?' gap':'');return li};
   $('rank').replaceChildren(...l.slice(0,5).map((p,i)=>row(p,i)),...(at>4?[row(l[at],at,true)]:[]));
   if(!l.length){const li=document.createElement('li');li.style.display='block';li.textContent=t('まだ誰もいない');$('rank').append(li)}
   $('tabAll').setAttribute('aria-pressed',tab==='all');$('tabMe').setAttribute('aria-pressed',tab==='me')}
@@ -612,7 +618,7 @@ $('nickok').onclick=()=>{if(!nick){$('nick').focus();return}$('nick').blur();kee
 $('nick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('nickok').click()}};
 if(WEB)(async()=>{   // ウェブ版のランキング：このスマホの番号（ただの乱数）と、名前、足数だけを送る
   let id='';try{id=localStorage.getItem('kutsu_id')||'';if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('kutsu_id',id)}}catch{}
-  const take=async r=>{if(!r.ok)throw 0;const j=await r.json();srv=j.mine||null;others=j.top.filter(t=>t.i!==j.me).map(t=>({id:t.i,p:[{s:t.s,n:t.n,t:t.t}].filter(okPlay)}));board()};
+  const take=async r=>{if(!r.ok)throw 0;const j=await r.json();srv=j.mine||null;tail=j.top[99]||null;topT=new Map(j.top.filter(t=>t.i===j.me).map(t=>[name(t)+'/'+t.s,t.t]));others=j.top.map((t,k)=>({...t,r:k+1})).filter(t=>t.i!==j.me).map(t=>({id:t.i,p:[{s:t.s,n:t.n,t:t.t,r:t.r}].filter(okPlay)}));board()};
   if(id){send=o=>fetch(API,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({id,...o})}).catch(()=>{});ev('open')}
   if(id)mine={set:async({p})=>{const m=new Map;for(const q of p)if(!m.has(name(q)))m.set(name(q),{s:q.s,n:q.n});await take(await fetch(API,{method:'POST',signal:AbortSignal.timeout?.(12e3),headers:{'content-type':'text/plain'},body:JSON.stringify({id,p:[...m.values()]})}))}};
   if(id&&machi())sync();
@@ -634,7 +640,9 @@ function goal(){$('keep').hidden=!!B||mode!=='play'||!!(M&&!M.keep);if(B)return 
   const n=PRIZES.find(q=>q[0]>count);$('goal').textContent=n?`あと${n[0]-count}足で${n[1]}%引き`:(()=>{const v=mode==='play'&&rival(count);return v&&(v.s<best||count>best||!best)?t('あと{0}足で\n{1}超え',v.s-count+1,name(v)):!best?'':count>best?t('新記録！'):t('ベスト {0}',best)})();if(mode==='play'){const q=quest(),m=document.createElement('small');m.className=q.ok?'ok':'';m.textContent=q.ok?t('お題クリア！'):q.k===4&&turned?t('お題失敗 ✕'):q.t+`\n${q.now}/${q.n}`;$('goal').append(m)}}
 // 遊んでいる間の「あと何足で新しい靴」。あと5足から出す
 const atoN=()=>{if(mode!=='play'||B||M||testing||!lockN())return'';const n=need()-Z.pt-count;return fresh.length||n<1?t('新しい靴 ゲット！'):n<6?t('あと{0}足で 新しい靴',n):''};
-function view(v){$('sh').classList.remove('on');for(const i of['start','end','pass','got','zukan','vs','how'])$(i).classList.toggle('on',i===v);$('flip').hidden=!!v;$('flip').classList.toggle('hint',best<5);$('keep').hidden=!!v||!!B||!!(M&&!M.keep);$('lang').hidden=v!=='start'}
+// 「向きを変える」の説明。向きボタンを使わないお題の間は出さない（ボタンは押せる）
+function hintF(){const q=quest();$('flip').classList.toggle('hint',best<5&&(!!B||!!M||!!chal||q.k!==4||q.ok||turned))}
+function view(v){$('sh').classList.remove('on');for(const i of['start','end','pass','got','zukan','vs','how'])$(i).classList.toggle('on',i===v);$('flip').hidden=!!v;hintF();$('keep').hidden=!!v||!!B||!!(M&&!M.keep);$('lang').hidden=v!=='start'}
 
 // ---- 友達に挑戦状を送る ----  リンクに、靴の順番の番号・出る靴・足数・名前を入れる
 const PAGE=location.protocol.startsWith('http')&&WEB?location.origin+location.pathname:'https://omt-inc.com/game/kutsu-tower/';
@@ -684,10 +692,14 @@ const KYOU_T='14p2031me1jm23n1w12og1df2v73a71a92nn1bs2yh28w3gc14u1nu21117q33c1nj
 const kySeed=d=>{const n=KYOU_T.length/3,i=((Date.parse(d)/864e5-20816)%n+n)%n;return parseInt(KYOU_T.substr(i*3,3),36)};
 const kyPool=seed=>{const r=rnd(seed^0x4b594f55),l=KYOU_L.slice();for(let i=0;i<10;i++){const j=i+(r()*(l.length-i)|0);[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,10).map(id=>SHOES.find(s=>s.id===id)).filter(Boolean)};
 const kyouM=seed=>({k:'kyou',seed,pool:kyPool(seed),keep:true,earn:true,wind:true,size:true,gold:10,box:true});
-// この端末の、その日のいちばん {d:日付,v:版,s:足数,sent:送れたか}
-let KY=null;
-function kyMine(d){let o=KY;try{o=JSON.parse(localStorage.getItem('kutsu_kyou'))||KY}catch{}return o?.d===d&&o.v===KYOU_V&&Number.isInteger(o.s)&&o.s>0?o:{d,v:KYOU_V,s:0,sent:true}}
-const kySave=o=>{KY=o;try{localStorage.setItem('kutsu_kyou',JSON.stringify(o))}catch{}};
+// この端末の、その日のいちばん {d:日付,v:版,s:足数,sent:送れたか}。日付と版ごとに別々に置くので、ほかの日の分は消えない
+const KY={},kyK=d=>'kutsu_kyou_'+d+'_'+KYOU_V,kyOk=(o,d)=>o?.d===d&&o.v===KYOU_V&&Number.isInteger(o.s)&&o.s>0;
+function kyMine(d){const l=[KY[d]];for(const k of[kyK(d),'kutsu_kyou'])try{l.push(JSON.parse(localStorage.getItem(k)))}catch{}   // kutsu_kyou は前の版の置き場
+  return l.filter(o=>kyOk(o,d)).sort((a,b)=>b.s-a.s||!!b.sent-!!a.sent)[0]||{d,v:KYOU_V,s:0,sent:true}}
+function kySave(o){const m=kyMine(o.d);if(m.s>o.s||(m.s===o.s&&m.sent))return;KY[o.d]=o;   // 低い足数や遅れた返事で上書きしない
+  try{localStorage.setItem(kyK(o.d),JSON.stringify(o));for(let k=3;k<20;k++)localStorage.removeItem(kyK(new Date(Date.parse(o.d)-k*864e5).toISOString().slice(0,10)))}catch{}}
+// 送れていない分を送り直す。昨日の分は、受けつける0:30まで
+const kyRe=()=>{for(const d of new Set([new Date(Date.now()+324e5-18e5).toISOString().slice(0,10),today()]))if(!kyMine(d).sent)kySync(d)};addEventListener('online',kyRe);
 // 順位の読み書き。1つずつ順番に。だめでも遊べる。KB=受け取った順位 kyNg=出せない訳（off・old・day）
 let KB=null,kyNg='',kyTried='',kyQ=Promise.resolve(),kyD='';
 const kyId=()=>{try{return localStorage.getItem('kutsu_id')||''}catch{return''}};
@@ -696,9 +708,9 @@ function kySync(d){if(!WEB)return kyQ;const was=kyMine(d);return kyQ=kyQ.then(as
   try{if(up)kyTried=nick;
     const r=await(up?fetch(KAPI,{method:'POST',keepalive:true,signal,headers:{'content-type':'text/plain'},body:JSON.stringify({id,d,v:KYOU_V,s:m.s,n:nick})}):fetch(KAPI+'?d='+d,{signal,headers:id?{'x-kutsu':id}:{}}));
     if(!r.ok)throw r.status;const j=await r.json();if(!Array.isArray(j?.top))throw 0;
-    KB={d,me:j.me,top:j.top.filter(p=>Number.isInteger(p?.s)),mine:j.mine||null,total:+j.total||0};kyNg='';
+    if(d===kyD||!kyD||KB?.d!==kyD)KB={d,me:j.me,top:j.top.filter(p=>Number.isInteger(p?.s)),mine:j.mine||null,total:+j.total||0};if(d===kyD)kyNg='';
     const o=kyMine(d);if(up&&o.s===m.s&&!o.sent)kySave({...o,sent:true})
-  }catch(e){kyNg=e===409?'old':e===400?'day':'off'}
+  }catch(e){if(d===kyD)kyNg=e===409?'old':e===400?'day':'off'}
   if(kyD===d)kyDraw()})}
 // 順位の表。上から5人と、自分
 function kyList(ol,d){
@@ -728,8 +740,8 @@ $('kynok').onclick=()=>{const n=cut($('kynick').value);if(!n){$('kynick').focus(
 $('kynick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('kynok').click()}};
 // 画面の出し入れと、リンク（?k=1）から来た時。元の働きに足す
 {const v0=view,a0=arrive;
-  view=v=>{v0(v);for(const i of['kyou','kyouend'])$(i).classList.toggle('on',i===v);$('kygo').hidden=v!=='start'||!!chal;const s=kyMine(today()).s;$('kygos').textContent=s?t('ベスト {0}足',s):t('全員同じ靴')};
-  arrive=()=>{a0();if(!chal&&new URLSearchParams(location.search).get('k')==='1')kyou();else if(!kyMine(today()).sent)kySync(today())}}   // 前に送れなかった分を、その日のうちだけ送り直す
+  view=v=>{v0(v);for(const i of['kyou','kyouend'])$(i).classList.toggle('on',i===v);$('kygo').hidden=v!=='start'||!!chal;const s=kyMine(today()).s;$('kygo').classList.toggle('sub',!best&&!s);$('kygos').textContent=s?t('ベスト {0}足',s):t('全員同じ靴')};
+  arrive=()=>{a0();if(!chal&&new URLSearchParams(location.search).get('k')==='1')kyou();else kyRe()}}
 // ---- 奇跡の一足の写真 ----  1試合で1枚だけ、いちばん見せたい瞬間を値で覚えておき、結果の画面から縦1080×1920の画像にして送る
 // toru(種類,靴)=積めた瞬間（足数を足した後） toruOff()=新しい試合の前 toruEnd()=結果の画面が出る時
 const TORU=['pittari','best','taeta','chaos'];   // 右ほど見せたい
@@ -846,8 +858,9 @@ function bapply(l){for(const[i,x,y,a,s]of l){const o=shoes[i];if(!o)continue;Bod
 function bfall(){B.halt=false;mode='over';overT=0;held=null;shake=calm?0:14;beep(90,.5,'sawtooth',.12);const o=shoes[shoes.length-1];if(o&&!o.isStatic)Body.setVelocity(o,{x:(o.position.x<W/2?-1:1)*2.5,y:0})}
 // 60分の1秒ごとに step() から呼ばれる。待ち時間は全部ここで数えるので、描画の速さが違っても同じになる
 function bstep(){const b=B,d=1e3/60;b.ms+=d;b.mute+=d;if(mode!=='play'||b.st!=='play')return;if(watching())b.still+=d;if(!held)return;
-  if(mine2()){b.left-=d;const s=Math.max(0,Math.ceil(b.left/1e3-.001));if(!s)drop();else if(s!==b.sec){b.sec=s;goal();if(s<=3)beep(880,.06,'square',.04)}}
-  else if(b.cpu&&--b.think<0){if(b.aim==null){const q=shoes[shoes.length-1];if(q&&Math.random()<.7)held.flip=!q.flip;const u=Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random()),top=shoes[shoes.length-1];b.aim=(top?top.position.x*.4+W/2*.6:W/2)+u*b.cpu-(held.wind||0)*30}if(Math.abs(swing()-b.aim)<5||b.think<-400)drop()}}
+  if(!mine2()&&b.cpu&&--b.think<0){if(b.aim==null){const q=shoes[shoes.length-1];if(q&&Math.random()<.7)held.flip=!q.flip;const u=Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random()),top=shoes[shoes.length-1];b.aim=(top?top.position.x*.4+W/2*.6:W/2)+u*b.cpu-(held.wind||0)*30}if(Math.abs(swing()-b.aim)<5||b.think<-400)drop()}}
+// 10秒の持ち時間だけは、本当の時計で数える。描画が遅い端末（毎秒5コマなど）でも10秒。画面を裏に回している間は止まる（相手は40秒で抜けられる）
+function bclock(d){const b=B;if(mode!=='play'||b.st!=='play'||!held||!mine2())return;b.left-=Math.min(d,1e3);const s=Math.max(0,Math.ceil(b.left/1e3-.001));if(!s)drop();else if(s!==b.sec){b.sec=s;goal();if(s<=3)beep(880,.06,'square',.04)}}
 function btick(){const b=B;if(b.cpu||(b.gone&&b.st==='end'))return;
   if(b.hang!=null){if(b.res!=null)return bend();if(b.hang&&b.ms-b.hang>1e3){b.hang=0;vs(t('つないでいます'),'')}}   // 崩した知らせの返事を待っている
   const q=b.evq,ok=e=>e.r==null||e.r===b.round,L=q.find(e=>e.t==='l'&&ok(e)),X=q.find(e=>e.t==='x');   // 番号（r）が無い知らせは、古い画面かサーバーから
@@ -934,10 +947,10 @@ $('zg').addEventListener('click',e=>{if(!era)return;e.preventDefault();e.stopPro
 const CHAOS=new URLSearchParams(location.search).get('chaos')==='1'&&location.hostname!=='omt-inc.com'&&(!WEB||['localhost','127.0.0.1'].includes(location.hostname));
 // 土台の並びは、難しさを測って決めた（道具/難しさ.mjs。12/29・各1000回）。日付で交互
 const KAOSU=[['high','old-order-canvas-chaos-high-chaos-black',['gt','week','qboots'],[0,0,0,1]],['low','old-order-canvas-chaos-low-chaos-black',['gt','week','qboots'],[0,0,0,0]]];
-function chaos(n=Date.parse(today())/864e5%2){const[k,i,b,f]=KAOSU[n],l=[...b,i].map(j=>SHOES.find(q=>q.id===j)),s=l[3];if(!l.every(Boolean))return;load(s);kazoe('chaos');$('tma').onclick=()=>chaos(n);
+function chaos(n=Date.parse(today())/864e5%2){const[k,i,b,f]=KAOSU[n],l=[...b,i].map(j=>SHOES.find(q=>q.id===j)),s=l[3];if(!l.every(Boolean))return;const both=()=>{try{const o=JSON.parse(localStorage.getItem('kutsu_chaos'));return!!(o?.high&&o.low)}catch{return false}};load(s);kazoe('chaos');$('tma').onclick=()=>chaos(n);
   tmGo(renshu('chaos',l,f,{goal:n=>n>1?t('あと{0}足で\nカオス',n-1):t('カオスを\n乗せる'),ok:q=>{if(SHA)toru('chaos',q);say(t('これ、乗った。'),q);$('tmf').classList.add('on');[0,7,12,19].forEach((m,j)=>setTimeout(()=>beep(330*2**(m/12),.25,'triangle',.16),j*110));
       try{let o;try{o=JSON.parse(localStorage.getItem('kutsu_chaos'))}catch{}o=o&&typeof o==='object'?o:{};o[k]||=today();localStorage.setItem('kutsu_chaos',JSON.stringify(o))}catch{}},
-    end:(ok,c)=>{tmShow(ok?t('これ、乗った。'):t('{0}足まで乗った',c),ok?t('称号「混沌を積む」'):c===3?t('あと1足だった'):t('3足積むと、カオスが来る'),s);if(ok&&SHA&&ban)kaoPic(ban)}}))}
+    end:(ok,c)=>{tmShow(ok?t('これ、乗った。'):t('{0}足まで乗った',c),ok?t(both()?'称号「混沌を積む」':k==='high'?'次はLOW。両方乗せると称号':'次はHIGH。両方乗せると称号'):c===3?t('あと1足だった'):t('3足積むと、カオスが来る'),s);if(ok&&SHA&&ban)kaoPic(ban)}}))}
 // カオスの終わりの画面では、靴の絵の代わりに写真の札を出す。押すと送れる（#shot は結果の画面用なので、同じ道具で別に作る）
 function kaoPic(p){const b=document.createElement('button'),c=document.createElement('canvas'),l=document.createElement('span');b.id='tmsh';b.setAttribute('aria-label',t('写真を送る'));l.textContent=t('写真を送る');b.append(c,l);c.width=270;c.height=480;
   const go=()=>{const x=c.getContext('2d');x.setTransform(.25,0,0,.25,0,0);banDraw(x,p)};go();banWait(p).then(()=>{if(ban===p)go()});$('tmn').hidden=true;$('tmi').replaceChildren(b);
@@ -1030,12 +1043,12 @@ function pic(s,x,y,a,f,ox,oy,au,k=1){cx.save();cx.translate(x,y);cx.rotate(a);cx
 
 const buzz=t=>{if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.(t)};
 let acc=0;
-function loop(t){if(B)btick();acc+=Math.min(t-(last||t),100);last=t;while(acc>=1000/60){step();acc-=1000/60}draw();requestAnimationFrame(loop)}
+function loop(t){if(B){bclock(t-(last||t));btick()}acc+=Math.min(t-(last||t),100);last=t;while(acc>=1000/60){step();acc-=1000/60}draw();requestAnimationFrame(loop)}
 
 // ---- 操作 ----
 const begin=()=>{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.();if(WEB)try{window.clarity?.('event',games++?'kutsu_mouikkai':'kutsu_hajime')}catch{};B=null;reset();goal();view('')};
 const start=m=>{M=m;chal=null;begin()};   // 別の遊び方で始める。やめる時は home() で M が消える
-const turn=()=>{if(held&&(!B||mine2())){held.flip=!held.flip;turned=true;goal();beep(400,.05,'triangle',.06)}};
+const turn=()=>{if(held&&(!B||mine2())){held.flip=!held.flip;turned=true;if(!B&&!M&&!testing)oboe(4);hintF();goal();beep(400,.05,'triangle',.06)}};
 $('go').onclick=$('again').onclick=begin;$('home').onclick=home;$('keep').onclick=keepIt;$('send').onclick=sendChal;$('zb').onclick=()=>zback?view(zback):home();$('howgo').onclick=()=>{view('how');$('how').scrollTop=0};$('howb').onclick=home2;$('zu').onclick=$('zu2').onclick=zukan;$('gotn').onclick=()=>B?view('vs'):mode==='end'?view('end'):home();$('flip').onclick=turn;
 cv.addEventListener('pointerdown',()=>{if(mode==='start'){if($('start').classList.contains('on'))begin()}else if(!B||mine2())drop()});
 addEventListener('keydown',e=>{if(e.target.closest('button,select,input'))return;if(e.code==='Space'){e.preventDefault();if(!B||mine2())drop()}if(e.code==='ArrowDown')keepIt();if(e.code==='ArrowLeft'||e.code==='ArrowRight')turn()});
