@@ -16,9 +16,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 h2{font-weight:400;font-size:34px;line-height:1.2;margin:0}p{margin:0}
 #top{position:absolute;inset:10px 8px auto 16px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 2px 0 #0005}
-#goal{font-size:15px;line-height:1.3;padding-top:4px;white-space:pre-line}#goal small{display:block;font-size:13px;line-height:1.3;white-space:pre-line}#goal small.ok{color:var(--y)}
+#goal{font-size:15px;line-height:1.3;padding-top:4px;white-space:pre-line;width:31%;-webkit-text-stroke:3.5px #1b1b1b;paint-order:stroke fill;stroke-linejoin:round}#goal small{display:block;font-size:13px;line-height:1.3;white-space:pre-line}#goal small.ok{color:var(--y)}
 #snd{pointer-events:auto;width:48px;height:48px;padding:10px;align-self:start}#snd svg{width:28px}#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=true] .no{display:none}
-#flip{position:absolute;right:14px;bottom:16px;width:74px;height:74px;border-radius:50%;background:#fff;color:#1a78b4;box-shadow:0 5px 0 #0004;padding:0;display:grid;place-items:center}#flip[hidden],#keep[hidden]{display:none}#keep{position:absolute;left:14px;bottom:16px;width:74px;height:74px;border-radius:50%}#flip svg{width:42px}#flip:active{transform:translateY(4px);box-shadow:0 1px 0 #0004}
+#flip{position:absolute;right:14px;bottom:16px;width:74px;height:74px;border-radius:50%;background:#fff;color:#1a78b4;box-shadow:0 5px 0 #0004;padding:0;display:grid;place-items:center}#flip[hidden],#keep[hidden]{display:none}#keep{position:absolute;left:14px;bottom:16px;width:74px;height:74px;border-radius:50%}#flip svg{width:42px}#flip i{display:none;position:absolute;right:0;bottom:84px;white-space:nowrap;font-style:normal;font-size:15px;color:#fff;-webkit-text-stroke:3.5px #1b1b1b;paint-order:stroke fill}#flip.hint i{display:block}#flip:active{transform:translateY(4px);box-shadow:0 1px 0 #0004}
 .ov{position:absolute;inset:0;display:none;flex-direction:column}
 .ov.on{display:flex}
 #start{justify-content:space-between;align-items:center;text-align:center;padding:62px 14px 10px;pointer-events:none;text-shadow:0 3px 0 #0005}#start button{pointer-events:auto}
@@ -44,8 +44,13 @@ input{font-size:19px;background:none;border:0;border-bottom:3px solid #fff;borde
 #send{background:var(--y);color:var(--ink);font-size:19px;min-height:52px;border-radius:6px;box-shadow:0 5px 0 #0006;width:min(100%,330px);margin:0 auto 12px}#send small{display:block;font-size:12px;line-height:1.2;opacity:.75}#show{text-decoration:underline}
 #vs{background:#000a;padding:20px 22px;text-align:center;justify-content:center;align-items:center;gap:12px;overflow:auto}#vs>*{flex:none;width:min(100%,330px)}#vs [hidden]{display:none}#vst{font-size:40px}#vsm{white-space:pre-line;font-size:18px}
 #vs button{background:#fff;color:var(--ink);font-size:21px;min-height:58px;border-radius:6px;box-shadow:0 5px 0 #0006}#vs #vsf,#vs #vsj,#vs #vsl,#vs #vsa{background:var(--y)}#vs #vsb{background:none;color:#fff;box-shadow:none;font-size:18px}
-#got{justify-content:center;gap:12px}#gots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}#gots>*{flex:1 1 150px;max-width:290px;font-size:20px}#gots img{width:100%;display:block;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{from{transform:scale(.3) rotate(-20deg)}}@media(prefers-reduced-motion:reduce){#gots img,#go{animation:none}}
+#got{justify-content:center;gap:12px}.bx{position:relative;height:200px;width:300px;margin:2px auto 0}.bx>*{position:absolute;left:0;right:0;margin:auto}
+.bb{width:130px;height:46px;bottom:52px;background:#e04a14;color:#fff8e8;font-size:17px;display:grid;place-items:center;animation:gata 1s .5s}.bl{width:142px;height:18px;bottom:98px;background:#ff6a2b;transform-origin:100% 100%;transform:rotate(142deg);animation:gata 1s .5s,futa 1.72s backwards}
+.bi{bottom:78px;display:flex;justify-content:center;align-items:end;transform:rotate(-7deg);animation:deru .5s 1.5s cubic-bezier(.2,1.6,.4,1) backwards}.bi>*{width:178px;color:inherit}.bi.n2>*{width:140px}.bi.n2,.bi.n3,.bi.n4{z-index:1}.bi.n3,.bi.n4{bottom:104px;transform:none}.bi.n3>*{width:100px}.bi.n4>*{width:75px}.bi img{width:100%;display:block}.bi span{display:none}
+.bt{bottom:0;color:var(--y);font-size:20px;line-height:1.15;animation:mieru .2s 1.9s backwards}.bt small{display:block;color:#fff;font-size:15px}.br{width:230px;height:230px;bottom:0;opacity:.55;border-radius:50%;background:repeating-conic-gradient(#ffd21f 0 11deg,transparent 11deg 30deg);-webkit-mask:radial-gradient(#000 20%,transparent 68%);mask:radial-gradient(#000 20%,transparent 68%);animation:mawaru 16s linear infinite,mieru .4s 1.5s backwards}
+.bx.done>*{animation:none}.bx.done .br{animation:mawaru 16s linear infinite}
+@keyframes gata{0%,100%{rotate:0deg}10%,30%,50%,70%,90%{rotate:-3deg}20%,40%,60%,80%{rotate:4deg}}@keyframes futa{0%,87%{transform:none}}@keyframes deru{from{transform:translateY(60px) scale(.2);opacity:0}}@keyframes mieru{from{opacity:0}}@keyframes mawaru{to{transform:rotate(360deg)}}
+@media(max-height:700px){.bx{zoom:.74}#end:has(.bx) #n{font-size:62px}#end:has(.bx) #msg{display:none}}@media(prefers-reduced-motion:reduce){.bx>*,.bx.done .br,#go{animation:none}}
 #zukan{background:#f3f1ec;color:var(--ink)}#zukan .zh{padding:12px 18px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}#zinfo{font-size:14px;text-align:right}
 #zg{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;-webkit-overflow-scrolling:touch}
 #zg>*{display:grid;grid-template-rows:84px 9px auto;align-items:end;text-align:center;font-size:12px;line-height:1.25;padding-bottom:10px}
@@ -59,14 +64,40 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #how{background:#17364aF2;padding:18px 22px 14px}#howl{flex:1;overflow:auto;min-height:0;margin:8px 0 12px;-webkit-overflow-scrolling:touch}#howc{font-size:11px;opacity:.6;margin:22px 0 4px}#how h3{font-weight:400;font-size:19px;color:var(--y);margin:16px 0 4px}#how h3:first-child{margin-top:4px}#how ul{margin:0;padding-left:1.1em}#how li{font-size:16px;line-height:1.5;margin:3px 0}#howb{flex:none;background:#fff;color:var(--ink);font-size:23px;min-height:58px;border-radius:6px;box-shadow:0 5px 0 #0006;margin-bottom:5px}.foot button{padding:0 5px}@media(max-width:359px){#day b{font-size:13px}.foot button{padding:0 4px}#zu svg,#vsgo svg,#howgo svg{width:32px}}
 #sh .tn,#shp{display:none}#sh.tana{display:none}#sh.tana.on{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:stretch;gap:10px;max-width:none}#sh.tana>*{width:auto}#sh.tana .tn{display:grid}#sh.tana #shi,#sh.tana #sho{display:none}#sh.tana #shp{display:block;grid-column:1/3;justify-self:center;height:min(44vh,360px);border-radius:4px;border:3px solid #fff}#sh.tana #shm,#sh.tana #shb{grid-column:1/3}#sh.tana #shm{font-size:16px;margin:0}#sh.tana #shx{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}#sh.tana #shs{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);color:#fff}#sh.tana #sht{background:#111;color:#fff;box-shadow:-2px 0 0 #25f4ee,2px 0 0 #fe2c55}#sh.tana #shc{grid-column:1/3}
 #zf{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:10px 18px 16px}#zf button{margin:0!important;font-size:20px}#zs{background:#ff6a2b;color:#fff}
+@media(max-height:600px){#send small{display:none}}
+#kygo{position:absolute;left:12px;top:10px;min-height:48px;padding:3px 10px 4px;background:var(--y);color:var(--ink);border-radius:6px;box-shadow:0 4px 0 #0005;font-size:16px;line-height:1.2;text-align:center;white-space:nowrap}#kygo[hidden]{display:none}#kygo small{display:block;font-size:12px}#kygo:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
+#kyou{background:#17364af2;padding:16px 22px 10px}#kyouend{background:#000a;padding:14px 22px}#kyou,#kyouend{overflow:auto;text-align:center;align-items:center}#kyou>*,#kyouend>*{flex:none;width:min(100%,330px)}#kyou [hidden],#kyouend [hidden]{display:none}
+.kyh{display:flex;justify-content:center;align-items:baseline;gap:12px;margin-top:auto}.kyh span{font-size:19px;color:var(--y)}#kyou>p{font-size:16px}.kyp span{display:inline-block}#kyou>.fine,#kyouend>.fine{font-size:14px}
+#kys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;margin:14px 0 12px;padding:10px 8px;background:#f3f1ec;border-radius:4px}#kys img{width:100%;height:32px;object-fit:contain;object-position:bottom;display:block}
+#kym,#kyer{color:var(--y)}.kyr{list-style:none;margin:6px 0 0;padding:0;font-size:19px;text-align:left}.kyr li{display:grid;grid-template-columns:62px 1fr auto;padding:2px 0}.kyr .now{color:var(--y)}.kyr .gap{margin-top:8px}.kyr b{font-weight:400}.kyr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kyb{background:#fff;color:var(--ink);font-size:25px;min-height:62px;border-radius:6px;box-shadow:0 5px 0 #0006}.kyb:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}#kyst{margin-top:14px}#kyb{margin:8px 0 auto;font-size:18px}
+#kyres{margin-top:auto}#kynn{font-size:104px;line-height:1}#kynn small{font-size:32px}#kynew{font-size:21px;color:var(--y)}#kynew.why{font-size:15px;color:#fff;opacity:.85}#kynew:empty,#kyx:empty{display:none}#kynm .fine{margin-top:4px;opacity:.8}#kynok{background:var(--y);color:var(--ink);border-radius:4px;padding:0 14px;min-width:84px}#kyx{font-size:16px;margin-top:10px}
+.kyg{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;margin:10px 0 14px}#kyhome{display:grid;justify-items:center;font-size:13px;padding:0}#kyhome svg{width:36px}#kysend{background:var(--y);font-size:19px;min-height:52px;margin-bottom:auto}
+@media(max-height:700px){#kynick{font-size:16px}#kynn{font-size:62px}.kyr{font-size:17px;margin-top:4px}.kyr li{padding:0}.kyr .gap{margin-top:3px}#kynm .nm{margin-top:4px}#kynm .fine{font-size:12px;margin-top:2px}#kyx{margin-top:4px}.kyg{margin:6px 0 11px}#kys{margin:8px 0;gap:4px 6px;padding:8px}#kyst{margin-top:10px}#kyouend:has(.bx) .kyr li:nth-child(n+4):not(.now){display:none}}
+/* 結果の数字の横に置く写真の札。下の「挑戦状を送る」を押し下げない高さにする */
+#shot[hidden]{display:none}#shot{padding:0;width:80px;font-size:13px;line-height:1.3;display:grid;justify-items:center;align-content:center;gap:5px}#shot canvas{position:static;width:66px;height:117px;border:3px solid #fff;border-radius:3px;rotate:3deg;box-shadow:0 4px 0 #0006}#shot:active canvas{transform:translateY(3px)}#shot:disabled{opacity:.6}
+.res:has(#shot:not([hidden])){display:grid;grid-template-columns:1fr 80px;column-gap:4px;align-items:center;width:min(100%,330px);margin-left:auto;margin-right:auto}.res #shot{grid-area:1/2/span 3/3}.res:has(#shot:not([hidden])) .bx{grid-column:1/3;justify-self:center}
+.res:has(#shot.k:not([hidden])) #n{font-size:62px}.res:has(#shot.k:not([hidden])) #n small{font-size:22px}
+@media(max-height:700px){#end:has(.bx) #shot{align-content:start}#end:has(.bx) #shot canvas{width:39px;height:69px;border-width:2px}}
+@media(max-height:620px){#end:has(#shot:not([hidden])) #n{font-size:66px}#end:has(#shot:not([hidden])) #rank li:nth-child(n+4):not(.now){display:none}#end:has(#shot:not([hidden])) #rank li.gap{margin-top:0}#end:has(#shot:not([hidden])) .tabs{margin-top:0}#end:has(#shot:not([hidden])) .nm{margin-top:2px}#end:has(#shot:not([hidden])) .go2{margin:4px 0 9px}#end:has(#shot:not([hidden])) #nx{margin-top:4px}#end:has(#shot:not([hidden])):not(:has(.bx)) #shot canvas{width:54px;height:96px}}
+#vs :disabled{opacity:.45}
+#tm{background:#000a;padding:20px 22px;text-align:center;align-items:center;gap:14px;overflow:auto}#tm:before,#tm:after{content:"";margin:auto}#tm>*{flex:none;width:min(100%,330px)}#tm [hidden]{display:none}#tms{font-size:18px}#tms:empty{display:none}#tmi img{width:min(72%,220px);display:block;margin:auto}#tmn{font-size:16px;margin-top:-6px}
+#tm>button{background:#fff;color:var(--ink);font-size:22px;min-height:58px;border-radius:6px;box-shadow:0 5px 0 #0006}#tm>#tmp{background:var(--y)}#tm>#tmr{background:none;color:#fff;box-shadow:none;font-size:18px;min-height:48px}#tm>button:not(#tmr):active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+#tmg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tmg button{display:grid;align-content:end;justify-items:center;gap:6px;background:#f3f1ec;color:var(--ink);border-radius:6px;padding:12px 8px 10px;font-size:14px;line-height:1.25;box-shadow:0 4px 0 #0006}#tmg img{width:100%;max-height:84px;object-fit:contain}
+.bx.tmb{display:block;zoom:1;width:auto;height:48px;min-width:190px;margin:8px auto 0;padding:0 18px;border:2px solid #fff;border-radius:6px;font-size:18px;position:relative;z-index:2}#gots .tmb{margin-top:14px}@media(max-height:700px){#end .bx:has(+.tmb){zoom:.6}}
+#zt{display:flex;justify-content:space-between;align-items:center;gap:12px}#ztb{flex:none;min-height:48px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:5px;margin-right:-8px;white-space:nowrap}.era #zt span{color:#b5401a;font-size:16px}.era #zg .no{visibility:hidden}
+#kao{font-size:20px;min-width:150px;text-shadow:inherit;color:#ffb39c;text-decoration:underline;text-underline-offset:6px}
+#tmf{position:absolute;inset:0;border:12px solid #e0231a;pointer-events:none;display:none;z-index:1;opacity:0}#tmf.on{display:block;animation:kaofuchi 1.2s ease-out}@keyframes kaofuchi{25%{opacity:1}}@media(prefers-reduced-motion:reduce){#tmf.on{animation:none;opacity:1}}
+#zt span,#tm h2{text-wrap:balance}@media(max-width:359px){#tm h2{font-size:29px}}
+#tmsh{display:grid;justify-items:center;gap:8px;margin:auto;font-size:15px;min-width:110px}#tmsh canvas{position:static;width:auto;height:min(30vh,230px);aspect-ratio:9/16;border:3px solid #fff;border-radius:3px}#tmsh:disabled{opacity:.6}
 </style></head><body>
 <div id="g"><canvas id="c" aria-label="靴を積むゲームの画面"></canvas>
 <div id="top"><div id="goal"></div><button id="snd" aria-pressed="true" data-a="音" aria-label="音"><svg viewBox="0 0 28 28"><path d="M4 11v7h5l7 5V6l-7 5z"/><path class="on" d="M20 11q3 3.500 0 7M23.500 8q5 6 0 13"/><path class="no" d="m20 11 6 7m0-7-6 7"/></svg></button></div>
 <div id="lang" role="group" aria-label="Language"><button data-l="ja">日本語</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
-<button id="flip" hidden data-a="向きを変える" aria-label="向きを変える"><svg viewBox="0 0 40 40"><path d="M7 15h24l-7-8M33 26H9l7 8"/></svg></button>
+<button id="flip" hidden data-a="向きを変える" aria-label="向きを変える"><svg viewBox="0 0 40 40"><path d="M7 15h24l-7-8M33 26H9l7 8"/></svg><i data-t="向きを変える">向きを変える</i></button>
 <button id="keep" hidden data-a="靴を取り置き" aria-label="靴を取り置き"></button>
 <section class="ov on" id="start"><div><h1 aria-label="くつタワー"><i>く</i><i>つ</i><i>タ</i><i>ワ</i><i>ー</i></h1><p id="chal"></p></div><div class="menu"><button id="go">タッチで始める</button><div class="foot"><div><p id="jobh"></p><div id="day"><small></small><b></b><span></span></div></div><button id="howgo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M15.5 16.5q0-5 4.500-5t4.500 4.300q0 2.700-4.500 5v2.700M20 28.500v.2"/></svg><span data-t="遊び方">遊び方</span></button><button id="vsgo"><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><path d="M3 33q0-11 9-11 5 0 8 5 3-5 8-5 9 0 9 11"/></svg><span data-t="対戦">対戦</span></button><button id="zu"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span id="zun"></span></button></div></div></section>
-<section class="ov" id="got"><h2 data-t="新しい靴！">新しい靴！</h2><p id="gotw"></p><div id="gots"></div><button id="gotn" data-t="やった">やった</button></section>
+<section class="ov" id="got"><div id="gots"></div><button id="gotn" data-t="やった">やった</button></section>
 <section class="ov" id="zukan"><div class="zh"><h2 data-t="靴棚">靴棚</h2><p id="zinfo"></p></div><p id="zt"><span data-t="靴を押すと、その靴のページに飛べるよ">靴を押すと、その靴のページに飛べるよ</span></p><div id="zg"></div><div id="zf"><button id="zs" data-t="靴棚をシェア">靴棚をシェア</button><button id="zb" data-t="戻る">戻る</button></div></section>
 <section class="ov" id="end"><div class="res"><div id="n"></div><p id="endt"></p><p id="msg"></p></div>
 <div class="tabs" role="group" aria-label="ランキングの種類"><button id="tabAll" aria-pressed="true" data-t="みんな">みんな</button><button id="tabMe" aria-pressed="false" data-t="自分だけ">自分だけ</button></div>
@@ -81,6 +112,14 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <section class="ov" id="sh"><img id="shp" alt=""><p id="shm"></p><a id="shl" target="_blank" rel="noopener" href="https://line.me/" data-t="LINEで送る">LINEで送る</a><button id="sho" data-t="インスタ・ほかのアプリで送る">インスタ・ほかのアプリで送る</button><a id="shi" target="_blank" rel="noopener" href="https://www.instagram.com/direct/inbox/" data-t="インスタグラムで送る">インスタグラムで送る</a><a id="shx" class="tn" target="_blank" rel="noopener" href="https://x.com/" data-t="X">X</a><button id="shs" class="tn" data-t="ストーリー">ストーリー</button><button id="sht" class="tn" data-t="TikTok">TikTok</button><button id="shc" data-t="リンクをコピー">リンクをコピー</button><button id="shb" data-t="戻る">戻る</button></section>
 <section class="ov" id="vs"><h2 id="vst"></h2><p id="vsm"></p><div class="nm" id="vsnm"><label for="vsn" data-t="名前">名前</label><input id="vsn" maxlength="8" autocomplete="off" enterkeyhint="done" data-p="8文字まで" placeholder="8文字まで"></div>
 <button id="vsj" data-t="受ける">受ける</button><button id="vsl" data-t="リンクを送る">リンクを送る</button><button id="vsa">もう一回</button><button id="vsf" data-t="友達を呼ぶ">友達を呼ぶ</button><button id="vsq" data-t="誰かと対戦">誰かと対戦</button><button id="vsc" data-t="コンピューターと対戦">コンピューターと対戦</button><button id="vsb" data-t="戻る">戻る</button></section>
+<button id="kygo"><span data-t="今日の勝負">今日の勝負</span><small id="kygos"></small></button>
+<section class="ov" id="kyou"><div class="kyh"><h2 data-t="今日の勝負">今日の勝負</h2><span id="kyd"></span></div><p class="kyp"><span data-t="全員同じ靴、同じ順番。">全員同じ靴、同じ順番。</span> <span data-t="何回でも挑戦できる">何回でも挑戦できる</span></p><div id="kys"></div><p id="kym"></p><ol class="kyr" id="kyl"></ol><p class="fine" id="kyw"></p><button class="kyb" id="kyst" data-t="始める">始める</button><button id="kyb" data-t="戻る">戻る</button></section>
+<section class="ov" id="kyouend"><div id="kyres"><div id="kynn"><span id="kyn"></span><small id="kyu"></small></div><p id="kynew"></p><p id="kyer"></p></div><ol class="kyr" id="kyel"></ol><p class="fine" id="kyew"></p>
+<div id="kynm"><div class="nm"><label for="kynick" data-t="名前">名前</label><input id="kynick" maxlength="8" autocomplete="off" enterkeyhint="done" data-p="8文字まで" placeholder="8文字まで"><button id="kynok" type="button" data-t="決定">決定</button></div><p class="fine" data-t="名前はみんなに見えます。本名は入れないでください。">名前はみんなに見えます。本名は入れないでください。</p></div>
+<p id="kyx"></p><div class="kyg"><button id="kyhome"><svg viewBox="0 0 40 40"><path d="M5 20 20 7l15 13M10 17v16h20V17"/></svg><span data-t="最初へ">最初へ</span></button><button class="kyb" id="kyagain" data-t="もう一回">もう一回</button></div><button class="kyb" id="kysend" data-t="友達に送る">友達に送る</button></section>
+<button id="shot" hidden data-a="写真を送る" aria-label="写真を送る"><canvas></canvas><span data-t="写真">写真</span></button>
+<div id="tmf" aria-hidden="true"></div>
+<section class="ov" id="tm"><h2 id="tmt"></h2><p id="tms"></p><div id="tmi"></div><p id="tmn"></p><div id="tmg" hidden></div><button id="tma" data-t="もう一回試す">もう一回試す</button><button id="tmp" data-t="普通に遊ぶ">普通に遊ぶ</button><button id="tmr" data-t="戻る">戻る</button></section>
 <section hidden id="pass"><i id="off"></i><i id="who"></i><i id="clock"></i><select id="shop"></select><button id="use"></button><button id="back"></button></section>
 </div>
 <script src="matter.min.js"></script>
@@ -92,12 +131,70 @@ const $=i=>document.getElementById(i),cv=$('c'),cx=cv.getContext('2d');
 const API=(location.hostname==='omt-inc.com'?'https://kutsu-tower-645953504289.asia-northeast1.run.app/':'')+'api/scores',WEB=typeof KUTSU_WEB!=='undefined';       // みんなに出すウェブ版。割引の画面は出さず、点数は自社のサーバーに残す
 const PRIZES=[];  // 法律の確認がすむまで割引は出さない。案は [[10,5],[20,8],[30,10]]
 //           // [足数, 割引%] 10%まで
-const W=360,SW=150,BASE=190,T={flat:.5,keep:2,spin:.8,pit:12,gold:.12,smart:0};     // flat=当たり判定の平らさ（小さいほど靴の本当の形。.5で、向きを考える人のほうが伸びる） keep=上から何足までが動くか spin=回りにくさ pit=ぴったりの幅(px) gold=金の靴が出る割合
+const W=360,SW=150,BASE=190,T={flat:.4,keep:2,spin:.8,pit:15,gold:.12,smart:0};     // flat=当たり判定の平らさ（小さいほど靴の本当の形。.5で、向きを考える人のほうが伸びる） keep=上から何足までが動くか spin=回りにくさ pit=ぴったりの幅(px) gold=金の靴が出る割合
 // 遊ばれ方を数える（ウェブ版だけ）
 let send=()=>{};const ev=(n,o)=>{if(!WEB)return;send({ev:n,...o});try{window.clarity?.('event','kutsu_'+n);if(o?.s)window.clarity?.('set','kutsu_ashi',o.s<5?'0-4':o.s<10?'5-9':o.s<20?'10-19':'20ijou')}catch{}};let games=0;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- 言葉 ----  日本語が元。[英語, 中国語]。{0} に数や名前が入る
 const WORDS={
+'今日の勝負':["Daily match","今日对决"],
+'全員同じ靴':["Same for all","大家同样的鞋"],
+'全員同じ靴、同じ順番。':["Same shoes and order for all.","大家的鞋和顺序都一样。"],
+'何回でも挑戦できる':["Try as often as you like","想挑战几次都可以"],
+'始める':["Start","开始"],
+'今日はまだ遊んでいない':["You have not played today","今天还没玩"],
+'今日のいちばん {0}足':["Today's best {0}","今日最高 {0}只"],
+'{0}位 / {1}人':["Rank {0} of {1}","第{0} / 共{1}人"],
+'友達に送る':["Send to a friend","发给朋友"],
+'くつタワーの今日の勝負で{0}足積んだ。みんな同じ靴、同じ順番。超えられる？':["I stacked {0} in today's Shoe Tower match. Same shoes, same order for everyone. Can you beat me?","我在叠鞋塔的今日对决叠了{0}只。大家的鞋和顺序都一样，你能超过我吗？"],
+'今は順位を出せません。記録はこの端末に残ります':["Rankings are not available now. Your score is kept on this device","现在无法显示排名。成绩会保存在这台设备上"],
+'新しい版があります。ページを開き直してください':["There is a new version. Please reload the page","有新版本，请重新打开页面"],
+'端末の日付がずれているので、順位を出せません':["The date on this device is off, so rankings cannot be shown","设备日期不准确，无法显示排名"],
+'日付が変わったので、順位には入りません':["The day has changed, so this score is not ranked","日期已变，这次成绩不计入排名"],
+'これ、\n耐えた。':["This one\nheld.","这只\n撑住了。"],
+'これ、\n乗った。':["This one\nlanded.","这只\n放上了。"],
+'自己ベスト\n{0}足':["New best\n{0} shoes","个人最佳\n{0}只"],
+'ぴったり\n{0}連続':["Perfect\n{0} in a row","完美\n{0}连击"],
+'{0}足目':["Shoe {0}","第{0}只"],
+'{0}足目、これが乗った。超えられる？':["Shoe {0}, and this one landed. Can you beat it?","第{0}只，这只放上了。你能超过吗？"],
+'{0}足目、これが乗って、記録は{1}足。超えられる？':["This one landed at shoe {0}, and I got to {1}. Can you beat it?","第{0}只放上了这只，最后叠了{1}只。你能超过吗？"],
+'自己ベスト{0}足。超えられる？':["New best: {0} shoes. Can you beat it?","个人最佳{0}只。你能超过吗？"],
+'写真を送る':["Send the photo","发送照片"],
+'写真':["Photo","照片"],
+'この回は、勝ち負けに入れません':["This round is not counted","这一局不计胜负"],
+'この靴で試す':["Try this shoe","试试这只鞋"],
+'試す靴を選ぶ':["Pick a shoe to try","选一只鞋来试"],
+'靴を試す':["Try a shoe","试鞋"],
+'試したい靴を押してね':["Tap the shoe you want to try","点一下想试的鞋"],
+'やめる':["Cancel","取消"],
+'あと{0}足で\n成功':["{0} more\nto clear","再叠{0}只\n就成功"],
+'成功！':["You did it!","成功！"],
+'{0}足 乗った':["{0} shoes stacked","叠上了{0}只"],
+'{0}足まで乗った':["You stacked {0}","叠到了{0}只"],
+'5足 乗ると成功':["Stack 5 to clear","叠上5只就成功"],
+'もう一回試す':["Try again","再试一次"],
+'普通に遊ぶ':["Play the game","正常玩"],
+'カオスに挑戦':["Try the chaos","挑战混沌"],
+'あと{0}足で\nカオス':["{0} more\nto chaos","再叠{0}只\n混沌就来"],
+'カオスを\n乗せる':["Land\nthe chaos","把混沌\n叠上去"],
+'3足積むと、カオスが来る':["Stack 3 and chaos arrives","叠上3只，混沌就来"],
+'これ、乗った。':["It stayed on.","这也叠上了。"],
+'称号「混沌を積む」':["Title: Chaos Stacker","称号“叠起混沌”"],
+'あと1足だった':["One shoe short","就差1只"],
+'耐えた！':["It held!","撑住了！"],
+'下から{0}足目がずれた':["Shoe {0} from the bottom slipped","从下数第{0}只滑了"],
+'最後の靴が右にずれた':["The last shoe landed too far right","最后一只偏右了"],
+'最後の靴が左にずれた':["The last shoe landed too far left","最后一只偏左了"],
+'最後の靴が風で流された':["The wind pushed the last shoe","最后一只被风吹偏了"],
+'最後の靴が乗り切らなかった':["The last shoe didn't settle","最后一只没站稳"],
+'タップで落とす':["Tap to drop","点击落下"],
+'箱の真ん中を狙おう':["Aim for the middle","瞄准正中间"],
+'かかとの上に、つま先。右下で向きを変える':["Toe over heel. Flip at bottom right","鞋尖叠在鞋跟上。右下翻面"],
+'風上から落とそう':["Drop from the windward side","从上风处落下"],
+'あと1回で靴箱':["One more for a shoebox","再来一次就有鞋盒"],
+'新記録！ +{0}足':["New best! +{0}","新纪录！+{0}只"],
+'100位圏外':["Outside top 100","100名以外"],
+'ベスト':["Best","最佳"],
 '遊び方':["Help","玩法"],
 'ルール':["Rules","规则"],
 '画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位':["Tap to drop the swinging shoe. Stack more to rank higher","点击画面，摇晃的鞋就会落下。叠得越多排名越高"],
@@ -142,7 +239,8 @@ const WORDS={
 '金の靴を{0}足乗せる':["Land {0} gold shoe(s)","放上{0}只金鞋"],
 '向きボタンなしで{0}足':["{0} shoes without flipping","不翻面叠{0}只"],
 'お題クリア！':["Challenge done!","挑战完成！"],
-'（今回は失敗）':[" (missed)","（这次失败）"],
+'新しい靴 {0}足！':["{0} new shoes!","{0}双新鞋！"],'あと{0}足で 新しい靴':["{0} more for a new shoe","再叠{0}双得新鞋"],'新しい靴 ゲット！':["New shoe! Opens after the game","得到新鞋！结束后打开"],
+'お題失敗 ✕':["Challenge missed ✕","挑战失败 ✕"],
 'お題クリア':["Daily challenge","每日挑战"],
 'たくさん積んだご褒美':["A reward for all that stacking","叠了很多的奖励"],
 'これまでに積んだ分のご褒美':["A reward for past games","以往成绩的奖励"],
@@ -284,11 +382,12 @@ const pal=()=>chal?.n||t('友達');
 let FONT='"Yusei Magic",sans-serif';
 function speak(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=t('くつタワー');
   FONT=lang==='zh'?'"ZCOOL KuaiLe","Yusei Magic",sans-serif':'"Yusei Magic",sans-serif';document.documentElement.style.setProperty('--f',FONT);
-  if(lang==='zh'&&!document.getElementById('zf')){const l=document.createElement('link');l.id='zf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap';document.head.append(l)}
+  if(lang==='zh'&&!document.getElementById('zhfont')){const l=document.createElement('link');l.id='zhfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap';document.head.append(l)}
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t,SHOES.length);for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',t(e.dataset.a));for(const e of document.querySelectorAll('[data-p]'))e.placeholder=t(e.dataset.p);
   const h=document.querySelector('h1');h.className=lang;h.setAttribute('aria-label',t('くつタワー'));h.replaceChildren(...[...t('くつタワー')].map(c=>{const i=document.createElement('i');i.textContent=c===' '?'\u00a0':c;return i}));
   for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===lang)}
 let eng,shoes,cur,held,count=0,mode='start',phase=0,wait=0,cam=0,camT=0,overT=0,bag=[],dust=[],shake=0,sound=true,ac,skyN=0,last;
+let best0=0,pop=0,tae=0,taeN=0,ochi=null,why='',fuku=0;   // best0=始めた時の自己ベスト pop=足数の跳ね tae=次に「耐えた」を出してよい足数 ochi=崩れた靴 why=崩れた理由 fuku=的の光
 let combo=0,flash=0,label=null,golds=0,bonus=0,boxes=0,boxNext=false;
 // 靴箱：ぴったり3連続のご褒美。広くて平らで、乗せるとタワーが固まる（足数には数えない）
 const BOX={id:'box',name:'靴箱',w:200,h:44,dh:44,pts:[{x:-25,y:0},{x:175,y:0},{x:175,y:44},{x:-25,y:44}]};
@@ -303,7 +402,10 @@ const heads=()=>others.map(o=>o.p.reduce((m,p)=>!m||p.s>m.s?p:m,null)).filter(p=
 const rival=c=>heads().filter(p=>p.s>=c).sort((a,b)=>a.s-b.s||b.t-a.t)[0];
 // ---- 靴の順番 ----  番号（seed）が同じなら、出る靴・風・大きさが同じになる。挑戦のリンクと対戦で使う
 const rnd=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-let G={seed:1,pool:[]},que=[],stash=null,kept=false,made=0,R1,R2,chal=null,B=null;   // que=次に出る靴 stash=取り置き chal=受けた挑戦 B=対戦
+let G={seed:1,pool:[]},que=[],stash=null,kept=false,made=0,R1,R2,chal=null,B=null,M=null;   // M=別の遊び方（下の説明）
+// M={k:名前, seed, pool, keep:取り置き可, earn:積んだ分を次の靴に数える, wind:風あり, size:大小あり, gold:n個ごとに金(0=なし), box:靴箱あり,
+//    next(i):i番目に出す {s,flip,gold,k} か null, settled(靴,何足目):1足積めた時, goal():左上の文, end(足数):終わった時の画面}。普段の記録・順位・お題には書かない
+// que=次に出る靴 stash=取り置き chal=受けた挑戦 B=対戦
 // 風の段階。1 そよ風・2 強い風・3 嵐・4 台風。[吹く割合, いちばん弱い, いちばん強い]。台風は3足の間だけで、抜けると塔が固まる
 const KAZE=[null,['そよ風',.6,.35,.6],['強い風',.65,.65,1],['嵐',.7,1,1.35],['台風',1,1.5,1.9]];
 const taifu=c=>B?c>=12&&c<15:c>=15&&c%15<3;
@@ -320,8 +422,9 @@ for(const s of SHOES){s.img=new Image();
 // ---- 図鑑と今日のお題 ----
 const FIRST=10;            // はじめから使える足数（SHOES の上から）
 let testing=false,fresh=[],hits=0,maxc=0,turned=false;
-let Z={got:[],au:[],pt:0,all:0,day:'',st:0};   // got=手に入れた靴 au=金で積んだ靴 pt=次の靴までにたまった足数 all=これまでの足数 day=お題をクリアした日 st=クリアした回数
-const fixZ=o=>({got:[...new Set((Array.isArray(o?.got)?o.got:[]).filter(i=>SHOES.slice(FIRST).some(s=>s.id===i)))],au:[...new Set((Array.isArray(o?.au)?o.au:[]).filter(i=>SHOES.some(s=>s.id===i)))],pt:Math.max(0,+o?.pt||0),all:Math.max(0,+o?.all||0),day:/^\d{4}-\d\d-\d\d$/.test(o?.day)?o.day:'',st:Math.max(0,+o?.st||0)});
+let Z={got:[],au:[],nw:[],pt:0,all:0,day:'',st:0};   // nw=もらってから、まだ出ていない靴
+//   // got=手に入れた靴 au=金で積んだ靴 pt=次の靴までにたまった足数 all=これまでの足数 day=お題をクリアした日 st=クリアした回数
+const fixZ=o=>({nw:(Array.isArray(o?.nw)?o.nw:[]).filter(i=>o.got?.includes?.(i)&&SHOES.some(s=>s.id===i)),got:[...new Set((Array.isArray(o?.got)?o.got:[]).filter(i=>SHOES.slice(FIRST).some(s=>s.id===i)))],au:[...new Set((Array.isArray(o?.au)?o.au:[]).filter(i=>SHOES.some(s=>s.id===i)))],pt:Math.max(0,+o?.pt||0),all:Math.max(0,+o?.all||0),day:/^\d{4}-\d\d-\d\d$/.test(o?.day)?o.day:'',st:Math.max(0,+o?.st||0)});
 let hadZ=false;try{const o=JSON.parse(localStorage.getItem('kutsu_z'));if(o){Z=fixZ(o);hadZ=true}}catch{}
 const have=s=>SHOES.indexOf(s)<FIRST||Z.got.includes(s.id),mineShoes=()=>SHOES.filter(have),lockN=()=>SHOES.length-mineShoes().length;
 mineShoes().forEach(load);
@@ -330,14 +433,15 @@ const ODAI=3;                                   // 今日のお題でもらえ�
 const today=()=>new Date(Date.now()+324e5).toISOString().slice(0,10);   // 日本の日付
 const DAYS=[[0,12],[1,3],[2,2],[4,6],[3,1],[0,15],[1,5],[4,8],[2,3],[0,18],[1,4],[3,1],[4,7]];
 const DAYT=['{0}足積む','ぴったりを{0}回','ぴったりを{0}連続','金の靴を{0}足乗せる','向きボタンなしで{0}足'];
-const quest=()=>{const[k,n]=DAYS[(Date.parse(today())/864e5)%DAYS.length];return{k,n,t:t(DAYT[k],n),now:Math.min(n,[count,hits,maxc,golds,turned?0:count][k]),ok:Z.day===today()}};
+const qday=()=>(mode==='play'||mode==='over')&&G.day||today();   // 遊んでいる途中で日付が変わっても、始めた日のお題のまま
+const quest=()=>{const[k,n]=DAYS[(Date.parse(qday())/864e5)%DAYS.length];return{k,n,t:t(DAYT[k],n),now:Math.min(n,[count,hits,maxc,golds,turned?0:count][k]),ok:Z.day===qday()}};
 const saveZ=()=>{try{localStorage.setItem('kutsu_z',JSON.stringify(Z))}catch{}};
-function award(why){const l=SHOES.filter(s=>!have(s));if(!l.length)return;const s=l[Math.random()*l.length|0];Z.got.push(s.id);load(s);fresh.push([s,why])}
-function checkQuest(){if(testing)return;const q=quest();if(!q.ok&&q.now>=q.n){Z.day=today();Z.st++;for(let i=ODAI;i--;)award('お題クリア');saveZ();say2=t('お題クリア！');[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(700*2**(n/12),.16,'triangle',.14),300+i*90))}}
+function award(why){const l=SHOES.filter(s=>!have(s));if(!l.length)return;const s=l[Math.random()*l.length|0];Z.got.push(s.id);Z.nw.push(s.id);load(s);fresh.push([s,why])}
+function checkQuest(){if(testing||M)return;const q=quest();if(!q.ok&&q.now>=q.n){Z.day=qday();Z.st++;for(let i=ODAI;i--;)award('お題クリア');saveZ();say2=t('お題クリア！');[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(700*2**(n/12),.16,'triangle',.14),300+i*90))}}
 function settle(why){while(lockN()&&Z.pt>=need()){Z.pt-=need();award(why)}saveZ()}
 function earn(){Z.pt+=count;Z.all+=count;settle('たくさん積んだご褒美')}
 const nextTxt=()=>lockN()?t('あと{0}足積むと、新しい靴',need()-Z.pt):t('{0}足全部揃いました！',SHOES.length);
-function home(){opening++;if(B)bleave();chal=null;if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch{}lobby()}
+function home(){opening++;if(B)bleave();chal=M=null;if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch{}lobby()}
 const home2=()=>view('start');   // 挑戦を受けたまま戻る
 function lobby(){const q=quest();$('chal').textContent=chal?t('{0}の挑戦状',pal()):'';$('go').textContent=chal?t('{0}足を超えろ',chal.s):t('タッチで始める');$('day').className=q.ok?'ok':'';$('day').children[0].textContent=t('今日のお題');$('day').children[1].textContent=q.t;$('day').children[2].textContent=q.ok?t('クリア！'):'';$('jobh').textContent=t(JOBS[job(Z.all)][1]);$('zun').textContent=mineShoes().length+'/'+SHOES.length;
   mode='start';shoes=[];held=cur=null;count=0;cam=camT=skyN=0;label=null;goal();view('start')}
@@ -345,14 +449,24 @@ function lobby(){const q=quest();$('chal').textContent=chal?t('{0}の挑戦状',
 const MISE={"gt":"old-order-turbo-gt-white-silver","smile":"ocai-smile-canvas-vintage-black","qboots":"bbimp-cartoon-boots-beige","bunny":"bbimp-black-bugs-bunny-shoes","red":"bbimp-catoon-sneaker-red","navy":"old-order-turbo-lite-2-0-navy","t2000":"oldorder-turbo-2000-snow-black","leo":"bbimp-twist-canvas-leopard","week":"oldorder-one-week-brown-marron","brunch":"oldo-rder-brunch-dark-riding","armor":"bbimp-ocai-armored-football-shoes-silver","berry":"old-order-turbo-gt-berry-black","bowl":"old-order-bowling-pinot-noir","cartblue":"bbimp-cartoon-sneakers-blue","dino":"bbimp-dinosaur-rfossil-black","divyel":"oldorder-division-sunshine-yellow","floatpk":"ocai-float-sakura-pink","iris":"old-order-turbo-lite-iris-purple","kanga":"bbimp-cartoon-kangaroo-sneakers-light-beige","lazy":"old-order-lazy-rouge-velvet","monet":"old-order-oo-canvas-tweed-monet-purple","ogstar":"old-order-ogoal-series-starring-blue-1","paris":"ocai-paris-boots-merci-blanc","puff":"bbimp-puff-lock-slippers-mustard-yellow","qorange":"bbimp-cartoon-boots-brown","resred":"old-order-resculpt-noir-etain","terrain":"ocai-terrain-foliage-green","tlyel":"old-order-turbo-lite-yellow","trackb":"old-order-track-blue-kyanite","wimb":"oldorder-one-week-wimbledon-mint"};
 const card=(s,no)=>{const u=!no&&(MISE[s.id]||s.id),d=document.createElement(u?'a':'div'),i=document.createElement('img'),p=document.createElement('span');i.loading='lazy';i.src='img/'+s.id+'.webp';i.alt='';p.textContent=no?'？？？':s.name+(Z.au.includes(s.id)?' ★':'');d.append(i,p);if(u){d.href='https://oldorder.jp/products/'+u+'?utm_source=kutsu-tower&utm_medium=game&utm_campaign=kutsudana';d.target='_blank';d.rel='noopener';d.onclick=()=>{try{window.clarity?.('event','kutsu_shohin')}catch{}}}d.className=no?'no':Z.au.includes(s.id)?'au':'';return d};
 function zukan(){$('zinfo').textContent=t('{0}/{1}足　金 {2}足',mineShoes().length,SHOES.length,Z.au.length);$('zg').replaceChildren(...[...mineShoes(),...SHOES.filter(s=>!have(s))].map(s=>card(s,!have(s))));$('zg').scrollTop=0;zback=mode==='end'?'end':'';view('zukan')}
-function showFresh(){$('gotw').textContent=[...new Set(fresh.map(f=>t(f[1])))].join(' / ');$('gots').replaceChildren(...fresh.map(f=>card(f[0])));fresh=[];view('got');[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(520*2**(n/12),.2,'triangle',.14),i*100))}
+// 新しい靴は、箱がガタガタ揺れて、ふたが開いて飛び出す。1人で遊んだ後は結果の画面の中、対戦の後などは別の画面に出す
+let hakoT=[];
+function showFresh(end){
+  const f=fresh,n=f.length,b=document.createElement('div'),el=(c,...k)=>{const d=document.createElement('div');d.className=c;d.append(...k);b.append(d)},name=document.createElement('small');fresh=[];hakoOff();
+  name.textContent=n<2?f[0][0].name:[...new Set(f.map(q=>t(q[1])))].join(' / ');
+  b.className='bx';el('br');el('bi n'+Math.min(n,4),...f.slice(0,4).map(q=>card(q[0])));el('bb','OLD ORDER');el('bl');el('bt',n<2?t('新しい靴！'):t('新しい靴 {0}足！',n),name);
+  (end?document.querySelector('#end .res'):$('gots')).append(b);view(end?'end':'got');
+  hakoT=calm?[]:[600,720,840,960,1080,1200].map(m=>setTimeout(()=>beep(170,.05,'square',.04),m));
+  [0,4,7,12].forEach((k,i)=>hakoT.push(setTimeout(()=>beep(520*2**(k/12),.2,'triangle',.14),(calm?0:1500)+i*100)));hakoT.push(setTimeout(()=>b.classList.add('done'),2400))}
+function hakoOff(){hakoT.forEach(clearTimeout);hakoT=[];document.querySelectorAll('.bx').forEach(e=>e.remove())}
 let say2=null,zback='',lap=0,seen=new Set;
 const shape=()=>{for(const s of SHOES){const F=T.flat;
   // 上は写真より平らに、底はまっすぐにして、積みやすくする
-  s.pts=s.hull.map(([x,y])=>{const top=y<s.h*.62,bot=y>s.h*.85;return{x:(top?x+(x<180?-(x-14)*F*.75:(346-x)*F*.6):bot?x+(x<180?-(x-14)*F*.6:(346-x)*F*.6):x)*s.k,y:(top?y*(1-F)+s.h*.2*F:bot?s.h:y)*s.k}})}};shape();
+  s.pts=s.hull.map(([x,y])=>{const top=y<s.h*.62,bot=y>s.h*.85;return{x:(top?x+(x<180?-(x-14)*F*.75:(346-x)*F*.6):bot?x+(x<180?-(x-14)*F*.6:(346-x)*F*.6):x)*s.k,y:(top?y*(1-F)+s.h*.2*F:bot?s.h:y)*s.k}});
+  s.pts=Vertices.hull(s.pts)}};shape();   // 凹みと、底の途中の余分な点を取る。残すと、その靴が固定される時に塔が崩れやすく、靴を集めた人ほど不利だった（12/29に各2000試合で確認）
 const pick=()=>{if(!bag.length){bag=G.pool.slice();for(let i=bag.length;--i;){const j=R1()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
-function gen(){const s=pick(),a=R1(),u=R1(),flip=R1()<.5,gold=!B&&++made>3&&(a<T.gold||made%G.pool.length===1);  // 2周目からの1足目は必ず金
-  return{s,gold,flip,k:!gold&&count>=LV()[1]-1&&u<.4?u<.2?1.28:.74:1}}
+function gen(){const s=pick(),a=R1(),u=R1(),flip=R1()<.5,i=made,mn=M?.next?.(i);if(mn){made++;return{gold:false,flip:false,k:1,...mn}}const gold=!B&&++made>3&&(M?M.gold>0&&made%M.gold===1:a<T.gold||made%G.kin===1);  // 10足に1回は必ず金。持っている靴の数で変わらない
+  return{s,gold,flip,k:!gold&&(!M||M.size)&&count>=LV()[1]-1&&u<.4?u<.2?1.28:.74:1}}
 const take=()=>{const h=que.shift()||gen();if(!que.length)que.push(gen());return h};
 
 function make(s,x,y,flip,k=1){
@@ -361,87 +475,105 @@ function make(s,x,y,flip,k=1){
   Body.setPosition(b,{x:x+(c.x-SW*k/2),y:y+(c.y-s.dh*k/2)});
   Object.assign(b,{s,flip,k,ox:c.x-SW*k/2,oy:c.y-s.dh*k/2});return b}
 const batPool=seed=>{const r=rnd(seed^0x2f6e2b1),l=SHOES.slice();for(let i=l.length;--i;){const j=r()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,30)};   // 対戦に出る30足。2人とも同じになる
+// もらったばかりの靴が3足目までに出る番号（seed）を探す。順番の決まりは変えないので、挑戦のリンクは今までどおり
+function newSeed(pool){let sd=Math.random()*2**31|0;const w=Z.nw.map(i=>pool.findIndex(s=>s.id===i)).filter(i=>i>=0);if(!w.length)return sd;
+  for(let q=0;q<900;q++){const x=sd+q&0x7fffffff,r=rnd(x),b=pool.map((_,i)=>i);for(let i=b.length;--i;){const j=r()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}if(w.includes(b[b.length-2])||w.includes(b[b.length-3]))return x}return sd}
 function reset(seed){
-  G=chal&&!B&&!testing?{seed:chal.seed,pool:chal.pool}:{seed:seed??(Math.random()*2**31|0),pool:testing?SHOES.slice():B?batPool(seed):mineShoes()};G.pool.forEach(load);R1=rnd(G.seed);R2=rnd(G.seed^0x5bd1e995);que=[];stash=null;made=0;lap=0;seen=new Set;
+  G=M&&!B&&!testing?{seed:M.seed,pool:M.pool}:chal&&!B&&!testing?{seed:chal.seed,pool:chal.pool}:(p=>({seed:seed??(testing||B?Math.random()*2**31|0:newSeed(p)),pool:p}))(testing?SHOES.slice():B?batPool(seed):mineShoes());G.day=today();G.kin=chal&&!chal.r&&!B&&!M&&!testing?G.pool.length:10;G.pool.forEach(load);R1=rnd(G.seed);R2=rnd(G.seed^0x5bd1e995);que=[];stash=null;made=0;lap=0;seen=new Set;
   eng=Engine.create({positionIterations:12,velocityIterations:10});eng.gravity.y=1.1;
   Composite.add(eng.world,Bodies.rectangle(W/2,40,BASE,80,{isStatic:true,friction:1,frictionStatic:12}));
-  shoes=[];count=0;cur=null;cam=camT=0;wait=0;dust=[];overT=0;combo=flash=golds=bonus=boxes=0;boxNext=false;label=say2=null;hits=maxc=0;turned=false;bag=[];mode='play';next(false)}
+  shoes=[];count=0;cur=null;cam=camT=0;wait=0;dust=[];overT=0;combo=flash=golds=bonus=boxes=0;best0=best;pop=tae=taeN=0;ochi=null;why='';fuku=0;boxNext=false;label=say2=null;hits=maxc=0;turned=false;bag=[];mode='play';hakoOff();if(!testing&&typeof toruOff==='function')toruOff();next(false)}
 const topY=()=>shoes.reduce((m,b)=>Math.min(m,b.bounds.min.y),0);
 function next(f){
   eng.gravity.y=count>=LV()[2]?.6:1.1;kept=false;
-  const a=R2(),b=R2(),c=R2(),d=R2(),K=KAZE[kaze(count)],w=K&&a<K[1]?(b<.5?-1:1)*(K[2]+c*(K[3]-K[2])):0;
+  const a=R2(),b=R2(),c=R2(),d=R2(),K=KAZE[kaze(count)],w=K&&(!M||M.wind)&&a<K[1]?(b<.5?-1:1)*(K[2]+c*(K[3]-K[2])):0;
   if(boxNext){boxNext=false;held={s:BOX,k:1,flip:false,wind:0}}else held={...take(),wind:w};
+  if(!testing&&!B&&!M&&!chal&&Z.nw.includes(held.s.id)){Z.nw=Z.nw.filter(i=>i!==held.s.id);saveZ()}
   if(held.gold)beep(1200,.25,'sine',.1);phase=d<.5?-1.57:1.57;cam0()}
 // 1足だけ取り置き。1回落とすまでに1度だけ入れかえられる
-function keepIt(){if(mode!=='play'||!held||B||kept)return;kept=true;const h={s:held.s,gold:held.gold,k:held.k,flip:held.flip};Object.assign(held,stash||take());stash=h;beep(520,.08,'triangle',.08)}
+function keepIt(){if(mode!=='play'||!held||B||kept||(M&&!M.keep))return;kept=true;const h={s:held.s,gold:held.gold,k:held.k,flip:held.flip};Object.assign(held,stash||take());stash=h;beep(520,.08,'triangle',.08)}
 function cam0(){camT=Math.min(0,topY()+150)}
 const swing=()=>W/2+Math.sin(phase)*(held?.s===BOX?70:100);
 const holdY=()=>topY()-150;
 function drop(x=swing()){
   if(mode!=='play'||!held)return;
   if(B)bdrop(x);
-  cur=make(held.s,x,holdY(),held.flip,held.k);cur.gold=held.gold;cur.wind=held.wind;cur.age=cur.calm=0;cur.hit=false;Body.setVelocity(cur,{x:0,y:3});
-  Composite.add(eng.world,cur);shoes.push(cur);held=null;beep(300,.05,'triangle',.05)}
+  cur=make(held.s,x,holdY(),held.flip,held.k);cur.gold=held.gold;cur.wind=held.wind;cur.age=cur.calm=0;cur.hit=false;cur.x0=cur.position.x;Body.setVelocity(cur,{x:0,y:3});
+  Composite.add(eng.world,cur);shoes.push(cur);if(!B&&!M&&!testing){if(an0&1){if(shoes.length>1)oboe(2)}oboe(1);if(cur.wind)oboe(8);if(shoes.length>2&&cur.flip!==shoes[shoes.length-2].flip)oboe(4)}held=null;beep(300,.05,'triangle',.05)}
 // 落ちたかどうか。台より下／1つ下の靴の横まで滑り落ちた／前に積んだ靴が元の高さから落ちた。横に引っかかっても負け
 const fell=(b,i)=>!b.isStatic&&(b.position.y>25||(i>0&&b.position.y>shoes[i-1].position.y-10)||(b!==cur&&b.y0!=null&&b.position.y>b.y0+30));
+// 崩れた時に、見て分かる事実だけを言う
+function kuzure(){const i=shoes.findIndex(fell),b=shoes[i];ochi={b,k:16};if(b!==cur||!cur.hit){why=b===cur?t('最後の靴が乗り切らなかった'):t('下から{0}足目がずれた',i+1);return}
+  const d=cur.dx||0;why=Math.abs(d)<28?t('最後の靴が乗り切らなかった'):cur.wind&&Math.sign(cur.wind)===Math.sign(d)&&Math.abs(cur.nx||0)>Math.abs(d)*.5?t('最後の靴が風で流された'):d>0?t('最後の靴が右にずれた'):t('最後の靴が左にずれた')}
 function step(){
+  if(B)bstep();     // 対戦の待ち時間は、固定のこまで数える
   if(mode!=='play'&&mode!=='over')return;
   if(held)phase+=(.026+Math.min(count,30)*.0011)*(held.gold?1.35:1);
   if(B&&mode==='play'&&(!cur||B.halt))return;     // 対戦では、落としている間だけ塔が動く
   for(const b of shoes)if(!b.isStatic)Body.setAngularVelocity(b,b.angularVelocity*T.spin);
   if(cur&&!cur.hit&&cur.wind)Body.setVelocity(cur,{x:cur.velocity.x+cur.wind*WIND,y:cur.velocity.y});
   Engine.update(eng,1000/60);
-  if(mode==='over'){if(++overT===40&&!testing)finish();return}
+  if(mode==='over'){if(++overT===(B?40:32)&&!testing)finish();return}
   if(shoes.some(fell)){
-    if(B){B.ready=true;if(!watching())bpost({t:'l'})}
-    if(!B||!watching()){mode='over';held=null;shake=calm?0:14;beep(90,.5,'sawtooth',.12);buzz(120);return}}
+    if(!B||bbreak()){kuzure();mode='over';held=null;shake=calm?0:14;beep(90,.5,'sawtooth',.12);buzz(120);return}}
   if(cur){
     cur.age++;
-    if(!cur.hit&&cur.age>3&&cur.speed<cur.vy*.7){cur.hit=true;shake=calm?0:4;beep(130,.12,'sine',.25);buzz(15);
+    if(!cur.hit&&cur.age>3&&cur.speed<cur.vy*.7){cur.hit=true;const u=shoes[shoes.length-2];cur.dx=cur.position.x-cur.ox-(u?u.position.x-u.ox:W/2);cur.nx=cur.position.x-cur.x0;cur.tilt=0;shake=calm?0:4;beep(130,.12,'sine',.25);buzz(15);
       for(let i=0;i<8;i++)dust.push({x:cur.position.x+(i-3.5)*18,y:cur.bounds.max.y,vx:(i-3.5)*.35,vy:-Math.random(),t:24})}
     if(cur.hit&&cur.s===BOX&&!cur.isStatic){const b=shoes[shoes.length-2];if(!b||Math.abs(cur.position.x-(b.position.x-b.ox))<75){Body.setAngle(cur,0);for(const o of shoes)if(!o.isStatic)Body.setStatic(o,true);flash=.6}}
-    cur.vy=cur.speed;
+    cur.vy=cur.speed;if(cur.hit)cur.tilt=Math.max(cur.tilt,Math.abs(cur.angle));
     const still=shoes.every(b=>b.isStatic||(b.speed<.25&&b.angularSpeed<.006));
     cur.calm=still?cur.calm+1:0;
     if(cur.hit&&(cur.calm>12||cur.age>210)){
       cur.y0=cur.position.y;
       if(B)return bsettle();
       const was=count,below=shoes[shoes.length-2],f=!cur.flip,mid=b=>b.position.x-b.ox;
-      if(cur.gold){golds++;if(!testing&&!Z.au.includes(cur.s.id)){Z.au.push(cur.s.id);saveZ()}}
+      if(cur.gold){golds++;if(!testing&&!M&&!Z.au.includes(cur.s.id)){Z.au.push(cur.s.id);saveZ()}}
       const isBox=cur.s===BOX,big=cur.k>1;if(isBox){bonus--;boxes++}else if(cur.gold||big)bonus++;
       count=shoes.length+bonus;
-      const passed=testing?null:heads().filter(p=>p.s>=was&&p.s<count).sort((a,b)=>b.s-a.s)[0],st=STAGE[Object.keys(STAGE).find(k=>was<k&&count>=k)];
-      if(isBox){say(t('固まった！'),cur);[0,5,12].forEach((n,i)=>setTimeout(()=>beep(440*2**(n/12),.18,'triangle',.16),i*70))}
+      const passed=testing||M?null:heads().filter(p=>p.s>=was&&p.s<count).sort((a,b)=>b.s-a.s)[0],st=STAGE[Object.keys(STAGE).find(k=>was<k&&count>=k)];
+      if(!testing)pop=1;
+      if(isBox){for(const b of shoes)if(!b.isStatic)Body.setStatic(b,true);say(t('固まった！'),cur);[0,5,12].forEach((n,i)=>setTimeout(()=>beep(440*2**(n/12),.18,'triangle',.16),i*70))}
       else if(Math.abs(mid(cur)-(below?mid(below):W/2))<T.pit&&Math.abs(cur.angle)<.12){
         // ぴったり：タワーがその場で固まる
         combo++;hits++;maxc=Math.max(maxc,combo);flash=1;for(const b of shoes)if(!b.isStatic)Body.setStatic(b,true);
-        if(combo%3===0){boxNext=true;say(t('{0}連続！ 靴箱が来る',combo),cur)}else say(t('ぴったり！')+(combo>1?' '+t('{0}連続',combo):''),cur);buzz(30);
+        if(combo%3===0&&(!M||M.box)){boxNext=true;say(t('{0}連続！ 靴箱が来る',combo),cur)}else say(t('ぴったり！')+(combo>1?' '+t('{0}連続',combo):''),cur);fuku=calm?0:1;if(combo%3===2&&(!M||M.box))say2=t('あと1回で靴箱');if(combo>2)kisu('pittari',cur);buzz(30);
         for(let i=0;i<18;i++){const a=i/18*6.28;dust.push({x:cur.position.x+Math.cos(a)*70,y:cur.position.y+Math.sin(a)*26,vx:Math.cos(a)*2,vy:Math.sin(a)*1.6,t:24,c:'#ffd21f'})}
         [0,7].forEach((n,i)=>setTimeout(()=>beep(660*2**((nota(Math.min(combo-1,13))+n)/12),.2,'sine',.16),i*80));
-      }else{combo=0;if(cur.gold||big)say(cur.gold?t('金の靴！ 2足分'):t('でかい！ 2足分'),cur)}
+      }else{combo=0;
+        // 大きく傾いてから立て直した、または端にぎりぎり乗った時だけ。1試合2回まで
+        const w=shoes[shoes.length-2],oya=w&&Math.abs(mid(cur)-mid(w))>=SW*.6;
+        if(!B&&cur.age<=210&&taeN<2&&count>=tae&&!(taifu(was)&&!taifu(count))&&((cur.tilt>=.21&&Math.abs(cur.angle)<.105)||oya)){taeN++;tae=count+4;say(t('耐えた！'),cur);buzz(40);[0,7,12].forEach((n,i)=>setTimeout(()=>beep(392*2**(n/12),.16,'triangle',.16),i*70));kisu('taeta',cur)}
+        else if(cur.gold||big)say(cur.gold?t('金の靴！ 2足分'):t('でかい！ 2足分'),cur)}
       // 持っている靴を全部積んだら1周。30足なら30種類で1周
       if(!isBox&&seen.add(cur.s.id).size===G.pool.length){seen.clear();lap++;say(t('{0}種類 全部積んだ！ {1}周目',G.pool.length,lap+1),cur);flash=1;[0,4,7,12,16].forEach((n,i)=>setTimeout(()=>beep(600*2**(n/12),.18,'triangle',.15),i*80))}
       if(st)say2=t(st);else if(passed)say2=t('{0}を抜いた！',name(passed));
       // 台風を抜けたら、塔がその場で固まる
       if(taifu(was)&&!taifu(count)){for(const b of shoes)if(!b.isStatic)Body.setStatic(b,true);flash=1;[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(440*2**(n/12),.2,'triangle',.16),i*80))}
-      cur=null;
+      if(!M&&!isBox&&count>best0&&best0)kisu('best',cur);
+      const done=cur;cur=null;M?.settled?.(done,count);
       const s=shoes[shoes.length-1-T.keep];if(s&&!s.isStatic)Body.setStatic(s,true);
       const w=PRIZES.some(p=>was<p[0]&&count>=p[0]);[0,4,7].slice(0,w?3:1).forEach((n,i)=>setTimeout(()=>beep(520*2**((n+nota((count-1)%14))/12),.12,'triangle',.12),i*90));
       checkQuest();next(f);goal()}}}
+const kisu=(k,b)=>{if(!testing&&!B&&typeof toru==='function')toru(k,b)};   // 人に見せたい場面を覚える（写真の部品）
 const DO=[0,2,4,5,7,9,11],nota=n=>(n=Math.max(0,n),DO[n%7]+12*(n/7|0));   // ドレミファソラシ
 const say=(t,b)=>{label={t,x:W/2,y:b.bounds.min.y-22,k:70}};
 function finish(){
   if(B)return bend(watching()||(B.cpu&&B.turn===1));
+  if(M){mode='end';label=say2=null;if(M.earn)earn();return M.end(count)}
   mode='end';label=say2=null;ev('end',{s:count,c:chal?1:0});const p=prize(count),nw=count>best;if(nw){best=count;try{localStorage.setItem('kutsu_best',best)}catch{}}
   const n=PRIZES.find(q=>q[0]>count);
-  $('endt').textContent=nw&&count?t('新記録！'):t('ベスト {0}足',best);$('endt').className=nw&&count?'new':'';
+  $('endt').textContent=nw&&count?best0?t('新記録！ +{0}足',count-best0):t('新記録！'):t('ベスト {0}足',best);$('endt').className=nw&&count?'new':'';
   $('n').innerHTML=count+'<small> '+t('足')+'</small>';
-  $('msg').textContent=p?`お店で${p}%引きの画面が出せます。`+(n?`あと${n[0]-count}足で${n[1]}%引き。`:''):n?`あと${n[0]-count}足で、お店で${n[1]}%引き。`:hits?t('ぴったり {0}回',hits):'';
+  $('msg').textContent=p?`お店で${p}%引きの画面が出せます。`+(n?`あと${n[0]-count}足で${n[1]}%引き。`:''):n?`あと${n[0]-count}足で、お店で${n[1]}%引き。`:why;
   const rv=rival(count);if(WEB&&rv&&rv.s-count<10)$('msg').textContent=t('あと{0}足で{1}を抜けた',rv.s-count+1,name(rv));
-  const j0=job(Z.all);$('show').style.display=p?'':'none';earn();const j1=job(Z.all);record();$('nx').textContent=nextTxt();$('job').textContent=(j1>j0?t('昇進！')+' ':'')+t(JOBS[j1][1])+(JOBS[j1+1]?t('（{0}まで あと{1}足）',t(JOBS[j1+1][1]),JOBS[j1+1][0]-Z.all):'');$('job').className=j1>j0?'up':'';chalEnd();if(fresh.length)showFresh();else view('end')}
+  const j0=job(Z.all);$('show').style.display=p?'':'none';earn();const j1=job(Z.all);record();$('nx').textContent=nextTxt();$('job').textContent=(j1>j0?t('昇進！')+' ':'')+t(JOBS[j1][1])+(JOBS[j1+1]?t('（{0}まで あと{1}足）',t(JOBS[j1+1][1]),JOBS[j1+1][0]-Z.all):'');$('job').className=j1>j0?'up':'';chalEnd();hakoOff();if(typeof toruEnd==='function')toruEnd();if(fresh.length)showFresh(true);else view('end');osanai()}
+// 連打が、結果の画面のボタンを押さないように、出た直後だけ受けない
+function osanai(){const e=$('end');e.inert=true;setTimeout(()=>{e.inert=false},180)}
 const prize=c=>PRIZES.reduce((m,p)=>c>=p[0]?p[1]:m,0);
 
 // ---- ランキング ----  1回ごとの記録 {s:足数,n:名前,t:時刻} を、スマホごとに上から10件残す
+let srv=null;   // サーバーが数えた自分の順位 [{n,s,rank}]
 let plays=[],nick='',now=null,tab='all',others=[],mine=null,saving=false,dirty=false;
 try{plays=JSON.parse(localStorage.getItem('kutsu_plays'))||[];nick=localStorage.getItem('kutsu_nick')||''}catch{}
 if(!plays.length&&best)plays=[{s:best,n:'',t:1}];   // ランキングの前の自己ベストを引きつぐ
@@ -451,10 +583,13 @@ const okPlay=p=>p&&Number.isFinite(p.s)&&p.s>0&&p.s<1000&&Number.isFinite(p.t);
 const order=(a,b)=>b.s-a.s||a.t-b.t,name=p=>String(p.n||t('名無し')).slice(0,8);
 function tidy(){const seen=new Set;plays=plays.filter(p=>okPlay(p)&&!seen.has(p.t)&&seen.add(p.t)).sort(order).slice(0,10)}
 function record(){now=null;if(count){now={s:count,n:nick,t:Date.now()};plays.push(now);tidy();keep()}board()}
-function keep(){try{localStorage.setItem('kutsu_plays',JSON.stringify(plays));localStorage.setItem('kutsu_nick',nick)}catch{}sync()}
+function keep(){try{localStorage.setItem('kutsu_plays',JSON.stringify(plays));localStorage.setItem('kutsu_nick',nick);localStorage.setItem('kutsu_machi',1)}catch{}miss=0;sync()}
+// 送れていない記録があれば、間をあけて送り直す。通信が戻った時・画面に戻った時・次に開いた時にも送る
+let miss=0,again0;const machi=()=>{try{return!!localStorage.getItem('kutsu_machi')}catch{return false}};
+const resync=()=>{if(machi()&&!document.hidden){miss=0;sync()}};addEventListener('online',resync);document.addEventListener('visibilitychange',()=>{resync();if(!document.hidden&&mode==='start'&&$('start').classList.contains('on'))lobby()});
 async function sync(){   // 書きこみは1つずつ
   if(!mine)return;dirty=true;if(saving)return;saving=true;
-  while(dirty){dirty=false;try{await mine.set({p:plays.map(({s,n,t})=>({s,n,t})),z:Z})}catch{break}}saving=false}
+  while(dirty){dirty=false;try{await mine.set({p:plays.map(({s,n,t})=>({s,n,t})),z:Z});if(!dirty){miss=0;try{localStorage.removeItem('kutsu_machi')}catch{}}}catch{clearTimeout(again0);if(++miss<6)again0=setTimeout(sync,4e3*3**miss);break}}saving=false}
 function board(){
   let l;
   if(tab==='me')l=[...plays];
@@ -464,7 +599,7 @@ function board(){
   l.sort(order);
   const isNow=p=>p===now||(tab==='all'&&now&&plays.includes(p)&&name(p)===name(now));
   const at=l.findIndex(isNow),row=(p,i,g)=>{const li=document.createElement('li'),a=document.createElement('b'),b=document.createElement('span'),c=document.createElement('b');
-    a.textContent=t('{0}位',i+1);b.textContent=name(p)+'';c.textContent=t('{0}足',p.s);li.append(a,b,c);if(isNow(p))li.className='now'+(g?' gap':'');return li};
+    const real=tab==='all'&&others.length>=99&&i>=99?srv?.find(q=>q.s===p.s&&(q.n||'')===(p.n||''))?.rank??0:i+1;a.textContent=real?t('{0}位',real):t('100位圏外');b.textContent=name(p)+'';c.textContent=t('{0}足',p.s);li.append(a,b,c);if(isNow(p))li.className='now'+(g?' gap':'');return li};
   $('rank').replaceChildren(...l.slice(0,5).map((p,i)=>row(p,i)),...(at>4?[row(l[at],at,true)]:[]));
   if(!l.length){const li=document.createElement('li');li.style.display='block';li.textContent=t('まだ誰もいない');$('rank').append(li)}
   $('tabAll').setAttribute('aria-pressed',tab==='all');$('tabMe').setAttribute('aria-pressed',tab==='me')}
@@ -477,10 +612,11 @@ $('nickok').onclick=()=>{if(!nick){$('nick').focus();return}$('nick').blur();kee
 $('nick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('nickok').click()}};
 if(WEB)(async()=>{   // ウェブ版のランキング：このスマホの番号（ただの乱数）と、名前、足数だけを送る
   let id='';try{id=localStorage.getItem('kutsu_id')||'';if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('kutsu_id',id)}}catch{}
-  const take=async r=>{if(!r.ok)throw 0;const j=await r.json();others=j.top.filter(t=>t.i!==j.me).map(t=>({id:t.i,p:[{s:t.s,n:t.n,t:t.t}].filter(okPlay)}));board()};
+  const take=async r=>{if(!r.ok)throw 0;const j=await r.json();srv=j.mine||null;others=j.top.filter(t=>t.i!==j.me).map(t=>({id:t.i,p:[{s:t.s,n:t.n,t:t.t}].filter(okPlay)}));board()};
   if(id){send=o=>fetch(API,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({id,...o})}).catch(()=>{});ev('open')}
+  if(id)mine={set:async({p})=>{const m=new Map;for(const q of p)if(!m.has(name(q)))m.set(name(q),{s:q.s,n:q.n});await take(await fetch(API,{method:'POST',signal:AbortSignal.timeout?.(12e3),headers:{'content-type':'text/plain'},body:JSON.stringify({id,p:[...m.values()]})}))}};
+  if(id&&machi())sync();
   try{await take(await fetch(API,{headers:{'x-kutsu':id}}))}catch{}
-  if(id)mine={set:async({p})=>{const m=new Map;for(const q of p)if(!m.has(name(q)))m.set(name(q),{s:q.s,n:q.n});await take(await fetch(API,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({id,p:[...m.values()]})}))}};
 })();
 else (async()=>{try{
   const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]),id=await user?.id();if(!db)return;
@@ -493,14 +629,16 @@ else (async()=>{try{
       if(Array.isArray(old))plays.push(...old.filter(okPlay).map(p=>({...p})));
       tidy();if(plays[0]&&plays[0].s>best)best=plays[0].s;mine=db.doc('scores/'+id);if(n)keep()}
     board()},()=>{})}catch{}})();
-function goal(){$('keep').hidden=!!B||mode!=='play';if(B)return bgoal();
+function goal(){$('keep').hidden=!!B||mode!=='play'||!!(M&&!M.keep);if(B)return bgoal();if(M){$('goal').textContent=mode==='play'?M.goal?.()??'':'';return}
   if(chal&&mode==='play'){$('goal').textContent=count>chal.s?t('{0}に勝った！',pal()):t('あと{0}足で\n{1}に勝ち',chal.s-count+1,pal());return}
-  const n=PRIZES.find(q=>q[0]>count);$('goal').textContent=n?`あと${n[0]-count}足で${n[1]}%引き`:(()=>{const v=mode==='play'&&rival(count);return v&&(v.s<best||count>best||!best)?t('あと{0}足で\n{1}超え',v.s-count+1,name(v)):!best?'':count>best?t('新記録！'):t('ベスト {0}',best)})();if(mode==='play'){const q=quest(),m=document.createElement('small');m.className=q.ok?'ok':'';m.textContent=q.ok?t('お題クリア！'):q.t+(q.k===4&&turned?t('（今回は失敗）'):`\n${q.now}/${q.n}`);$('goal').append(m)}}
-function view(v){$('sh').classList.remove('on');for(const i of['start','end','pass','got','zukan','vs','how'])$(i).classList.toggle('on',i===v);$('flip').hidden=!!v;$('keep').hidden=!!v||!!B;$('lang').hidden=v!=='start'}
+  const n=PRIZES.find(q=>q[0]>count);$('goal').textContent=n?`あと${n[0]-count}足で${n[1]}%引き`:(()=>{const v=mode==='play'&&rival(count);return v&&(v.s<best||count>best||!best)?t('あと{0}足で\n{1}超え',v.s-count+1,name(v)):!best?'':count>best?t('新記録！'):t('ベスト {0}',best)})();if(mode==='play'){const q=quest(),m=document.createElement('small');m.className=q.ok?'ok':'';m.textContent=q.ok?t('お題クリア！'):q.k===4&&turned?t('お題失敗 ✕'):q.t+`\n${q.now}/${q.n}`;$('goal').append(m)}}
+// 遊んでいる間の「あと何足で新しい靴」。あと5足から出す
+const atoN=()=>{if(mode!=='play'||B||M||testing||!lockN())return'';const n=need()-Z.pt-count;return fresh.length||n<1?t('新しい靴 ゲット！'):n<6?t('あと{0}足で 新しい靴',n):''};
+function view(v){$('sh').classList.remove('on');for(const i of['start','end','pass','got','zukan','vs','how'])$(i).classList.toggle('on',i===v);$('flip').hidden=!!v;$('flip').classList.toggle('hint',best<5);$('keep').hidden=!!v||!!B||!!(M&&!M.keep);$('lang').hidden=v!=='start'}
 
 // ---- 友達に挑戦状を送る ----  リンクに、靴の順番の番号・出る靴・足数・名前を入れる
 const PAGE=location.protocol.startsWith('http')&&WEB?location.origin+location.pathname:'https://omt-inc.com/game/kutsu-tower/';
-const chalUrl=()=>PAGE+'?c='+[G.seed.toString(36),maskOf(G.pool).toString(36),count.toString(36)].join('-')+(nick?'&n='+encodeURIComponent(nick):'');
+const chalUrl=()=>PAGE+'?c='+[G.seed.toString(36),maskOf(G.pool).toString(36),count.toString(36)].join('-')+'&r=2'+(nick?'&n='+encodeURIComponent(nick):'');
 // 送り先を選ぶ画面。スマホの共有の一覧（navigator.share）を使う。出せないブラウザだけ、コピーしてインスタのメッセージの画面を開くボタンを出す
 let shText='';
 function share(text,url,pic){$('sh').classList.toggle('tana',!!pic);if(!pic)$('shp').removeAttribute('src');$('shx').href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);shText=text+'\n'+url;$('shl').href='https://line.me/R/share?text='+encodeURIComponent(shText);$('shc').textContent=t('リンクをコピー');$('shm').textContent=text;$('shi').hidden=!($('sho').hidden=!navigator.share);$('sh').dataset.url=url;$('sh').dataset.text=text;$('sh').classList.add('on')}
@@ -531,13 +669,113 @@ async function tanaPic(){
 $('zs').onclick=async()=>{okuri('tana');$('zs').disabled=true;try{const b=await tanaPic();tana=new File([b],'kutsudana.jpg',{type:'image/jpeg'});share(t('くつタワーの靴棚、{0}/{1}足 集まった。',mineShoes().length,SHOES.length),PAGE,true);if($('shp').src)URL.revokeObjectURL($('shp').src);$('shp').src=URL.createObjectURL(b)}finally{$('zs').disabled=false}};
 // ストーリーとTikTokは、ウェブから画像を直接わたす入口が無い。スマホの共有の画面を出して選んでもらう。無ければ画像を保存する
 const sendPic=async k=>{okuri(k);if(navigator.canShare?.({files:[tana]}))try{await navigator.share({files:[tana]});return}catch(e){if(e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=$('shp').src;a.download='kutsudana.jpg';a.click();$('shm').textContent=t('画像を保存して投稿してね。保存されない時は、上の画像を長押し')};
+  const a=document.createElement('a');a.href=$('shp').src;a.download=tana.name;a.click();$('shm').textContent=t('画像を保存して投稿してね。保存されない時は、上の画像を長押し')};
 $('shs').onclick=()=>sendPic('story');$('sht').onclick=()=>sendPic('tiktok');
 const sendChal=()=>{share(t('くつタワーで{0}足積んだ。超えられる？',count),chalUrl())};
 function chalEnd(){$('send').style.display=count?'':'none';$('send').textContent=t(chal?'結果を送り返す':'友達に挑戦状を送る');if(!chal){const m=document.createElement('small');m.textContent=t('{0}足を超えられるか勝負',count);$('send').append(m)}if(!chal)return;const d=count-chal.s,n=pal();
   $('msg').textContent=d>0?t('{0}に{1}足差で勝った！',n,d):d?t('{0}の{1}足まで あと{2}足',n,chal.s,-d):t('{0}と引き分け',n)}
 
+// ---- 今日の勝負 ----  日本の日付と版だけで、靴の組・順番・向き・金・風・大小が決まる。全員が同じ条件で、何回でも挑戦できる
+// 靴の一覧（KYOU_L）・靴の形・種の表・動きの決まりのどれかを変える時は、KYOU_V と server.mjs の DAILY_V を一緒に1つ上げる。SHOES に靴を足しただけなら、そのままでよい
+const KYOU_V=1,KAPI=API.replace('scores','daily');
+const KYOU_L='gt smile qboots bunny red navy t2000 leo week brunch armor berry bowl cartblue dino divyel floatpk iris kanga lazy monet ogstar paris puff qorange resred terrain tlyel trackb wimb bbimp-brilliant-goal-silver bbimp-cartoon-runner-black bbimp-cartoon-sneakers-hairy-brown bbimp-cartoon-sneakers-shadow-mocha bbimp-catoon-sneaker-black bbimp-catoon-sneaker-white bbimp-football-shoes-black bbimp-football-shoes-silver bbimp-football-shoes-white bbimp-phantom-canvas-high-black bbimp-phantom-canvas-low-black bbimp-puff-lock-slippers-carbon-black bbimp-qboots-black bbimp-twist-canvas bbimp-x-mental-free-burger-slippers cartoon-kangaroo-sneakers-yellow ocai-ballet-trainer-blue ocai-ballet-trainer-quercus-brown ocai-ballet-trainer-shining-red ocai-ballet-trainer-silk-black ocai-biscuit-grey-denim ocai-blanchigh-canvas-black ocai-blanchigh-new-white ocai-blanchigh-pure-white ocai-colorist-classic-red ocai-colorist-cream-beige ocai-colorist-denim-black ocai-colorist-navy-lnk ocai-colorist-silver-metallic ocai-disk-runner-black ocai-disk-runner-black-silver ocai-disk-runner-chimes-white ocai-disk-runner-light-silver ocai-disk-runner-vintage-black ocai-disk-runner-vintage-white ocai-float-blue-frida ocai-float-glacier-white ocai-float-moka-brown ocai-float-red-berry ocai-german-trainer-cheese-white ocai-glow-runner-black ocai-glow-runner-snow-white ocai-kwondo-shoes-ficelle-beige ocai-kwondo-shoes-saddle-black ocai-kwondo-shoes-sand-brown ocai-paris-boots-le-marais ocai-paris-boots-light-denim ocai-retro-001-dyed-blue ocai-retro-001-white ocai-runtech-3-0-black ocai-runtech-3-0-light-maroon ocai-runtech-3-0-moon-silve ocai-runtech-3-0-raspberry-pink ocai-runtech-3-0-retro-gray ocai-smile-canvas-vanilla-white ocai-terrain-canyon-black ocai-x-runner-bandage-gray ocai-x-runner-galaxy-silver ocai-x-runner-mist-grey ocai-x-runner-moon-grey ocai-x-runner-snowy-white ocai-x-runner-storm-brown old-order-90s-sneaker-old-white old-order-bowling-bourbon-brown old-order-bowling-vanilla-champagne old-order-canvas-chaos-high-chaos-black old-order-canvas-chaos-low-chaos-black old-order-canvas-deck-black old-order-canvas-deck-white old-order-cyper-rock-black old-order-cyper-vision-silver old-order-free-cloud-beige old-order-free-core-black old-order-free-titan-silver old-order-lazy-whiskey-brown old-order-obread-cocoa-beige old-order-obread-vanilla-white old-order-ogoal-series-panda-black old-order-ogoal-series-vintage-brown old-order-ogoal-space-silver old-order-one-week-black old-order-one-week-cognac-brown old-order-oo-canvas-black old-order-oo-canvas-tweed-dark-tweed old-order-oo-canvas-white old-order-oo-comic-denim-canvas old-order-resculpt-craie-himalaya old-order-resculpt-gris-pale old-order-resculpt-jaune-amber old-order-resculpt-natural-sable old-order-resculpt-noir-etain-1 old-order-skater-001-black-blue old-order-skater-001-panda old-order-skater-001-white old-order-soccer-cactus-brown old-order-soccer-retro-silver old-order-summer-runner-blue-malte old-order-summer-runner-burgundy-red old-order-summer-runner-ganache-brown old-order-summer-runner-starry-white old-order-track-black-obsidian old-order-track-meteorite-black old-order-track-mica-white old-order-track-silver-pyroxene old-order-turbo-2000-destroyed-black old-order-turbo-gt-black old-order-turbo-gt-destroyed-black old-order-turbo-gt-jewelry-silver old-order-turbo-gt-light-bone old-order-turbo-gt-original-gray old-order-turbo-gt-vintage-white old-order-turbo-lite-2-0-avocado old-order-turbo-lite-2-0-carbon-black old-order-turbo-lite-2-0-red old-order-turbo-lite-2-0-speed-silver old-order-turbo-lite-2-0-tennis-white old-order-turbo-lite-apex-black old-order-turbo-lite-black-1 old-order-turbo-lite-black-ballet old-order-turbo-lite-brown-tales old-order-turbo-lite-ebony-brown old-order-turbo-lite-golden-black old-order-turbo-lite-milton-beige-1 old-order-turbo-lite-olive old-order-turbo-lite-scarlet-echo old-order-turbo-lite-silver-trance old-order-turbo-lite-slip-silver old-order-turbo-lite-white old-order-turbo-lite-white-sable old-order-turbo-s-black-cambon old-order-turbo-s-liquid-silver old-order-turbo-s-special-edition-starry-black old-order-waffle-amber-hour old-order-waffle-blue-note old-order-waffle-dark-voyage old-order-x-afgk-skater-001-pro old-order-x-afgk-skater-skater-001-pro oldo-rder-brunch-brown-saddle oldorder-brunch-maroon-mane oldorder-canvas-high-white oldorder-division-bleu-brume oldorder-one-week-curve-cream oldorder-one-week-curve-navy oldorder-one-week-cyan-cloud oldorder-one-week-silvered-wood oldorder-turbo-2000-glacier-white old-order-turbo-lite-golden-brown oldorder-turbo-gt-dark-tokyo bbimp-puff-lock-slippers-brown'.split(' ');
+// 日ごとの種（36進3文字ずつ）。先に計算して、難しさが中くらいの組だけを並べてある。最後まで行ったら最初に戻る
+const KYOU_T='14p2031me1jm23n1w12og1df2v73a71a92nn1bs2yh28w3gc14u1nu21117q33c1nj1ag27n1nx3bd29o2kc1cp1ap23w2qo2wi2kz2yd3ft14r1t82kh10q1z61f82jk1fd3a51ba12432a2d41sq3ba35o3g029117k1kc1h716g20p1811vn2bq1l01sk13p1t11vu3591xn2aj1s31cj2y02ml1h010s38b1pl31p2ma2g213q3fg2l72mk3da1lg2bx2tk1s21i92ku37b2m919p2xn1vb2qt35y2zi37v3bm1im2mu2441wb22w1hk1gh1xu28l18l31c1tr38z3e022q3at2ax1l43dg1to1wo23v1u92lw21d28e1fx37t20n1ex1c62ft2pl2dz1ao1zx2sl28j2e32ci2uw11317i3cj36q1xk2ew23019r1s516120818e2t419b1np19z12b1xb3bo21x2mr1yj2ww1dk3ee1q71051x126o2s83ca2of3fv21u3eq1561642tl10l3fo14x1o330w1hz3b810c1vj23r12j1e52gq38y2c51gn3ab10z2lk39g36s3041ay19j17b2w516l1r51sl2zy1hu1r918k2b03dq1tp25m1hl2yt19g1zy11y1zz2vu28d24228b35z2a81y91m239a2oz3d32oc1u61bc34l2c72tc2i42jb2322pi2nl1rj1rh2s51pm2fo2rf1hv31f1an2d621o2zm2ha3382we2rt2wk1bv3253011b334i14c1lv3e71qs1nl2ni1261d62u31bg1if1682wg37j1ac2ad39r2gv2p91td2zf33w1732y81d725f2411e22v92ls2uj2s41ht10a1c23321dl1te1al1v91oc2cc2931fc1ys3242xi2r730e25429w2w31bb1vw3281mt39s2l42xx18i2kw2to2be2lb33s25b3c538j1a42yx2w41x32gd29d1jk2mc28q34b18m3bz16u2zh1j72pj2uf1421c32yn37u3gw1l12nk3gp1kw27w1r33ar3cg';
+const kySeed=d=>{const n=KYOU_T.length/3,i=((Date.parse(d)/864e5-20816)%n+n)%n;return parseInt(KYOU_T.substr(i*3,3),36)};
+const kyPool=seed=>{const r=rnd(seed^0x4b594f55),l=KYOU_L.slice();for(let i=0;i<10;i++){const j=i+(r()*(l.length-i)|0);[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,10).map(id=>SHOES.find(s=>s.id===id)).filter(Boolean)};
+const kyouM=seed=>({k:'kyou',seed,pool:kyPool(seed),keep:true,earn:true,wind:true,size:true,gold:10,box:true});
+// この端末の、その日のいちばん {d:日付,v:版,s:足数,sent:送れたか}
+let KY=null;
+function kyMine(d){let o=KY;try{o=JSON.parse(localStorage.getItem('kutsu_kyou'))||KY}catch{}return o?.d===d&&o.v===KYOU_V&&Number.isInteger(o.s)&&o.s>0?o:{d,v:KYOU_V,s:0,sent:true}}
+const kySave=o=>{KY=o;try{localStorage.setItem('kutsu_kyou',JSON.stringify(o))}catch{}};
+// 順位の読み書き。1つずつ順番に。だめでも遊べる。KB=受け取った順位 kyNg=出せない訳（off・old・day）
+let KB=null,kyNg='',kyTried='',kyQ=Promise.resolve(),kyD='';
+const kyId=()=>{try{return localStorage.getItem('kutsu_id')||''}catch{return''}};
+function kySync(d){if(!WEB)return kyQ;const was=kyMine(d);return kyQ=kyQ.then(async()=>{
+  const c=kyMine(d),m=c.s>=was.s?c:was,id=kyId(),na=KB?.d===d&&KB.mine&&!KB.mine.n&&nick&&nick!==kyTried,up=id&&m.s&&(!m.sent||na),signal=AbortSignal.timeout?.(8000);
+  try{if(up)kyTried=nick;
+    const r=await(up?fetch(KAPI,{method:'POST',keepalive:true,signal,headers:{'content-type':'text/plain'},body:JSON.stringify({id,d,v:KYOU_V,s:m.s,n:nick})}):fetch(KAPI+'?d='+d,{signal,headers:id?{'x-kutsu':id}:{}}));
+    if(!r.ok)throw r.status;const j=await r.json();if(!Array.isArray(j?.top))throw 0;
+    KB={d,me:j.me,top:j.top.filter(p=>Number.isInteger(p?.s)),mine:j.mine||null,total:+j.total||0};kyNg='';
+    const o=kyMine(d);if(up&&o.s===m.s&&!o.sent)kySave({...o,sent:true})
+  }catch(e){kyNg=e===409?'old':e===400?'day':'off'}
+  if(kyD===d)kyDraw()})}
+// 順位の表。上から5人と、自分
+function kyList(ol,d){
+  const m=kyMine(d),b=KB?.d===d?KB:null,l=b?b.top.filter(p=>p.i!==b.me):[],me=m.s?{s:m.s,n:nick||b?.mine?.n,t:b?.mine?.s===m.s?b.top.find(p=>p.i===b.me)?.t??1/0:1/0}:null;
+  if(me)l.push(me);l.sort((p,q)=>q.s-p.s||p.t-q.t);
+  const at=l.indexOf(me),no=b&&me?b.mine?.s===m.s?b.mine.rank:at<99||b.total<100?at+1:0:0;
+  const row=(p,i)=>{const li=document.createElement('li');li.append(...[t('{0}位',i),name(p),t('{0}足',p.s)].map((w,k)=>{const e=document.createElement(k===1?'span':'b');e.textContent=w;return e}));if(p===me)li.className='now'+(i>5?' gap':'');return li};
+  $(ol).replaceChildren(...(b?[...l.slice(0,5).map((p,i)=>row(p,i+1)),...(at>4&&no?[row(me,no)]:[])]:[]));
+  return{m,no,total:b?Math.max(b.total,l.length):0,empty:b&&!l.length}}
+const kyWhy=(d,e)=>!WEB?'':kyNg==='old'?t('新しい版があります。ページを開き直してください'):kyNg==='day'?t(d===today()?'端末の日付がずれているので、順位を出せません':'日付が変わったので、順位には入りません'):kyNg?t('今は順位を出せません。記録はこの端末に残ります'):e?t('まだ誰もいない'):'';
+function kyDraw(){const d=kyD,z=$('kyouend').classList.contains('on'),r=kyList(z?'kyel':'kyl',d),p=r.no?t('{0}位 / {1}人',r.no,r.total):'';
+  $(z?'kyew':'kyw').textContent=kyWhy(d,r.empty);
+  if(z)$('kyer').textContent=[t('今日のいちばん {0}足',r.m.s),p].filter(Boolean).join('　');else $('kym').textContent=r.m.s?[t('今日のいちばん {0}足',r.m.s),p].filter(Boolean).join('　'):t('今日はまだ遊んでいない')}
+// 始める前の画面
+function kyou(){if(mode!=='start')home();const d=kyD=today();kyNg='';$('kyd').textContent=d.slice(5).split('-').map(Number).join('/');
+  $('kys').replaceChildren(...kyPool(kySeed(d)).map(s=>{const i=document.createElement('img');i.src='img/'+s.id+'.webp';i.alt=s.name;return i}));view('kyou');$('kyou').scrollTop=0;kyDraw();kySync(d)}
+// 日付は始めた時に決まる。遊んでいる間に日付が変わっても、その塔は始めた日の分
+function kyGo(){const d=today();if(kyD!==d)return kyou();start({...kyouM(kySeed(d)),d,goal:()=>{const s=kyMine(d).s;return t('今日の勝負')+(s?'\n'+(count>s?t('新記録！'):t('ベスト {0}',s)):'')},end:n=>kyEnd(d,n)})}
+function kyEnd(d,n){const o=kyMine(d),nw=n>o.s,j=job(Z.all);if(nw)kySave({d,v:KYOU_V,s:n,sent:false});kyD=d;kyNg='';
+  $('kyn').textContent=n;$('kyu').textContent=' '+t('足');$('kynew').textContent=nw?t('新記録！'):why;$('kynew').className=nw?'':'why';$('kyx').textContent=j>job(Z.all-n)?t('昇進！')+' '+t(JOBS[j][1]):nextTxt();$('kynm').hidden=!WEB||!!nick;$('kysend').hidden=!n;hakoOff();
+  if(fresh.length){showFresh();$('kyres').append(...$('gots').querySelectorAll('.bx'))}   // 新しい靴の箱は、この画面の中に出す
+  view('kyouend');const e=$('kyouend');e.scrollTop=0;e.inert=true;setTimeout(()=>{e.inert=false},180);   // 連打が、出た直後のボタンを押さないように
+  kyDraw();kySync(d)}
+$('kygo').onclick=kyou;$('kyb').onclick=$('kyhome').onclick=home;$('kyst').onclick=$('kyagain').onclick=kyGo;
+$('kysend').onclick=()=>share(t('くつタワーの今日の勝負で{0}足積んだ。みんな同じ靴、同じ順番。超えられる？',kyMine(kyD).s),PAGE+'?k=1');
+$('kynok').onclick=()=>{const n=cut($('kynick').value);if(!n){$('kynick').focus();return}nick=n;$('nick').value=n;nickBtn(true);try{localStorage.setItem('kutsu_nick',n)}catch{}$('kynick').blur();$('kynm').hidden=true;kyDraw();kySync(kyD)};
+$('kynick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('kynok').click()}};
+// 画面の出し入れと、リンク（?k=1）から来た時。元の働きに足す
+{const v0=view,a0=arrive;
+  view=v=>{v0(v);for(const i of['kyou','kyouend'])$(i).classList.toggle('on',i===v);$('kygo').hidden=v!=='start'||!!chal;const s=kyMine(today()).s;$('kygos').textContent=s?t('ベスト {0}足',s):t('全員同じ靴')};
+  arrive=()=>{a0();if(!chal&&new URLSearchParams(location.search).get('k')==='1')kyou();else if(!kyMine(today()).sent)kySync(today())}}   // 前に送れなかった分を、その日のうちだけ送り直す
+// ---- 奇跡の一足の写真 ----  1試合で1枚だけ、いちばん見せたい瞬間を値で覚えておき、結果の画面から縦1080×1920の画像にして送る
+// toru(種類,靴)=積めた瞬間（足数を足した後） toruOff()=新しい試合の前 toruEnd()=結果の画面が出る時
+const TORU=['pittari','best','taeta','chaos'];   // 右ほど見せたい
+let ban=null,banU='',banF=null,banL=null;        // ban=覚えた瞬間 banU・banF=作った画像 banL=ロゴ
+function toru(shu,b){
+  const r=TORU.indexOf(shu);if(r<0||!b||B||testing||ban&&(r<ban.r||r===ban.r&&count<ban.n))return;
+  const at=shoes.indexOf(b),l=shoes.slice(Math.max(0,Math.min(shoes.length-8,at<0?1/0:at)));if(at<0)l.push(b);
+  ban={r,shu,n:count,combo,ame:taifu(count),end:count,h:l.indexOf(b),l:l.map(o=>({s:o.s,x:o.position.x,y:o.position.y,a:o.angle,f:o.flip,ox:o.ox,oy:o.oy,g:!!o.gold,k:o.k,v:[o.bounds.min.x,o.bounds.max.x,o.bounds.min.y,o.bounds.max.y]}))}}
+function toruOff(){ban=null;$('shot').hidden=true;$('shot').firstElementChild.width=0;banOff()}
+function banOff(){if(!banU)return;if($('shp').src===banU)$('shp').removeAttribute('src');URL.revokeObjectURL(banU);if(tana===banF)tana=null;banU='';banF=null}
+// 写真の文字とロゴと靴の絵がそろうのを待つ。来ない時は2.5秒であきらめて、今ある物で描く
+const banWait=p=>Promise.race([nap(2500),Promise.all([document.fonts?.load('400 99px '+FONT,banTxt(p).join('')+t('くつタワー')).catch(()=>{}),banL?.complete||new Promise(k=>{banL=new Image;banL.onload=banL.onerror=k;banL.src='img/oo-logo.webp'}),...p.l.map(o=>o.s.img&&!o.s.img.complete&&o.s.img.decode().catch(()=>{}))])]);
+function toruEnd(){
+  const e=$('shot'),p=ban;e.hidden=!p;if(!p)return;p.end=count;e.classList.toggle('k',count>99);$('end').querySelector('.res').append(e);
+  const c=e.firstElementChild;c.width=270;c.height=480;const go=()=>{const x=c.getContext('2d');x.setTransform(.25,0,0,.25,0,0);banDraw(x,p)};go();banWait(p).then(()=>{if(ban===p)go()})}
+// [小さい行, 大きい行, 足数, 靴の名前, 遊んだ人]
+function banTxt(p){const[a,b]=(p.shu==='chaos'?t('これ、\n乗った。'):p.shu==='taeta'?t('これ、\n耐えた。'):p.shu==='best'?t('自己ベスト\n{0}足',p.end):t('ぴったり\n{0}連続',p.combo)).split('\n'),s=p.l[p.h].s;return[a,b,p.shu==='best'?'':t('{0}足目',p.n),s===BOX?t('靴箱'):s.name,nick]}
+function banDraw(x,p){
+  const q=Math.min(p.n/6.7,2.999),i=q|0,d=Math.max(0,(q-i-.6)/.4),sora=k=>mix(SKY[i][k],SKY[i+1][k],d);
+  x.fillStyle=sora(0);x.fillRect(0,0,1080,1920);
+  if(p.n>12){x.fillStyle='#fff';for(const[a,b,c]of STARS){const X=a*3,V=(b+1300)*-1.28;if(V<240||V>920||V>360&&V<760&&X>900)x.fillRect(X,V,c*3,c*3)}}   // 星は文字と重ねない（点に見えるので）
+  if(p.ame){x.strokeStyle='#cfe6f5';x.globalAlpha=.4;x.lineWidth=4;x.beginPath();for(let j=0;j<60;j++){const X=j*233.7%1140-40,V=j*.618%1*1980-60;x.moveTo(X,V);x.lineTo(X+38,V+70)}x.stroke();x.globalAlpha=1}
+  // 塔。主役を大きく、画面の下まで続ける。横に広い塔は少し小さくする。それでも入らない下の靴は、はしが切れてよい
+  const me=p.l[p.h],top=Math.min(...p.l.map(o=>o.v[2])),near=p.l.filter(o=>o.v[2]<top+150),L=Math.min(...near.map(o=>o.v[0])),R=Math.max(...near.map(o=>o.v[1])),S=Math.min(4.3,Math.max(3.5,980/(R-L)),980/(me.v[1]-me.v[0])),Y=960,h=500/S,mx=Math.max(me.v[1]-h,Math.min(me.v[0]+h,(L+R)/2));
+  x.save();x.translate(540,Y);x.scale(S,S);x.translate(-mx,-top);
+  if(i>1&&d>.5){x.fillStyle='#34375c';x.beginPath();x.arc((me.v[0]+me.v[1])/2,(me.v[2]+me.v[3])/2,460/S,0,7);x.fill()}   // 宇宙では黒い靴が沈むので、後ろに月を置く
+  for(const o of p.l)if(o!==me)banPic(x,o);
+  // 主役だけを明るく残す
+  x.fillStyle=sora(0);x.globalAlpha=.32;x.fillRect(-900,top-900,2160,2900);x.globalAlpha=1;
+  x.fillStyle=sora(1);x.fillRect(-900,80,2160,900);x.fillStyle='#e04a14';x.fillRect(W/2-BASE/2+6,22,BASE-12,58);x.fillStyle='#ff6a2b';x.fillRect(W/2-BASE/2,0,BASE,24);x.fillStyle='#fff8e8';x.textAlign='center';x.font='400 22px '+FONT;x.fillText('OLD ORDER',W/2,59);
+  banPic(x,me);x.restore();
+  // 文字。上の250pxはインスタの名前とかぶるので空ける
+  const[a,b,n,name,who]=banTxt(p),put=(s,X,V,z,w=952)=>{x.font='400 '+z+'px '+FONT;const m=x.measureText(s).width;if(m>w)x.font='400 '+(z=z*w/m|0)+'px '+FONT;x.fillStyle='#0d1b2a55';x.fillText(s,X,V+z*.05);x.fillStyle='#fff';x.fillText(s,X,V);return Math.min(m,w)};
+  if(banL?.naturalWidth)x.drawImage(banL,64,268,220,220*banL.naturalHeight/banL.naturalWidth);
+  x.textAlign='right';put(t('くつタワー'),1016,296,40);put('omt-inc.com/game/kutsu-tower',1016,336,27);
+  x.textAlign='left';put(a,58,500,120);put(b,50,750,250);
+  const w=n?put(n,64,880,92)+36:0;put(name,64+w,who?838:880,44,952-w);if(who)put(who,64+w,890,38,952-w)}
+function banPic(x,o){const s=o.s;x.save();x.translate(o.x,o.y);x.rotate(o.a);x.translate(-o.ox,-o.oy);x.scale(o.k,o.k);
+  if(s===BOX){x.fillStyle='#d9b382';x.fillRect(-95,-10,190,32);x.fillStyle='#c39a66';x.fillRect(-100,-22,200,14);x.fillStyle='#1b1b1b';x.textAlign='center';x.font='400 17px '+FONT;x.fillText('OLD ORDER',0,12)}
+  else{if(o.f)x.scale(-1,1);x.imageSmoothingQuality='high';if(s.img.naturalWidth)x.drawImage(o.g?gold(s):s.img,-SW/2,-s.dh/2,SW,s.dh);else{x.fillStyle='#b9b4aa';x.beginPath();s.pts.forEach((v,j)=>x[j?'lineTo':'moveTo'](v.x-SW/2,v.y-s.dh/2));x.fill()}}x.restore()}
+async function toruPic(p){await banWait(p);const c=document.createElement('canvas');c.width=1080;c.height=1920;banDraw(c.getContext('2d'),p);const b=await new Promise(k=>c.toBlob(k,'image/jpeg',.9));c.width=0;return b}
+$('shot').onclick=async()=>{const p=ban;if(!p)return;okuri('shashin');$('shot').disabled=true;try{const b=await toruPic(p);if(!b||ban!==p||!$('end').classList.contains('on'))return;
+  banOff();const o=$('shp').src;if(o)URL.revokeObjectURL(o);tana=banF=new File([b],'kutsu-tower.jpg',{type:'image/jpeg'});
+  share(p.shu==='best'?t('自己ベスト{0}足。超えられる？',p.end):p.n<p.end?t('{0}足目、これが乗って、記録は{1}足。超えられる？',p.n,p.end):t('{0}足目、これが乗った。超えられる？',p.n),M?PAGE:chalUrl(),true);$('shp').src=banU=URL.createObjectURL(b)}finally{$('shot').disabled=false}};
 // ---- 対戦 ----  1つの塔に交代で積み、崩した方が負け。落とした人の画面の結果が正しい物で、相手の画面はそれに合わせる
+// 勝ち負けは、サーバーに先に届いた決着（崩した l か、途中で帰った x）で決まる。返事と知らせに e=負けた人（-1 は数えない）が付くので、2人の結果は必ず対になる
 const BAPI=API.replace('scores','battle'),LIMIT=1e4,nap=t=>new Promise(r=>setTimeout(r,t));
 const watching=()=>!!B&&!B.cpu&&B.turn!==B.me,mine2=()=>!!B&&B.turn===B.me;   // watching=相手の番を見ている
 let W2={w:0,l:0,r:0};try{W2={...W2,...JSON.parse(localStorage.getItem('kutsu_vs'))}}catch{}   // 勝ち・負け・連勝
@@ -545,72 +783,178 @@ const you=()=>B?.name||t(B?.cpu?'コンピューター':'相手');
 // 対戦の画面。b=出すボタン
 function vs(h,m,...b){$('vst').textContent=h;$('vsm').textContent=m||'';for(const i of['vsf','vsq','vsc','vsj','vsl','vsa'])$(i).hidden=!b.includes(i);$('vsnm').hidden=!(b.includes('vsf')||b.includes('vsj'));$('vsn').value=nick;view('vs')}
 const rec=()=>W2.w+W2.l?t('{0}勝{1}敗',W2.w,W2.l)+(W2.r>1?'　'+t('{0}連勝中',W2.r):''):t('1つの塔に、交代で積む');
-function vsHome(){opening++;if(B)bleave();mode='start';shoes=[];held=cur=null;count=0;cam=camT=skyN=0;$('goal').textContent='';WEB?vs(t('崩した方が負け'),rec(),'vsf','vsq','vsc'):vs(t('崩した方が負け'),rec(),'vsc')}
+function vsHome(){opening++;if(B)bleave();bowe();mode='start';shoes=[];held=cur=null;count=0;cam=camT=skyN=0;$('goal').textContent='';WEB?vs(t('崩した方が負け'),rec(),'vsf','vsq','vsc'):vs(t('崩した方が負け'),rec(),'vsc')}
 const vsNick=()=>{nick=cut($('vsn').value);$('nick').value=nick;nickBtn(!!nick);keep()};
-const bnew=o=>({me:0,name:'',cpu:false,evq:[],n:0,sq:0,q:Promise.resolve(),round:-1,ago:0,st:'wait',...o});
-let opening=0,B0;
-async function bopen(a,room){vsNick();vs(t('つないでいます'),'');const my=++opening,c=Math.random().toString(36).slice(2)+Date.now().toString(36);let r,j;for(let i=0;i<3&&!j;i++)try{if(i)await nap(700*i);r=await fetch(BAPI,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({a,room,n:nick,c})});j=await r.json()}catch{}
-  if(my!==opening){if(r?.ok){B0=B;B=bnew({room:j.room,tok:j.k});bpost({t:'x'});B=B0}return}
-  if(!r?.ok){vs(t(r?.status===409?'もう始まっています':r?.status===404?'この誘いは終わりました':'つながりませんでした'),'','vsf','vsq','vsc');return}
-  B=bnew({room:j.room,tok:j.k,me:j.me,seed:j.seed,name:j.n||'',n:j.from||0,quick:a==='quick'&&!j.me,t0:Date.now()});bpoll(B);
+// 自分か相手の番で塔が崩れた時に step() から1回だけ呼ばれる。true を返すと、その場で崩れる演出に入る
+function bbreak(){const b=B;b.ready=true;if(watching())return false;b.fell=true;bpost({t:'l',r:b.round});return true}
+const bnew=o=>({me:0,name:'',cpu:false,evq:[],n:0,sq:0,q:Promise.resolve(),round:-1,st:'wait',gone:false,ms:0,left:0,sec:10,mute:0,still:0,peer:0,get due(){return Date.now()+this.left},...o});
+// ms=こまの時間 left=持ち時間の残り mute=正常な返事が来てから still=相手の番になってから（どれも、画面が裏にある間は進まない） gone=もう続けられない
+let opening=0,busy=0;
+// 1回の通信。ms で時間切れ。返事の本文まで読めた時だけ返す
+async function bnet(url,o,ms,c=new AbortController){const h=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...o,signal:c.signal}),j=await r.json().catch(e=>{if(r.ok)throw e;return{}});return{ok:r.ok,s:r.status,j}}finally{clearTimeout(h)}}
+const bsend=(o,ms)=>bnet(BAPI,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify(o)},ms);
+// まだ結果を数えていない回。閉じても残し、次に開いた時にサーバーへ聞く。d=-1 は自分から抜けた回（聞けなければ負け）、0 は数えない
+let owe=[];try{const l=JSON.parse(localStorage.getItem('kutsu_vsp'));if(Array.isArray(l))owe=l.filter(o=>o&&o.room&&o.k)}catch{}
+const oweSave=()=>{try{localStorage.setItem('kutsu_vsp',JSON.stringify(owe=owe.slice(-20)))}catch{}};
+const bmemo=b=>{const o={room:b.room,k:b.tok,me:b.me,r:b.round,d:0};owe.push(o);oweSave();return owe.at(-1)};
+// 1回の勝ち負けを、1度だけ数える。e=負けた人
+function bsum(o,e){const i=owe.indexOf(o);if(i<0)return;owe.splice(i,1);oweSave();if(e!==0&&e!==1)return;const a=rec(),won=e!==o.me;W2[won?'w':'l']++;W2.r=won?W2.r+1:0;try{localStorage.setItem('kutsu_vs',JSON.stringify(W2))}catch{}$('vsm').textContent=$('vsm').textContent.replace(a,rec())}
+async function bowe(){for(const o of owe.slice())if(o!==B?.o)try{const r=await bsend({a:o.d?'ev':'res',t:'x',q:1e9,room:o.room,k:o.k,r:o.r},8e3);
+  if(r.ok&&r.j.e!=null)bsum(o,r.j.e);else if(r.ok?o.d:[400,403,404].includes(r.s))bsum(o,o.d?o.me:-1)}catch{}}
+if(WEB)bowe();
+async function bopen(a,room){if(busy&&busy===opening)return;vsNick();vs(t('つないでいます'),'');const my=busy=++opening,c=Math.random().toString(36).slice(2)+Date.now().toString(36);let r;
+  for(let i=0;i<3&&!r;i++)try{if(i)await nap(700*i);r=await bsend({a,room,n:nick,c},8e3);if(r.ok&&!(r.j?.room&&r.j.k))r=null}catch{}
+  const j=r?.j,b=r?.ok&&bnew({room:j.room,tok:j.k,me:j.me,seed:j.seed,name:j.n||'',n:j.from||0,quick:a==='quick'&&!j.me,t0:Date.now()});
+  if(my!==opening){if(b)bout(b);return}
+  busy=0;if(!b){vs(t(r?.s===409?'もう始まっています':r?.s===404?'この誘いは終わりました':'つながりませんでした'),'','vsf','vsq','vsc');return}
+  B=b;bpoll(b);
   if(j.me)vs(t('{0}を呼んでいます',you()),t('相手が画面に戻ると始まります'));else if(a==='make')vs(t('友達を待っています'),t('リンクを送って、この画面で待つ'),'vsl');else{vs(t('相手を探しています'),'')}}
-async function bpoll(b){let bad=0;while(B===b){try{const r=await fetch(`${BAPI}?room=${b.room}&since=${b.n}`,{headers:{'x-kutsu':b.tok}});if(B!==b)return;if(r.status===404||r.status===403)return blost(t('つながりが切れました'));if(!r.ok)throw 0;const j=await r.json();bad=0;b.n=j.n;b.evq.push(...j.ev.filter(e=>e.p!==b.me));b.ago=j.ago;b.peer=j.peer}catch{if(++bad>8)return B===b&&blost(t('つながりが切れました'));await nap(1200)}}}
-// 順番に送る。だめなら少し待って送り直す
-function bpost(o){const b=B;if(!b||b.cpu)return;const body=JSON.stringify({a:'ev',room:b.room,k:b.tok,q:++b.sq,...o});b.q=b.q.then(async()=>{for(let i=0;i<6;i++){try{const r=await fetch(BAPI,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body});if(r.ok)return;if(r.status<429)break}catch{}await nap(500*(i+1))}if(B===b&&o.t!=='x')blost(t('つながりが切れました'))})}
-function bleave(){if(B)bpost({t:'x'});B=null}
+async function bpoll(b){while(B===b&&!b.gone)try{const r=await bnet(`${BAPI}?room=${b.room}&since=${b.n}`,{headers:{'x-kutsu':b.tok}},15e3,b.pc=new AbortController);if(B!==b||b.gone)return;if(r.s===404||r.s===403)return bcut(b);if(!r.ok)throw 0;const j=r.j;b.mute=0;b.n=j.n;b.evq.push(...j.ev.filter(e=>e.p!==b.me));b.peer=j.peer}catch{await nap(1200)}}
+// 順番に送る。だめなら少し待って、25秒まで送り直す。帰る知らせ（x）だけは、前の分を待たない
+function bpost(o,b=B){if(!b||b.cpu)return;const x=o.t==='x',body={a:'ev',room:b.room,k:b.tok,q:++b.sq,...o},go=async()=>{for(let i=1,end=Date.now()+25e3;x||(B===b&&!b.gone);i++){try{const r=await bsend(body,6e3);
+    if(r.ok){b.mute=0;if(x){if(b.o&&r.j.e!=null)bsum(b.o,r.j.e)}else if(o.t==='l'&&b.round===o.r)bjudge(b,r.j.e??b.me);return}if(r.s<429)break}catch{}if(Date.now()>end)break;await nap(Math.min(500*i,2e3))}
+  if(!x)bcut(b)};if(x)go();else b.q=b.q.then(go)}
+// 部屋を出る。v=相手が動かない・通信が切れた（だれの負けにもしない）。shut=ページを閉じる時
+function bout(b,v,shut){b.gone=true;b.pc?.abort();if(b.evq.some(e=>e.t==='g')){b.round++;b.o=bmemo(b);v=1}   // 次の回が始まったのを、画面が知る前に出た
+  if(owe.includes(b.o)){b.o.d=v?0:-1;oweSave()}const o={t:'x',r:b.round,...(v?{v:1}:{})};
+  if(shut)navigator.sendBeacon?.(BAPI,new Blob([JSON.stringify({a:'ev',room:b.room,k:b.tok,q:++b.sq,...o})],{type:'text/plain'}));else bpost(o,b)}
+const bbad=b=>b.mute>12e3||(watching()&&(b.peer>1e4||b.still>25e3));   // 今抜けても、自分のせいではない
+function bleave(){const b=B;if(!b.cpu&&!b.gone)bout(b,bbad(b));B=null}
 function blost(h){B=null;mode='end';held=null;vs(h,'','vsf','vsq','vsc')}
-function bbegin(){const b=B;b.round++;b.st='play';b.think=110;b.aim=null;b.ia=b.ra=b.ready=b.halt=false;b.mine=0;b.turn=b.round?b.loser:b.seed&1;b.due=Date.now()+LIMIT+1500;b.ago=0;if(!b.cpu)ev('battle');
+// 自分の通信が切れた。結果がもう決まっているかは分からないので、つながった時にサーバーへ聞く
+function bcut(b){if(B===b&&!b.gone){bout(b,1);bgone(t('つながりが切れました'),1)}}
+// この回の負けが決まった。勝ち負けはここで数え、画面に出すのは崩れ終わってから
+function bjudge(b,e){if(b.res!=null)return;b.res=e;if(b.o)bsum(b.o,e);bpay(b)}
+function bpay(b){Z.pt+=b.mine;Z.all+=b.mine;b.mine=0;settle('たくさん積んだご褒美')}
+// もう続けられない。結果が出た後なら、結果はそのままで「もう一回」だけ使えなくする
+function bgone(why,own){const b=B;b.gone=true;b.pc?.abort();if(b.st==='wait')return blost(why);
+  if(b.st==='play'){if(b.res!=null&&b.res>=0){b.note=why;return}bpay(b);b.st=mode='end';held=null;$('goal').textContent='';label=say2=big=null;vs(why,(own?'':t('この回は、勝ち負けに入れません')+'\n')+rec(),'vsf','vsq','vsc');if(fresh.length)showFresh();return}
+  bnote(why)}
+function bnote(why){const m=$('vsm');if(!$('vsa').hidden){$('vsa').textContent=t('もう一回');$('vsa').disabled=true;if(!m.textContent.includes(why))m.textContent+='\n'+why}}
+function bbegin(){const b=B;b.round++;b.st='play';b.think=110;b.aim=null;b.ia=b.ra=b.ready=b.halt=b.fell=false;b.res=b.hang=b.note=null;b.mine=0;b.turn=b.round?b.loser:b.seed&1;b.left=LIMIT;b.sec=10;b.still=0;if(!b.cpu){b.o=bmemo(b);ev('battle')}
   reset((b.seed+b.round*7919)|0);view('');goal();btell()}
-const btell=()=>{big={t:mine2()?t('あなたの番'):t('{0}の番',you()),k:60}};
+// 番の知らせは1秒。draw() が毎回 k を減らすが、減り方は描画の回数でなく時間に合わせる
+const btell=()=>{const b=B,end=b.ms+1e3;big={t:mine2()?t('あなたの番'):t('{0}の番',you()),get k(){return(end-b.ms)*.06},set k(v){}}};
 let big=null;
-function bdrop(x){const b=B;b.ready=b.halt=false;if(mine2())bpost({t:'d',x:+x.toFixed(3),f:held.flip})}
+function bdrop(x){const b=B;b.ready=b.halt=false;if(mine2())bpost({t:'d',r:b.round,x:+x.toFixed(3),f:held.flip})}
 // 積めた。自分の番なら、塔の位置を相手に送って番を渡す
 function bsettle(){const b=B;if(watching()){b.ready=b.halt=true;return}
   if(mine2())b.mine++;const from=Math.max(0,shoes.length-7),s=shoes[shoes.length-1-T.keep];if(s&&!s.isStatic)Body.setStatic(s,true);
-  if(mine2())bpost({t:'s',b:shoes.slice(from).map((o,i)=>[from+i,+o.position.x.toFixed(3),+o.position.y.toFixed(3),+o.angle.toFixed(5),o.isStatic?1:0])});bturn()}
-function bturn(){const b=B,f=!cur.flip;count=shoes.length;beep(520*2**(Math.min(count,20)*.5/12),.12,'triangle',.12);cur=null;b.ready=b.halt=false;b.turn^=1;b.due=Date.now()+LIMIT;b.aim=null;b.think=50+Math.random()*70;next(f);goal();btell()}
+  if(mine2())bpost({t:'s',r:b.round,b:shoes.slice(from).map((o,i)=>[from+i,+o.position.x.toFixed(3),+o.position.y.toFixed(3),+o.angle.toFixed(5),o.isStatic?1:0])});bturn()}
+function bturn(){const b=B,f=!cur.flip;count=shoes.length;beep(520*2**(Math.min(count,20)*.5/12),.12,'triangle',.12);cur=null;b.ready=b.halt=false;b.turn^=1;b.left=LIMIT;b.sec=10;b.still=0;b.aim=null;b.think=50+Math.random()*70;next(f);goal();btell()}
 function bapply(l){for(const[i,x,y,a,s]of l){const o=shoes[i];if(!o)continue;Body.setPosition(o,{x,y});o.y0=y;Body.setAngle(o,a);if(!o.isStatic){Body.setVelocity(o,{x:0,y:0});Body.setAngularVelocity(o,0);if(s)Body.setStatic(o,true)}}}
 function bfall(){B.halt=false;mode='over';overT=0;held=null;shake=calm?0:14;beep(90,.5,'sawtooth',.12);const o=shoes[shoes.length-1];if(o&&!o.isStatic)Body.setVelocity(o,{x:(o.position.x<W/2?-1:1)*2.5,y:0})}
-function btick(){const b=B,e=b.evq[0];
-  if(b.evq.some(e=>e.t==='x')){if(b.st==='play'){b.evq=[];b.gone=true;return bend(true,t('{0}が帰りました',you()))}return blost(t('{0}が帰りました',you()))}
+// 60分の1秒ごとに step() から呼ばれる。待ち時間は全部ここで数えるので、描画の速さが違っても同じになる
+function bstep(){const b=B,d=1e3/60;b.ms+=d;b.mute+=d;if(mode!=='play'||b.st!=='play')return;if(watching())b.still+=d;if(!held)return;
+  if(mine2()){b.left-=d;const s=Math.max(0,Math.ceil(b.left/1e3-.001));if(!s)drop();else if(s!==b.sec){b.sec=s;goal();if(s<=3)beep(880,.06,'square',.04)}}
+  else if(b.cpu&&--b.think<0){if(b.aim==null){const q=shoes[shoes.length-1];if(q&&Math.random()<.7)held.flip=!q.flip;const u=Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random()),top=shoes[shoes.length-1];b.aim=(top?top.position.x*.4+W/2*.6:W/2)+u*b.cpu-(held.wind||0)*30}if(Math.abs(swing()-b.aim)<5||b.think<-400)drop()}}
+function btick(){const b=B;if(b.cpu||(b.gone&&b.st==='end'))return;
+  if(b.hang!=null){if(b.res!=null)return bend();if(b.hang&&b.ms-b.hang>1e3){b.hang=0;vs(t('つないでいます'),'')}}   // 崩した知らせの返事を待っている
+  const q=b.evq,ok=e=>e.r==null||e.r===b.round,L=q.find(e=>e.t==='l'&&ok(e)),X=q.find(e=>e.t==='x');   // 番号（r）が無い知らせは、古い画面かサーバーから
+  if(L&&b.st==='play')bjudge(b,L.e??1-b.me);
+  // 帰った知らせ。自分がまだ始めていない回の分なら、先にその回を始めてから
+  if(X&&!(X.r>b.round&&X.e>=0&&q.some(e=>e.t==='g'))){const why=t(X.v?'つながりが切れました':'{0}が帰りました',you());b.evq=q.filter(e=>'dsl'.includes(e.t));b.gone=true;b.pc?.abort();
+    if(b.st!=='play')return bgone(why);
+    bjudge(b,ok(X)?X.e??(b.fell?b.me:1-b.me):-1);if(b.res<0)return bgone(why);
+    b.note=why;if(!L&&(mode==='play'||b.hang!=null))return bend(0,why);return}
+  const e=q[0];
   if(e){const go=()=>b.evq.shift(),done=b.ready||(cur&&cur.age>260);
-    if(e.t==='j'){go();b.name=cut(e.n);bpost({t:'g'});bbegin()}
+    if('dsl'.includes(e.t)&&!ok(e))go();          // 前の回の知らせ
+    else if(e.t==='j'){go();b.name=cut(e.n);bpost({t:'g'});bbegin()}
     else if(e.t==='g'){go();bbegin()}
     else if(e.t==='a'){go();b.ra=true;bagain()}
     else if(e.t==='d'){if(mode==='play'&&held&&!cur&&watching()){go();held.flip=e.f;drop(e.x)}else if(mode!=='play')go()}
     else if(e.t==='s'){if(mode==='play'&&cur&&done){go();bapply(e.b);bturn()}else if(mode!=='play')go()}
     else if(e.t==='l'){if(mode==='play'&&(done||b.ready)){go();bfall()}else if(mode!=='play')go()}
     else go();return}
+  if(b.gone)return mode==='play'?bend(0,b.note):0;
   if(b.st==='wait'&&b.quick&&Date.now()-b.t0>1e4){b.quick=false;vs(t('今は誰もいないみたい'),t('このまま待てます。コンピューターとならすぐ遊べる'),'vsc')}
-  if(mode!=='play'||b.st!=='play')return;
-  if(mine2()){if(held&&Date.now()>b.due)drop();else{const s=Math.max(0,Math.ceil((b.due-Date.now())/1e3));if(s!==b.sec){b.sec=s;goal();if(s<=3&&s&&held)beep(880,.06,'square',.04)}}}
-  else if(b.cpu){if(held&&--b.think<0){if(b.aim==null){const q=shoes[shoes.length-1];if(q&&Math.random()<.7)held.flip=!q.flip;const u=Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random()),top=shoes[shoes.length-1];b.aim=(top?top.position.x*.4+W/2*.6:W/2)+u*b.cpu-(held.wind||0)*30}if(Math.abs(swing()-b.aim)<5||b.think<-400)drop()}}
-  else if(b.ago>4e4||b.peer>2e4){bpost({t:'x'});b.gone=true;bend(true,t('{0}が動かなくなりました',you()))}}
-function bgoal(){const b=B;$('goal').textContent=mode!=='play'?'':mine2()?t('あなたの番'):t('{0}の番',you());if(mode==='play'&&mine2()&&held){const m=document.createElement('small');m.textContent=t('あと{0}秒',b.sec??10);$('goal').append(m)}}
-function bend(won,why){const b=B;b.st='end';b.loser=won?1-b.me:b.me;mode='end';held=null;label=say2=big=null;
-  if(!b.cpu){W2[won?'w':'l']++;W2.r=won?W2.r+1:0;try{localStorage.setItem('kutsu_vs',JSON.stringify(W2))}catch{}}
-  Z.pt+=b.mine;Z.all+=b.mine;settle('たくさん積んだご褒美');
-  vs(t(won?'勝ち！':'負け…'),(why||(won?t('{0}が崩した',you()):t('あなたが崩した')))+(b.gone?'':'\n'+t('{0}足で崩れた',count))+(b.cpu?'':'\n'+rec()),...(b.gone?['vsf','vsq','vsc']:['vsa']));$('vsa').textContent=t('もう一回');$('vsa').disabled=false;if(b.gone)B=null;
+  if(b.mute>3e4)return bcut(b);
+  // 相手が動かない。自分の通信が悪い間は決めつけない
+  if(b.mute<12e3&&(b.st==='end'?b.ia&&b.peer>3e4:b.st==='play'&&mode==='play'&&watching()&&(b.still>4e4||b.peer>2e4))){bout(b,1);bgone(t('{0}が動かなくなりました',you()))}}
+function bgoal(){const b=B;$('goal').textContent=mode!=='play'?'':mine2()?t('あなたの番'):t('{0}の番',you());if(mode==='play'&&mine2()&&held){const m=document.createElement('small');m.textContent=t('あと{0}秒',b.sec);$('goal').append(m)}}
+// 結果を出す。why=崩れたのではなく、相手が帰った
+function bend(won,why){const b=B;if(b.cpu)bpay(b);else{if(b.res==null){b.hang=b.ms;return}if(b.res<0){if(!b.gone)bout(b,1);return bgone(b.note||t('つながりが切れました'))}won=b.res!==b.me;if(won&&mine2())why??=t('{0}が帰りました',you())}
+  b.st='end';b.loser=won?1-b.me:b.me;mode='end';held=null;$('goal').textContent='';label=say2=big=null;
+  vs(t(won?'勝ち！':'負け…'),(why||(won?t('{0}が崩した',you()):t('あなたが崩した')))+(why?'':'\n'+t('{0}足で崩れた',count))+(b.cpu?'':'\n'+rec()),...(why?['vsf','vsq','vsc']:['vsa']));$('vsa').textContent=t('もう一回');$('vsa').disabled=false;if(b.gone)bnote(b.note);
   if(fresh.length)showFresh()}
-function bagain(){const b=B;if(b.cpu){return bbegin()}if(b.ia&&b.ra){b.ia=b.ra=false;if(!b.me){bpost({t:'g'});bbegin()}}else if(b.ra&&b.st==='end')$('vsa').textContent=t('もう一回（{0}は待っています）',you())}
+function bagain(){const b=B;if(b.cpu){return bbegin()}if(b.gone)return;if(b.ia&&b.ra){b.ia=b.ra=false;if(!b.me){bpost({t:'g'});bbegin()}}else if(b.ra&&b.st==='end')$('vsa').textContent=t('もう一回（{0}は待っています）',you())}
 $('vsgo').onclick=vsHome;$('vsb').onclick=()=>{const k=B||$('vsa').hidden===false;if(k&&B?.st!=='wait'){vsHome()}else home()};
 $('vsf').onclick=()=>bopen('make');$('vsq').onclick=()=>bopen('quick');$('vsj').onclick=()=>bopen('join',inv);
 $('vsl').onclick=()=>share(t('くつタワーで勝負しよう。崩した方が負け。'),PAGE+'?b='+B?.room);
-let amE=0,amD=1;   // 台風の雨の濃さと向き
 const wake=()=>{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.()};
 $('vs').addEventListener('click',wake);
-$('vsc').onclick=()=>{vsNick();if(B)bleave();B=bnew({cpu:20,seed:Math.random()*2**31|0});bbegin()};
-$('vsa').onclick=()=>{const b=B;if(!b)return vsHome();if(b.cpu)return bagain();if(b.ia)return;b.ia=true;bpost({t:'a'});$('vsa').textContent=t('相手を待っています');bagain()};
-addEventListener('pagehide',e=>{if(!e.persisted&&B&&!B.cpu)navigator.sendBeacon?.(BAPI,new Blob([JSON.stringify({a:'ev',room:B.room,k:B.tok,q:++B.sq,t:'x'})],{type:'text/plain'}))});
+$('vsc').onclick=()=>{vsNick();opening++;if(B)bleave();B=bnew({cpu:20,seed:Math.random()*2**31|0});bbegin()};
+$('vsa').onclick=()=>{const b=B;if(!b)return vsHome();if(b.cpu)return bagain();if(b.ia||b.gone)return;b.peer=0;b.ia=true;bpost({t:'a'});$('vsa').textContent=t('相手を待っています');bagain()};
+// よそのページへ移った。戻るボタンで戻れる形（persisted）でも、勝負の途中なら抜けたことにする。まだ待っている間は、戻ってくるかもしれないのでそのまま
+addEventListener('pagehide',e=>{const b=B;if(b&&!b.cpu&&!b.gone&&!(e.persisted&&b.st!=='play'))bout(b,bbad(b),1)});
+addEventListener('pageshow',e=>{if(e.persisted&&B?.gone&&B.st==='play')vsHome()});
+// ---- この靴で試す・カオス ----  どちらも M（別の遊び方）で遊ぶ。始める前の状態を TM に全部しまい、終わったらそっくり戻す。記録・足数・靴・順位には書かない
+let TM=null;const SHA=typeof toruEnd==='function';   // SHA=写真の部品がある
+
+// しまう物と戻す物は、同じ並びにする
+const shimau=()=>[G,que,stash,kept,made,R1,R2,chal,B,M,eng,shoes,cur,held,count,mode,phase,wait,cam,camT,overT,bag,dust,skyN,combo,label,golds,bonus,boxes,boxNext,hits,maxc,turned,say2,lap,seen,best0,pop,tae,taeN,ochi,why,fuku];
+const modosu=a=>{[G,que,stash,kept,made,R1,R2,chal,B,M,eng,shoes,cur,held,count,mode,phase,wait,cam,camT,overT,bag,dust,skyN,combo,label,golds,bonus,boxes,boxNext,hits,maxc,turned,say2,lap,seen,best0,pop,tae,taeN,ochi,why,fuku]=a};
+function tmIn(){if(TM)return;TM={a:shimau(),B,ban:SHA?ban:null,shot:SHA&&mode==='end'&&!$('shot').hidden,res:[...(document.querySelector('#end .res')?.children||[])],on:[...document.querySelectorAll('.ov.on')].map(e=>[e,e.scrollTop]),z:$('zg').scrollTop,g:[...$('goal').childNodes],bx:[...document.querySelectorAll('.bx')].map(e=>[e,e.parentNode])};B=null;if(TM.B&&!TM.B.cpu)iruyo(TM)}
+// 試す時の画面。v が空なら遊ぶ画面、'tm' なら終わり・靴選びの画面
+function tmView(v){view(v);for(const[e]of TM.on)e.classList.remove('on');$('tm').classList.toggle('on',!!v);if(v)$('tm').scrollTop=0;$('tmf').classList.remove('on')}
+function tmGo(m){tmIn();TM.go=true;wake();B=chal=null;M=m;big=null;reset();goal();tmView('')}
+// 来た画面へ戻す。友達との対戦の後なら、止めていた知らせの受け取りも続ける
+function tmBack(){const k=TM;if(!k)return;tmView('tm');$('tm').classList.remove('on');TM=big=null;modosu(k.a);flash=shake=0;hakoOff();for(const[e,p]of k.bx){e.classList.add('done');p.append(e)}
+  if(SHA&&k.go){banOff();ban=k.ban;if(k.shot)toruEnd()}document.querySelector('#end .res')?.append(...k.res);   // 結果の写真（別の部品）も、覚えた瞬間と並び順ごと戻す
+  $('goal').replaceChildren(...k.g);view(k.on[0]?.[0].id||'start');for(const[e,y]of k.on){e.classList.add('on');e.scrollTop=y}$('zg').scrollTop=k.z;
+  if(B&&!B.cpu&&!B.gone)bpoll(B)}
+// 知らせの受け取りは、1つの対戦に1本だけ。前の1本がまだ動いていれば、それが続きをやる
+const bpoll0=bpoll;bpoll=async b=>{if(b.mawaru)return;b.mawaru=true;try{await bpoll0(b)}finally{b.mawaru=false}};
+// 試している間、相手に「動かなくなった」と思われないように、画面にいることだけを伝える。来た知らせは、戻ってから受け取り直す
+async function iruyo(k){const b=k.B;while(TM===k&&!b.gone){try{await bnet(`${BAPI}?room=${b.room}&since=${b.n}`,{headers:{'x-kutsu':b.tok}},15e3)}catch{}await nap(2e3)}}
+function tmPlay(){tmBack();if(B)bleave();erabu(false);chal=M=null;begin()}
+const kazoe=n=>{try{window.clarity?.('event','kutsu_'+n)}catch{}};
+const tmImg=s=>{const i=document.createElement('img');i.src='img/'+s.id+'.webp';i.alt='';return i};
+// 終わりの画面。pick があれば靴選び
+function tmShow(h,m,s,pick){$('goal').textContent='';$('tmt').textContent=h;$('tms').textContent=m;$('tmn').textContent=s?s.name:'';$('tmi').replaceChildren(...s?[tmImg(s)]:[]);$('tmi').hidden=$('tmn').hidden=!s;$('tm').inert=true;setTimeout(()=>{$('tm').inert=false},180);$('tmg').hidden=!pick;$('tma').hidden=$('tmp').hidden=!!pick;
+  $('tmg').replaceChildren(...(pick||[]).map(q=>{const b=document.createElement('button'),p=document.createElement('span');p.textContent=q.name;b.append(tmImg(q),p);b.onclick=()=>shichaku(q);return b}));tmView('tm')}
+// 決まった並びの靴を n 足積めたら成功。無風・大小なし・金なし・箱なし・取り置きなし
+const renshu=(k,l,f,o)=>({k,seed:Math.random()*2**31|0,pool:SHOES.slice(0,FIRST),keep:false,earn:false,wind:false,size:false,gold:0,box:false,next:i=>({s:l[Math.min(i,l.length-1)],flip:!!f[i]}),
+  goal:()=>{if(count===l.length-1)que=[];return o.goal(l.length-count)},   // 最後の1足では「次」を出さない
+  settled:(b,c)=>{say2=null;if(c<l.length)return;M.ok=true;o.ok(b);for(const s of shoes)if(!s.isStatic)Body.setStatic(s,true);mode='over';overT=-35},   // 塔を固め、少し見せてから終わりの画面へ
+  end:c=>{held=null;o.end(!!M.ok,c)}});
+// A. この靴で試す。靴を1つか、いくつか渡す。いくつかなら先に選ぶ。1足目は平らな靴、2足目からその靴
+function shichaku(l){const a=[].concat(l);if(!a.length)return;if(a.length>1){tmIn();return tmShow(t('試す靴を選ぶ'),'',null,a)}
+  const s=a[0],id=i=>SHOES.find(q=>q.id===i),high=s.h>250,b=high?id('navy'):id(s.id==='week'?'navy':'week');load(s);kazoe('shichaku');$('tma').onclick=()=>shichaku(s);   // とても背の高い靴は、続けるとほぼ積めないので主役は1回だけ
+  tmGo(renshu('shichaku',high?[b,s,b,b,b]:[b,s,s,s,s],high?[1,0,1]:[0,1,0,1],{goal:n=>t('あと{0}足で\n成功',n),ok:q=>{say(t('成功！'),q);[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(600*2**(n/12),.18,'triangle',.15),i*80))},
+    end:(ok,c)=>tmShow(ok?t('成功！'):t('{0}足まで乗った',c),ok?t('{0}足 乗った',c):t('5足 乗ると成功'),s)}))}
+const showFresh0=showFresh;showFresh=end=>{const l=[...new Set(fresh.map(q=>q[0]))],b=document.createElement('button');showFresh0(end);b.className='bx tmb';b.textContent=l.length<2?t('この靴で試す'):t('試す靴を選ぶ');b.onclick=()=>shichaku(l);(end?document.querySelector('#end .res'):$('gots')).append(b)};
+// 靴棚：「試す」を押した時だけ、靴を押すと試せる。ふだんは今までどおり商品ページへ飛ぶ
+let era=false;const eraB=document.createElement('button'),eraP=$('zt').querySelector('span');eraB.id='ztb';$('zt').append(eraB);
+function erabu(v){era=v;eraP.dataset.t=v?'試したい靴を押してね':'靴を押すと、その靴のページに飛べるよ';eraB.dataset.t=v?'やめる':'靴を試す';for(const e of[eraP,eraB])e.textContent=t(e.dataset.t);$('zukan').classList.toggle('era',v)}
+erabu(false);eraB.onclick=()=>erabu(!era);$('zb').addEventListener('click',()=>erabu(false));
+$('zg').addEventListener('click',e=>{if(!era)return;e.preventDefault();e.stopPropagation();const u=e.target.closest('#zg>*')?.querySelector('img').getAttribute('src'),s=SHOES.find(q=>'img/'+q.id+'.webp'===u);if(s&&have(s))shichaku(s)},true);
+// B. カオス（試作）。住所に ?chaos=1 があり、手元か見本の時だけ入口が出る。本番では出ない
+const CHAOS=new URLSearchParams(location.search).get('chaos')==='1'&&location.hostname!=='omt-inc.com'&&(!WEB||['localhost','127.0.0.1'].includes(location.hostname));
+// 土台の並びは、難しさを測って決めた（道具/難しさ.mjs。12/29・各1000回）。日付で交互
+const KAOSU=[['high','old-order-canvas-chaos-high-chaos-black',['gt','week','qboots'],[0,0,0,1]],['low','old-order-canvas-chaos-low-chaos-black',['gt','week','qboots'],[0,0,0,0]]];
+function chaos(n=Date.parse(today())/864e5%2){const[k,i,b,f]=KAOSU[n],l=[...b,i].map(j=>SHOES.find(q=>q.id===j)),s=l[3];if(!l.every(Boolean))return;load(s);kazoe('chaos');$('tma').onclick=()=>chaos(n);
+  tmGo(renshu('chaos',l,f,{goal:n=>n>1?t('あと{0}足で\nカオス',n-1):t('カオスを\n乗せる'),ok:q=>{if(SHA)toru('chaos',q);say(t('これ、乗った。'),q);$('tmf').classList.add('on');[0,7,12,19].forEach((m,j)=>setTimeout(()=>beep(330*2**(m/12),.25,'triangle',.16),j*110));
+      try{let o;try{o=JSON.parse(localStorage.getItem('kutsu_chaos'))}catch{}o=o&&typeof o==='object'?o:{};o[k]||=today();localStorage.setItem('kutsu_chaos',JSON.stringify(o))}catch{}},
+    end:(ok,c)=>{tmShow(ok?t('これ、乗った。'):t('{0}足まで乗った',c),ok?t('称号「混沌を積む」'):c===3?t('あと1足だった'):t('3足積むと、カオスが来る'),s);if(ok&&SHA&&ban)kaoPic(ban)}}))}
+// カオスの終わりの画面では、靴の絵の代わりに写真の札を出す。押すと送れる（#shot は結果の画面用なので、同じ道具で別に作る）
+function kaoPic(p){const b=document.createElement('button'),c=document.createElement('canvas'),l=document.createElement('span');b.id='tmsh';b.setAttribute('aria-label',t('写真を送る'));l.textContent=t('写真を送る');b.append(c,l);c.width=270;c.height=480;
+  const go=()=>{const x=c.getContext('2d');x.setTransform(.25,0,0,.25,0,0);banDraw(x,p)};go();banWait(p).then(()=>{if(ban===p)go()});$('tmn').hidden=true;$('tmi').replaceChildren(b);
+  b.onclick=async()=>{b.disabled=true;okuri('shashin');try{const f=await toruPic(p);if(!f||ban!==p||!$('tm').classList.contains('on'))return;banOff();const o=$('shp').src;if(o)URL.revokeObjectURL(o);tana=banF=new File([f],'kutsu-tower.jpg',{type:'image/jpeg'});share(t('これ、乗った。'),PAGE,true);$('shp').src=banU=URL.createObjectURL(f)}finally{b.disabled=false}}}
+if(CHAOS){const b=document.createElement('button');b.id='kao';b.dataset.t='カオスに挑戦';b.onclick=()=>chaos();document.querySelector('#start .foot').before(b)}
+$('tmp').onclick=tmPlay;$('tmr').onclick=tmBack;
+addEventListener('pagehide',e=>{if(!e.persisted&&TM?.B)B=TM.B},true);   // 試している間に閉じても、対戦の相手に帰ったことが伝わる
 // リンクから来た人
 let inv='';
 function arrive(){const p=new URLSearchParams(location.search),m=/^([0-9a-z]{1,6})-([0-9a-z]{1,60})-([0-9a-z]{1,2})$/.exec(p.get('c')||'');
-  if(m){const seed=parseInt(m[1],36),s=parseInt(m[3],36),pool=fromMask(big36(m[2]));if(seed<2**31&&pool.length>=5&&s>0&&s<=300)chal={seed,pool,s,n:cut(p.get('n'))}}
+  if(m){const seed=parseInt(m[1],36),s=parseInt(m[3],36),pool=fromMask(big36(m[2]));if(seed<2**31&&pool.length>=5&&s>0&&s<=300)chal={seed,pool,s,n:cut(p.get('n')),r:+p.get('r')||0}}
   lobby();if(WEB&&/^[a-z2-9]{6}$/.test(p.get('b')||'')){inv=p.get('b');vs(t('対戦の誘い'),t('1つの塔に、交代で積む'),'vsj','vsc')}}
 
 function beep(f,d,type,vol){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(f<200?.5:1.02),t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}
 
 // ---- 絵 ----
+let amE=0,amD=1;   // 台風の雨の濃さと向き
 const SKY=[['#2f9ad6','#2380b8'],['#ec7285','#c95268'],['#6b4aa8','#543889'],['#17182b','#0d0e1c']];
 const mix=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t))+')';
 const CLOUD=[[40,-330,1],[300,-480,.8],[120,-700,1.2],[330,-900,1],[60,-1100,.8]];
@@ -619,16 +963,27 @@ const PILE=[[[-34,92,30,'#d9b382','#c39a66'],[-26,84,28,'#f4f4f0','#dedcd4'],[-3
 const STARS=Array.from({length:60},(_,i)=>[(i*137.5)%W,-(i*61%1500)-1300,i%3?1:1.8]);
 // 雲や靴に重なっても読めるように、うすく縁を付ける
 const fuchi=(s,x,y)=>{cx.strokeStyle='#0d2b3f99';cx.lineWidth=4;cx.lineJoin='round';cx.strokeText(s,x,y);cx.fillText(s,x,y)};
+let dt0=0;
+// 初めての人への案内。1度に1つ、その場面が来た時だけ。できたら二度と出さない
+let an0=0;try{an0=+localStorage.getItem('kutsu_an')||0}catch{}if(best>=8)an0=15;
+const oboe=b=>{if(!(an0&b)){an0|=b;try{localStorage.setItem('kutsu_an',an0)}catch{}}};
+function annai(){if(B||M||chal||testing||mode!=='play'||!held||label||an0===15)return'';const u=shoes[shoes.length-1];
+  if(!(an0&1))return t('タップで落とす');if(!(an0&2))return t('箱の真ん中を狙おう');
+  if(!(an0&4)&&(quest().k!==4||quest().ok||turned)&&u&&u.s!==BOX&&held.s!==BOX&&held.flip===u.flip)return t('かかとの上に、つま先。右下で向きを変える');
+  if(!(an0&8)&&held.wind)return t('風上から落とそう');return''}
+// 目標の旗。友達の足数か自分のベストまで、あと3足になったら見えて、積むほど近づく
+function hata(){if(mode!=='play'||B||M||!shoes.length)return;const g=chal?chal.s:best0,n=g-count;if(!g||g<4||n>3||n<0)return;const y=topY()-n*48-4;cx.save();cx.globalAlpha=.95;cx.strokeStyle='#fff';cx.lineWidth=3;cx.setLineDash([8,8]);cx.beginPath();cx.moveTo(34,y);cx.lineTo(96,y);cx.stroke();cx.setLineDash([]);cx.fillStyle='#e0301e';cx.fillRect(8,y-30,3,34);cx.beginPath();cx.moveTo(11,y-30);cx.lineTo(42,y-21);cx.lineTo(11,y-12);cx.fill();cx.fillStyle='#fff';cx.textAlign='left';cx.font='400 14px '+FONT;fuchi((chal?pal():t('ベスト'))+' '+g,8,y+18);cx.restore()}
 function draw(){
+  const nowT=performance.now(),dk=Math.min(4,Math.max(.2,(nowT-dt0)*.06));dt0=nowT;   // 60こまの時に1
   const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
-  const z=cv.width/W,H=cv.height/z;cam+=(camT-cam)*.08;skyN+=(count-skyN)*.04;
+  const z=cv.width/W,H=cv.height/z;cam+=(camT-cam)*(1-.92**dk);skyN+=(count-skyN)*(1-.96**dk);
   const q=Math.min(Math.max(skyN,0)/6.7,2.999),i=q|0,dusk=Math.max(0,(q-i-.6)/.4);
   cx.setTransform(z,0,0,z,0,0);cx.fillStyle=mix(SKY[i][0],SKY[i+1][0],dusk);cx.fillRect(0,0,W,H);
-  const sx=shake?(Math.random()-.5)*shake:0;shake=shake>.4?shake*.88:0;
+  const sx=shake?(Math.random()-.5)*shake:0;shake=shake>.4?shake*.88**dk:0;
   const gy=H-(mode==='start'?200:H<620?120:165);
-  // 雲（ゆっくり流れる）。画面の上のはしで切れて見えないように、全体が入ってから出す
+  // 雲。はじめの画面だけ左から右へ流れ、はしから出たら反対から入る（遊んでいる間は止まる・会長12/29）。画面の上のはしで切れて見えないように、全体が入ってから出す
   cx.fillStyle='#fff';const ca=Math.max(0,.92-Math.max(0,skyN-6)*.1);
-  for(const[x,y,k]of CLOUD){const v=gy+y-cam*.6+(mode==='start'?230:0),al=Math.min(1,(v-27*k-4)/24);if(al<=0)continue;cx.globalAlpha=ca*al;cx.beginPath();for(const[a,b,c]of[[-34,4,15],[-14,-6,21],[12,-3,18],[34,5,13]]){cx.moveTo(x+a*k+c*k,v+b*k);cx.arc(x+a*k,v+b*k,c*k,0,7)}cx.rect(x-36*k,v+3*k,72*k,15*k);cx.fill()}
+  for(const[x0,y,k]of mode==='start'?[...CLOUD,[170,-405,.7]]:CLOUD){const x=mode==='start'&&!calm?(x0+70+performance.now()/1000*45)%(W+140)-70:x0,v=gy+y-cam*.6+(mode==='start'?230:0),al=Math.min(1,(v-27*k-4)/24);if(al<=0)continue;cx.globalAlpha=ca*al;cx.beginPath();for(const[a,b,c]of[[-34,4,15],[-14,-6,21],[12,-3,18],[34,5,13]]){cx.moveTo(x+a*k+c*k,v+b*k);cx.arc(x+a*k,v+b*k,c*k,0,7)}cx.rect(x-36*k,v+3*k,72*k,15*k);cx.fill()}
   cx.globalAlpha=1;
   cx.save();cx.translate(sx,gy-cam);
   if(skyN>12){cx.fillStyle='#fff';for(const[x,y,s]of STARS)cx.fillRect(x,y*.6,s,s)}
@@ -639,26 +994,28 @@ function draw(){
   // くつ箱
   const bx=W/2-BASE/2;cx.fillStyle='#e04a14';cx.fillRect(bx+6,22,BASE-12,58);cx.fillStyle='#ff6a2b';cx.fillRect(bx,0,BASE,24);
   cx.fillStyle='#fff8e8';cx.textAlign='center';cx.font='400 22px '+FONT;cx.fillText('OLD ORDER',W/2,59);
-  for(const b of shoes||[])pic(b.s,b.position.x,b.position.y,b.angle,b.flip,b.ox,b.oy,b.gold,b.k);
+  for(const b of shoes||[]){if(b.bounds.min.y>cam+(H-gy)+60||b.bounds.max.y<cam-gy-60)continue;pic(b.s,b.position.x,b.position.y,b.angle,b.flip,b.ox,b.oy,b.gold,b.k)}
+  if(ochi&&ochi.k>0){ochi.k-=dk;cx.save();cx.strokeStyle='#ff3b2f';cx.lineWidth=5;cx.lineJoin='round';cx.beginPath();ochi.b.vertices.forEach((p,i)=>cx[i?'lineTo':'moveTo'](p.x,p.y));cx.closePath();cx.stroke();cx.restore()}
+  hata();if(fuku>.03){const b=shoes[shoes.length-1];if(b){cx.globalAlpha=fuku;cx.fillStyle='#ffd21f';cx.fillRect(W/2-150*(1.6-fuku*.6),b.bounds.max.y-3,300*(1.6-fuku*.6),5);cx.globalAlpha=1}fuku*=.9**dk}
   if(held&&mode==='play'){const x=swing(),y=holdY();cx.strokeStyle='#ffffff66';cx.lineWidth=2;cx.setLineDash([5,7]);cx.beginPath();cx.moveTo(x,y+50);cx.lineTo(x,topY());cx.stroke();cx.setLineDash([]);
     pic(held.s,x,y,Math.cos(phase)*.05,held.flip,0,0,held.gold,held.k);
-    cx.fillStyle='#fff';cx.font='400 15px '+FONT;fuchi(held.gold?t('金の靴（2足分）'):held.k>1?t(B?'でかい靴':'でかい靴（2足分）'):held.k<1?t('キッズサイズ'):held.s===BOX?t('靴箱'):held.s.name,Math.min(Math.max(x,70),W-70),y-held.s.dh*held.k/2-10);
+    cx.fillStyle='#fff';cx.font='400 15px '+FONT;if(y-held.s.dh*held.k/2-cam+gy>(atoN()?146:126))fuchi(held.gold?t('金の靴（2足分）'):held.k>1?t(B?'でかい靴':'でかい靴（2足分）'):held.k<1?t('キッズサイズ'):held.s===BOX?t('靴箱'):held.s.name,Math.min(Math.max(x,70),W-70),y-held.s.dh*held.k/2-10);
     if(held.wind){const v=Math.abs(held.wind),n=v>1.4?5:v>=1?4:v>.6?3:2,d=Math.sign(held.wind);cx.strokeStyle='#fff';cx.lineWidth=3.5;cx.lineCap=cx.lineJoin='round';for(let i=0;i<n;i++){const X=W/2+d*((i-(n-1)/2)*20+Math.sin(performance.now()/160)*3),Y=y+82;cx.beginPath();cx.moveTo(X-d*6,Y-9);cx.lineTo(X+d*5,Y);cx.lineTo(X-d*6,Y+9);cx.stroke()}cx.font='400 15px '+FONT;fuchi(t(KAZE[n-1][0]),W/2,y+112)}
-    if(best<5&&count<3){cx.font='400 24px '+FONT;if(!B)cx.fillText([t('タッチで落とす'),t('真ん中を狙うと固まる'),t('かかとの上に、つま先')][count],W/2,y+98)}}
+    const an=annai();if(an){cx.font='400 '+(count<2?24:18)+'px '+FONT;cx.lineWidth=4;fuchi(an,W/2,y+(held.wind?140:98))}}
   if(mode==='start')[['qboots',0,-46,0],['week',1,-116,.02],['smile',0,-175,-.03],['red',1,-241,.05]].slice(0,H<560?2:H<620?3:4).forEach(([n,f,y,a])=>pic(SHOES.find(s=>s.id===n),W/2,y+3,a,f,0,0));
-  cx.fillStyle='#fff';for(const p of dust){cx.globalAlpha=p.t/30;cx.fillStyle=p.c||'#fff';cx.beginPath();cx.arc(p.x,p.y,3+(24-p.t)*.2,0,7);cx.fill();p.x+=p.vx;p.y+=p.vy;p.t--}cx.globalAlpha=1;dust=dust.filter(p=>p.t>0);
-  if(label){cx.globalAlpha=Math.min(1,label.k/20);cx.font='400 33px '+FONT;cx.lineWidth=7;cx.lineJoin='round';cx.strokeStyle='#14211f';const y=Math.max(label.y,cam-gy+142);cx.strokeText(label.t,label.x,y,W-20);cx.fillStyle='#ffd21f';cx.fillText(label.t,label.x,y,W-20);label.y-=.35;cx.globalAlpha=1;if(--label.k<=0)label=null}
+  cx.fillStyle='#fff';for(const p of dust){cx.globalAlpha=Math.max(0,p.t/30);cx.fillStyle=p.c||'#fff';cx.beginPath();cx.arc(p.x,p.y,3+Math.max(0,24-p.t)*.2,0,7);cx.fill();p.x+=p.vx*dk;p.y+=p.vy*dk;p.t-=dk}cx.globalAlpha=1;dust=dust.filter(p=>p.t>0);
+  if(label){cx.globalAlpha=Math.min(1,label.k/20);cx.font='400 33px '+FONT;cx.lineWidth=7;cx.lineJoin='round';cx.strokeStyle='#14211f';const y=Math.max(label.y,cam-gy+142);cx.strokeText(label.t,label.x,y,W-20);cx.fillStyle='#ffd21f';cx.fillText(label.t,label.x,y,W-20);label.y-=.35*dk;cx.globalAlpha=1;if((label.k-=dk)<=0)label=null}
   else if(say2&&shoes.length){say(say2,shoes[shoes.length-1]);say2=null}
   cx.restore();
-  amE+=((mode==='play'&&taifu(count)?1:0)-amE)*.05;
+  amE+=((mode==='play'&&taifu(count)&&(!M||M.wind)?1:0)-amE)*(1-.95**dk);
   if(amE>.02){const T0=performance.now()/(calm?2600:620),d=Math.sign(held?.wind||cur?.wind||amD);amD=d;cx.fillStyle='#0b1a2c';cx.globalAlpha=amE*.38;cx.fillRect(0,0,W,H);cx.globalAlpha=amE*.55;cx.strokeStyle='#cfe6f5';cx.lineWidth=1.6;cx.beginPath();for(let i=0;i<46;i++){const k=(i*.618+T0*(1+i%3*.25))%1,X=((i*83.7+d*k*260)%W+W)%W,Y=k*(H+60)-40;cx.moveTo(X,Y);cx.lineTo(X+d*13,Y+24)}cx.stroke();cx.globalAlpha=1}
-  if(mode==='play'||mode==='over'){cx.textAlign='center';cx.font='400 72px '+FONT;cx.lineWidth=9;cx.lineJoin='round';cx.strokeStyle='#1b1b1b';cx.strokeText(count,W/2,78);cx.fillStyle='#fff';cx.fillText(count,W/2,78);
-    const nx=B||mode!=='play'?null:[[5,'風'],[10,'大きい靴'],[15,'台風'],[20,'宇宙'],[30,'台風']].find(v=>v[0]>count),ty=mode==='play'&&taifu(count);if(nx||ty){const s=ty&&!B?t('台風！ あと{0}足で抜ける',Math.ceil((count+1)/15)*15-(count%15<3?12:0)-count):ty?t('台風'):t('あと{0}足で {1}',nx[0]-count,t(nx[1]));cx.font='400 15px '+FONT;cx.lineWidth=4;cx.strokeText(s,W/2,103);cx.fillText(s,W/2,103)}}
+  if(mode==='play'||mode==='over'){cx.textAlign='center';cx.font='400 72px '+FONT;cx.lineWidth=9;cx.lineJoin='round';cx.strokeStyle='#1b1b1b';pop=Math.max(0,pop-dk/10);if(pop&&!calm){const k=1+pop*.28;cx.save();cx.translate(W/2,54);cx.scale(k,k);cx.strokeText(count,0,24);cx.fillStyle='#fff';cx.fillText(count,0,24);cx.restore()}else{cx.strokeText(count,W/2,78);cx.fillStyle='#fff';cx.fillText(count,W/2,78)}
+    const nx=B||M||mode!=='play'?null:[[5,'風'],[10,'大きい靴'],[15,'台風'],[20,'宇宙'],[30,'台風']].find(v=>v[0]>count),ty=mode==='play'&&taifu(count);if(nx||ty){const s=ty&&!B?t('台風！ あと{0}足で抜ける',Math.ceil((count+1)/15)*15-(count%15<3?12:0)-count):ty?t('台風'):t('あと{0}足で {1}',nx[0]-count,t(nx[1]));cx.font='400 15px '+FONT;cx.lineWidth=4;cx.strokeText(s,W/2,103);cx.fillText(s,W/2,103)}const an=atoN();if(an){cx.font='400 15px '+FONT;cx.lineWidth=4;cx.fillStyle='#ffd21f';cx.strokeText(an,W/2,123);cx.fillText(an,W/2,123);cx.fillStyle='#fff'}}
   if(mode==='play'&&count+shoes.length>0||mode==='play'&&held){const c=r.width/W,mini=(o,x,y,m)=>{const s=o.s===BOX?.33:.42*o.k*m;pic(o.s,x,y,0,0,0,0,o.gold,s)};cx.textAlign='center';cx.fillStyle='#fff';cx.font='400 14px '+FONT;
     if(que[0]){fuchi(t('次'),W-34,76);mini(que[0],W-40,100,1)}
-    if(!B){const x=51/c,y=H-53/c;cx.globalAlpha=kept?.45:1;cx.strokeStyle='#fff';cx.lineWidth=3;cx.setLineDash(stash?[]:[6,6]);cx.beginPath();cx.arc(x,y,37/c,0,7);cx.stroke();cx.setLineDash([]);if(stash)mini(stash,x,y,1.05);else fuchi(t('取り置き'),x,y+5);cx.globalAlpha=1}}
-  if(big&&mode==='play'){cx.globalAlpha=Math.min(1,big.k/15);cx.textAlign='center';cx.font='400 40px '+FONT;cx.lineWidth=9;cx.lineJoin='round';cx.strokeStyle='#1b1b1b';cx.strokeText(big.t,W/2,H*.62,W-20);cx.fillStyle=B&&mine2()?'#ffd21f':'#fff';cx.fillText(big.t,W/2,H*.62,W-20);cx.globalAlpha=1;if(--big.k<=0)big=null}
-  if(flash>.03&&!calm){cx.fillStyle=`rgba(255,255,255,${flash*.35})`;cx.fillRect(0,0,W,H);flash*=.86}}
+    if(!B&&(!M||M.keep)){const x=51/c,y=H-53/c;cx.globalAlpha=kept?.45:1;cx.strokeStyle='#fff';cx.lineWidth=3;cx.setLineDash(stash?[]:[6,6]);cx.beginPath();cx.arc(x,y,37/c,0,7);cx.stroke();cx.setLineDash([]);if(stash)mini(stash,x,y,1.05);else fuchi(t('取り置き'),x,y+5);cx.globalAlpha=1}}
+  if(big&&mode==='play'){cx.globalAlpha=Math.min(1,big.k/15);cx.textAlign='center';cx.font='400 40px '+FONT;cx.lineWidth=9;cx.lineJoin='round';cx.strokeStyle='#1b1b1b';cx.strokeText(big.t,W/2,H*.62,W-20);cx.fillStyle=B&&mine2()?'#ffd21f':'#fff';cx.fillText(big.t,W/2,H*.62,W-20);cx.globalAlpha=1;if((big.k-=dk)<=0)big=null}
+  if(flash>.03&&!calm){cx.fillStyle=`rgba(255,255,255,${flash*.35})`;cx.fillRect(0,0,W,H);flash*=.86**dk}}
 // 金の靴の絵は、写真に金色を重ねて作る
 function gold(s){if(s.gold)return s.gold;if(!s.img.naturalWidth)return s.img;const c=document.createElement('canvas'),g=c.getContext('2d');c.width=s.w;c.height=s.h;g.drawImage(s.img,0,0,s.w,s.h);
   for(const[o,k]of[['screen','#7a5200'],['color','#ffc21a'],['destination-in',0]]){g.globalCompositeOperation=o;if(k){g.fillStyle=k;g.fillRect(0,0,s.w,s.h)}else g.drawImage(s.img,0,0,s.w,s.h)}
@@ -673,11 +1030,13 @@ function loop(t){if(B)btick();acc+=Math.min(t-(last||t),100);last=t;while(acc>=1
 
 // ---- 操作 ----
 const begin=()=>{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.();if(WEB)try{window.clarity?.('event',games++?'kutsu_mouikkai':'kutsu_hajime')}catch{};B=null;reset();goal();view('')};
+const start=m=>{M=m;chal=null;begin()};   // 別の遊び方で始める。やめる時は home() で M が消える
 const turn=()=>{if(held&&(!B||mine2())){held.flip=!held.flip;turned=true;goal();beep(400,.05,'triangle',.06)}};
 $('go').onclick=$('again').onclick=begin;$('home').onclick=home;$('keep').onclick=keepIt;$('send').onclick=sendChal;$('zb').onclick=()=>zback?view(zback):home();$('howgo').onclick=()=>{view('how');$('how').scrollTop=0};$('howb').onclick=home2;$('zu').onclick=$('zu2').onclick=zukan;$('gotn').onclick=()=>B?view('vs'):mode==='end'?view('end'):home();$('flip').onclick=turn;
 cv.addEventListener('pointerdown',()=>{if(mode==='start'){if($('start').classList.contains('on'))begin()}else if(!B||mine2())drop()});
 addEventListener('keydown',e=>{if(e.target.closest('button,select,input'))return;if(e.code==='Space'){e.preventDefault();if(!B||mine2())drop()}if(e.code==='ArrowDown')keepIt();if(e.code==='ArrowLeft'||e.code==='ArrowRight')turn()});
-$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound)};
+$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);try{localStorage.setItem('kutsu_oto',sound?1:0)}catch{}};
+try{if(localStorage.getItem('kutsu_oto')==='0'){sound=false;$('snd').setAttribute('aria-pressed',false)}}catch{}
 let hold;
 $('show').onclick=()=>{$('off').textContent=prize(count)+'%引き';$('who').textContent=count+'足積みました';$('pass').classList.remove('used');$('use').disabled=false;$('use').textContent='スタッフが2秒押さえる';view('pass')};
 $('back').onclick=()=>view('end');
@@ -692,7 +1051,7 @@ if(!hadZ&&Z.pt)settle('これまでに積んだ分のご褒美');
 for(const b of $('lang').children)b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('kutsu_lang',lang)}catch{}speak();nickBtn(!!nick);lobby();board()};
 speak();nickBtn(!!nick);arrive();if(fresh.length)showFresh();requestAnimationFrame(loop);
 // 強さを調べるための入口（人の操作には使わない）。err=ねらいのずれ(px)
-if(!WEB||location.hash==='#test')window.kutsuTest=(n,err,o,stop=60)=>{Object.assign(T,o);shape();const r=[];const s0=sound,b0=best;sound=false;testing=true;const B0=B;B=null;for(let k=0;k<n;k++){reset();let g=0,aim=null;while(mode==='play'&&g++<60000&&count<stop){
+if(!WEB||location.hash==='#test')window.kutsuTest=(n,err,o,stop=60)=>{Object.assign(T,o);shape();const r=[];const s0=sound,b0=best;sound=false;testing=true;const B0=B;B=M=null;for(let k=0;k<n;k++){reset();let g=0,aim=null;while(mode==='play'&&g++<60000&&count<stop){
   if(held){if(aim==null){if(T.smart&&held.s!==BOX){const q=shoes[shoes.length-1];if(q&&q.s!==BOX)held.flip=Math.random()<T.smart?!q.flip:held.flip}const u=Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random());const top=shoes[shoes.length-1];aim=(top?(top.position.x*.4+W/2*.6):W/2)+u*err-(held.wind||0)*(eng.gravity.y<1?44:30)}
     if(Math.abs(swing()-aim)<5){drop();aim=null}}step()}
   r.push(count)}sound=s0;best=b0;testing=false;B=B0;if(stop<60&&mode==='play'){goal();view('');return count}mode='start';shoes=[];count=0;held=null;return r.sort((a,b)=>a-b)};
