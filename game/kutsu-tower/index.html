@@ -3314,7 +3314,7 @@ function draw(){
   cx.setTransform(z,0,0,z,0,0);cx.fillStyle=mix(SKY[i][0],SKY[i+1][0],dusk);cx.fillRect(0,0,W,H);
   const sx=shake?(Math.random()-.5)*shake:0;shake=shake>.4?shake*.88**dk:0;
   // はじめの画面は、「タッチで始める」の文字が箱に重ならない高さに塔を置く（会長12/29）
-  if(mode==='start'){const g=$('go').getBoundingClientRect();if(g.height)goY=(g.top-r.top+3)*W/r.width-80}
+  if(mode==='start'){const g=$('go').getBoundingClientRect();if(g.height)goY=(g.top-r.top+3)*W/r.width-80;const h=$('hon').getBoundingClientRect();if(h.height)goY=(h.top-r.top)*W/r.width-68}   // 入口の3つのボタンがある時は、箱の「OLD ORDER」の字がその上に出る高さ（会長12/30）
   const gy=mode==='start'?Math.min(H-200,goY):H-(H<620?120:165);
   kaoSora(H,dk);
   // 雲。はじめの画面だけ左から右へ流れ、はしから出たら反対から入る（遊んでいる間は止まる・会長12/29）。画面の上のはしで切れて見えないように、全体が入ってから出す
