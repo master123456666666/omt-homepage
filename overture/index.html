@@ -385,6 +385,34 @@
     .ft-reel{height:300px}
     .ft-sns-grid{grid-template-columns:1fr 1fr}
     #fitty::before{right:-220px}
+    /* 12/30 縦を短く：スマホの絵は小さくして、ロゴの横へ */
+    #fitty{padding:40px 0}
+    .ft-grid{display:block;position:relative}
+    .ft-phone-wrap{position:absolute;top:0;right:4px;zoom:.36}
+    @media(max-width:360px){.ft-phone-wrap{zoom:.27}}
+    #fitty .sec-head,#it .sec-head,#business .sec-head{margin-bottom:26px}
+    .ft-logo{font-size:44px;margin:16px 0 8px}
+    .ft-tag{font-size:11px}
+    .ft-copy{margin-top:18px;font-size:19px;line-height:1.5}
+    .ft-sub{margin-top:10px;font-size:13px;line-height:1.75;max-width:none}
+    .ft-feats{margin-top:14px;gap:6px}
+    .ft-feats i{font-size:10.5px;letter-spacing:0;padding:4px 10px}
+    .ft-cta{margin-top:16px;padding:11px 24px}
+    .ft-sns{margin-top:22px;padding-top:16px}
+    .ft-sns-grid{margin-top:10px;gap:10px}
+    .ft-sns-card{padding:12px 13px;border-radius:12px}
+    .ft-sns-card .ac{margin-left:5px;font-size:10.5px}
+    .ft-sns-card .met{margin-top:6px;font-size:10px;letter-spacing:0}
+    .ft-sns-card .num{font-size:23px;white-space:nowrap}
+    .ft-sns-card .num small{font-size:12px;margin-left:2px}
+    #it{padding:52px 0}
+    .it-lead{font-size:13px;line-height:1.75;margin-bottom:20px}
+    .it-grid{gap:12px}
+    .it-card{padding:18px 20px}
+    .it-card .ic-num{margin-bottom:4px}
+    .it-card h3{margin-bottom:2px}
+    .it-card .ic-cat{margin-bottom:6px}
+    .it-card p{line-height:1.75}
   }
 </style>
 <script type="application/ld+json">
@@ -742,7 +770,7 @@
 </section>
 
 <!--games-->
-<style>#game{background:#17364a;color:#fff;position:relative}#game .sec-head .en{color:#fff;-webkit-text-stroke-color:#fff}#game .sec-head .jp{color:rgba(255,255,255,.7)}.gm-lead{max-width:720px;margin-bottom:30px;font-size:14.5px;color:rgba(255,255,255,.85)}.gm-list{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}.gm-list a{display:block}.gm-list img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;transition:transform .25s}.gm-list a:hover img{transform:translateY(-4px)}.gm-list b{display:block;margin-top:12px;font-size:16px;line-height:1.4}.gm-list span{display:block;margin-top:4px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.75)}.gm-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:34px}.gm-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.gm-btn{display:inline-block;background:#ffe14a;color:#1b1b1b;font-weight:700;font-size:15px;padding:16px 34px;border-radius:999px;transition:.25s}.gm-btn:hover{transform:translateY(-2px)}.gm-end{margin-top:40px}@media(max-width:840px){.gm-list{grid-template-columns:repeat(2,1fr);gap:24px 12px}.gm-row{grid-template-columns:repeat(3,1fr)}}</style>
+<style>#game{background:#17364a;color:#fff;position:relative}#game .sec-head .en{color:#fff;-webkit-text-stroke-color:#fff}#game .sec-head .jp{color:rgba(255,255,255,.7)}.gm-lead{max-width:720px;margin-bottom:30px;font-size:14.5px;color:rgba(255,255,255,.85)}.gm-list{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}.gm-list a{display:block}.gm-list img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;transition:transform .25s}.gm-list a:hover img{transform:translateY(-4px)}.gm-list b{display:block;margin-top:12px;font-size:16px;line-height:1.4}.gm-list span{display:block;margin-top:4px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.75)}.gm-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:34px}.gm-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.gm-btn{display:inline-block;background:#ffe14a;color:#1b1b1b;font-weight:700;font-size:15px;padding:16px 34px;border-radius:999px;transition:.25s}.gm-btn:hover{transform:translateY(-2px)}.gm-end{margin-top:40px}@media(max-width:840px){#game{padding:52px 0}#game .sec-head{margin-bottom:26px}.gm-lead{font-size:13px;line-height:1.75;margin-bottom:18px}.gm-list{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:124px;gap:16px 12px;overflow-x:auto;margin:0 -24px;padding:0 24px 10px;scroll-snap-type:x proximity;scroll-padding:24px}.gm-list a{scroll-snap-align:start}.gm-list b{margin-top:8px;font-size:14px}.gm-list span{margin-top:2px;font-size:11px;line-height:1.5}.gm-end{margin-top:18px}.gm-btn{padding:13px 28px}.gm-row{grid-template-columns:repeat(3,1fr)}}</style>
 <!-- ============ GAME ============ -->
 <section id="game">
   <div class="wrap">
