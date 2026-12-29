@@ -135,6 +135,9 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #mn.ph #mnp{color:#fff;text-shadow:0 2px 0 #0005}#mn.ph #mnk_ga,#mn.ph #mnk_tu{order:-1}#mn.ph #mnl #mnk_kyou{order:1;grid-column:1/-1;min-height:92px!important}
 /* 12/30 に足した4つ。先頭に並べて NEW を付ける */
 #mn.ph #mnk_ta,#mn.ph #mnk_si,#mn.ph #mnk_mi,#mn.ph #mnk_da{order:-2}:is(#mnk_ta,#mnk_si,#mnk_mi,#mnk_da)::after{content:'NEW';position:absolute;top:-5px;left:-3px;background:#e2231a;color:#fff;font-size:14px;line-height:1;padding:5px 9px;border-radius:12px}
+#ie{background:#17364a;overflow:hidden;justify-content:flex-end}#iei{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}#iei[hidden]{display:none}
+#iew{position:relative;padding:150px 18px 18px;display:grid;gap:8px;text-align:center;background:linear-gradient(transparent,#17364ae6 46%,#17364a)}#iew h1{font-size:min(15vw,60px);white-space:normal;color:var(--y);-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b,0 0 .22em #17364a,0 0 .22em #17364a}#ies{font-size:16px;line-height:1.45;text-shadow:0 0 6px #17364a,0 0 6px #17364a}#ieb{color:var(--y);font-size:17px}#ieb:empty{display:none}#ien{font-size:13px;opacity:.9}
+#iew button{border-radius:14px;background:#fff;color:var(--ink);min-height:54px;font-size:18px;box-shadow:0 5px 0 #0005}#iew #iego{background:var(--y);min-height:72px;font-size:32px;margin-top:4px}#iew button:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}#iew div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 #rt{display:block;color:#fff;margin:12px auto 0;width:min(78vw,290px);padding:7px 14px 8px;border-radius:12px;background:#0d3f63e0;text-shadow:none;font-size:17px;line-height:1.25}#rt[hidden]{display:none}#rth,#rtm{font-size:14px;color:var(--y);float:left}#rtm{float:right;color:#fff}#rt ol{clear:both}#rt:active{transform:translateY(2px)}#rt ol{list-style:none;margin:0;padding:0;text-align:left}#rt li{display:grid;grid-template-columns:44px 1fr auto;padding:1px 0}#rt li.now{color:var(--y)}#rt li:nth-child(n+4):not(.now){display:none}#rt b{font-weight:400}#rt li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-height:700px){#rt{margin-top:7px;font-size:15px;padding:5px 12px}#rth,#rtm{font-size:12px}#rt li:nth-child(n+4){display:none}}
 /* 結果の数字の横に置く写真の札。下の「挑戦状を送る」を押し下げない高さにする */
 #shot[hidden]{display:none}#shot{padding:0;width:80px;font-size:13px;line-height:1.3;display:grid;justify-items:center;align-content:center;gap:5px}#shot canvas{position:static;width:66px;height:117px;border:3px solid #fff;border-radius:3px;rotate:3deg;box-shadow:0 4px 0 #0006}#shot:active canvas{transform:translateY(3px)}#shot:disabled{opacity:.6}
@@ -234,6 +237,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <section class="ov" id="pa"><canvas id="pac" width="720" height="1000"></canvas><div id="pab"><button id="pan"></button><button id="pax" data-t="← やめる">← やめる</button></div></section>
 <div id="mgt" hidden></div><div id="hon" hidden><button id="honp"><canvas width="228" height="76"></canvas><span data-t="くつパーティー">くつパーティー</span></button><button id="honga"><canvas width="152" height="76"></canvas><span data-t="くつ合体">くつ合体</span></button><button id="hontu"><canvas width="152" height="76"></canvas><span data-t="くつつなぎ">くつつなぎ</span></button></div>
 <div id="phd" hidden><canvas id="phc" width="720" height="440"></canvas><button id="phg"><b data-t="4人で勝負">4人で勝負</b><small data-t="サイコロとミニゲームで、明治通り店を目指す">サイコロとミニゲームで、明治通り店を目指す</small></button><h3 data-t="1人で遊ぶ">1人で遊ぶ</h3></div>
+<section class="ov" id="ie"><img id="iei" alt="" hidden><div id="iew"><h1 id="iet"></h1><p id="ies"></p><p id="ieb"></p><button id="iego" data-t="遊ぶ">遊ぶ</button><p id="ien"></p><div><button id="iej" data-t="ランキング">ランキング</button><button id="iex" data-t="ほかのゲーム">ほかのゲーム</button></div></div></section>
 <button id="shot" hidden data-a="写真を送る" aria-label="写真を送る"><canvas></canvas><span data-t="写真">写真</span></button>
 <section class="ov" id="os" role="dialog" aria-labelledby="ost"><b id="osb2" aria-hidden="true"></b><div id="osp"><img alt="" id="os1"><img alt="" id="os2"><img alt="" id="os3"></div><div id="osq" hidden><button id="oq1"></button><button id="oq2"></button></div><div id="osl" hidden></div><span id="osr" data-t="広告">広告</span><div id="osc" role="timer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle cx="22" cy="22" r="19" id="osw"/></svg><b id="osn"></b></div><button id="osx" hidden aria-label="閉じる" data-a="閉じる"><svg viewBox="0 0 40 40"><path d="M10 10l20 20M30 10 10 30"/></svg></button><div id="osb"><p id="osd"></p><h2 id="ost">CANVAS CHAOS</h2><p id="osm"></p><a id="osa" target="_blank" rel="noopener" >詳しく見る</a><button id="osk" hidden data-t="広告をなくす">広告をなくす</button></div></section>
 <div id="tmf" aria-hidden="true"></div>
@@ -858,6 +862,7 @@ const WORDS={
 '次のゲームは…':["Next game…","下一个游戏…"],'ゲームを始める':["Start game","开始游戏"],'45秒で、点の高い順に進む':["45 seconds. Top scores move ahead","45秒内按得分前进"],'ゲームの結果':["Game results","游戏结果"],'+{0}マス':["+{0}","+{0}格"],'道に戻る':["Back to the board","回到路上"],'結果を見る':["See results","查看结果"],
 '{0}の勝ち！':["{0} wins!","{0}获胜！"],'あなたの優勝！':["You win the party!","你是冠军！"],'もう一回遊ぶ':["Play again","再玩一次"],'おわる':["Finish","结束"],'あと{0}秒':["{0}s left","还剩{0}秒"],
 '4人で勝負':["4-player match","4人对战"],'サイコロとミニゲームで、明治通り店を目指す':["Dice and mini games. Race to the Meiji-dori store","掷骰子玩小游戏，冲向明治通店"],'1人で遊ぶ':["Play solo","单人游戏"],'← くつタワー':["← Shoe Tower","← 叠鞋塔"],'ミニゲームもここ':["Mini games here","小游戏也在这里"],
+'ほかのゲーム':["More games","其他游戏"],
 'いまのランキング':["Ranking now","现在的排名"],
 'ハードのランキング':["Hard ranking","困难排名"],
 'これ、\n耐えた。':["This one\nheld.","这只\n撑住了。"],
@@ -1447,7 +1452,7 @@ function hintF(){$('flip').classList.toggle('hint',!oshita)}
 function view(v){$('sh').classList.remove('on');for(const i of['start','end','pass','got','zukan','vs','how','zen','na'])$(i).classList.toggle('on',i===v);$('flip').hidden=!!v;hintF();$('keep').hidden=!!v||!!B||!!(M&&!M.keep);$('lang').hidden=v!=='start'}
 
 // ---- 友達に挑戦状を送る ----  リンクに、靴の順番の番号・出る靴・足数・名前を入れる
-const PAGE=location.protocol.startsWith('http')&&WEB?location.origin+location.pathname:'https://omt-inc.com/game/kutsu-tower/';
+const PAGE=location.protocol.startsWith('http')&&WEB?location.origin+(typeof KUTSU_G==='string'?'/game/kutsu-tower/':location.pathname):'https://omt-inc.com/game/kutsu-tower/';
 const chalUrl=()=>PAGE+'?c='+[G.seed.toString(36),maskOf(G.pool).toString(36),count.toString(36)].join('-')+(D?'&r='+(G.r===3?4:G.r||4):'&r=3'+(G.ex.length?'&e='+G.ex.join('.'):''))+(nick?'&n='+encodeURIComponent(nick):'');
 // 送り先を選ぶ画面。スマホの共有の一覧（navigator.share）を使う。出せないブラウザだけ、コピーしてインスタのメッセージの画面を開くボタンを出す
 let shText='';
@@ -4176,6 +4181,17 @@ function phE(now=0){phId=0;if(!PH_ON||!$('mn').classList.contains('on'))return;c
   view=v=>{v0(v);if(v==='mn'&&PH_ON){$('mn').scrollTop=0;if(!phId)phE(performance.now());setTimeout(()=>{if(calm)phE()},900)}};
   $('pax').onclick=()=>{k0();if(PH_ON)mnHiraku()};
   arrive=()=>{a0();if(PH_ON&&!chal&&new URLSearchParams(location.search).get('g')==='party')mnHiraku()}}
+// ---- ゲームごとの住所 ----  12/30 3:12 会長「別の住所があって、これ全部オーバーチュアのホームページに載せといてほしい」
+// omt-inc.com/game/kutsu-race/ などの小さなページ（道具/住所を作る.py が作る）が、この画面を読みこんで KUTSU_G にゲームの名前を入れる。…/?g=re でも同じ物が開く
+// 記録・ポイント・1日の回数は、くつタワーと同じ物を使う。ここに足したら 道具/住所を作る.py を走らせる
+const IES={re:'kutsu-race',bo:'kutsu-daibouken',sei:'kutsu-seijin',kya:'kutsu-catch',awa:'sayu-soroe',to:'kutsu-tobashi',ju:'kutsu-jump',ga:'kutsu-gattai',hk:'hako-kuzushi',tu:'kutsu-tsunagi',ta:'kutsu-tataki',si:'kutsu-shiwake',da:'tencho-miteru',mi:'kutsu-migaki'};
+const IE={k:''},ieG=()=>typeof KUTSU_G==='string'?KUTSU_G:new URLSearchParams(location.search).get('g')||'';
+function ieE(){const k=IE.k,h=omY().mh[k]||0;$('iet').textContent=t(MGS[k].na);$('iet').style.fontSize=`min(${Math.min(15,88/t(MGS[k].na).length*(lang==='en'?1.7:1))}vw,60px)`;document.title=t(MGS[k].na);$('ies').textContent=t(MGS[k].se);$('ieb').textContent=h?t('ベスト {0}点',h):'';mnE();$('ien').textContent=$('mnr').textContent}
+{const v0=view,a0=arrive,s0=$('mnx').onclick;
+  view=v=>{if(v==='mn'&&IE.k){ieE();v='ie'}v0(v);$('ie').classList.toggle('on',v==='ie')};
+  $('iego').onclick=()=>mnAsobu(IE.k);$('iej').onclick=()=>mjHiraku(IE.k,'mn');$('iex').onclick=()=>{IE.k='';mnHiraku()};$('mnx').onclick=()=>{IE.k='';s0()};
+  arrive=()=>{a0();const g=ieG();if(chal||typeof inv==='string'&&inv)return;if(g==='party'){document.title=t('くつパーティー');if(PH_ON&&!$('mn').classList.contains('on'))mnHiraku();return}if(!Object.hasOwn(IES,g)||!MGS[g])return;
+    IE.k=g;if(WEB){$('iei').onload=()=>$('iei').hidden=false;$('iei').src='../'+IES[g]+'/cover.webp'}osEv('kutsu_ie_'+g);mnHiraku()}}
 // ---- 最初の画面のランキング ----  上の3人と、自分。順位の出し方は結果の画面（board）と同じ物を借りる
 {const l0=lobby,b0=board;
   const top=()=>{if(mode!=='start')return;const on=!chal&&(!!srv||others.length>0);$('rt').hidden=!on;if(!on)return;
