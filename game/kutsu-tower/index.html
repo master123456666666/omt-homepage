@@ -29,7 +29,7 @@ h1.en{font-size:clamp(44px,16vw,82px)}h1.en i:nth-child(n){transform:none}h1.en 
 .menu{width:100%}#go{font-size:29px;width:100%;min-height:58px;text-shadow:inherit;animation:bl 1.5s steps(1) infinite}@keyframes bl{70%{opacity:.25}}
 .foot{display:grid;grid-template-columns:1fr auto auto auto;align-items:end;text-align:left}
 #jobh{font-size:15px;color:var(--y);margin-bottom:2px}#day small{display:block;font-size:14px}#day b{font-weight:400;font-size:18px}#day span{margin-left:8px;font-size:15px}#day.ok span{color:var(--y)}
-#chal{font-size:24px;margin-top:6px;color:var(--y)}#chal:empty{display:none}#zu,#vsgo,#howgo{display:grid;justify-items:center;font-size:14px;text-shadow:inherit}#zu svg,#vsgo svg,#howgo svg{width:38px}
+#chal{font-size:24px;margin-top:6px;color:var(--y)}#chal:empty{display:none}#zu,#vsgo,#howgo{display:grid;justify-items:center;font-size:14px;text-shadow:inherit}#zu svg,#vsgo svg,#howgo svg{width:38px}#zu2 span{white-space:nowrap;font-size:12px;letter-spacing:-.06em}#zu{position:relative}#zu>span{white-space:nowrap}#zun{position:absolute;left:50%;top:-13px;transform:translateX(-50%);padding:0 7px;border-radius:9px;background:var(--y);color:var(--ink);font-weight:400;font-size:13px;line-height:18px;text-shadow:none;white-space:nowrap}
 #end,#got{background:#000a;padding:14px 22px;overflow:auto;text-align:center}
 #end>*{flex:none}.res{margin-top:auto}#n{font-size:104px;line-height:1}#n small{font-size:32px}#endt{font-size:21px}#endt.new{color:var(--y)}#msg{font-size:15px;opacity:.85}
 .tabs{display:flex;justify-content:center;gap:18px;margin-top:8px}.tabs button{opacity:.55;font-size:16px;min-height:44px}.tabs [aria-pressed=true]{opacity:1;text-decoration:underline wavy 2px;text-underline-offset:7px}
@@ -114,19 +114,19 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <div id="lang" role="group" aria-label="Language"><button data-l="ja">日本語</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 <button id="flip" hidden><canvas id="flipc" width="168" height="80" aria-hidden="true"></canvas><span data-t="向きを変える">向きを変える</span></button>
 <button id="keep" hidden data-a="靴を取り置き" aria-label="靴を取り置き"></button>
-<section class="ov on" id="start"><div><h1 aria-label="くつタワー"><i>く</i><i>つ</i><i>タ</i><i>ワ</i><i>ー</i></h1><p id="chal"></p><div id="muz" hidden role="group" aria-label="難しさ" data-a="難しさ"><button id="muz0" data-t="ノーマル">ノーマル</button><button id="muz1" data-t="ハード">ハード</button></div><button id="rt" hidden><span id="rth"></span><span id="rtm" data-t="全員を見る">全員を見る</span><ol id="rto"></ol></button></div><div class="menu"><button id="omgo"><svg viewBox="0 0 40 34"><path d="M6 15v15h28V15" fill="#fff"/><path d="M3 5h34l1 8q-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0z" fill="#ff6b2c"/><path d="M16 30V20h8v10"/></svg><span data-t="ショップ">ショップ</span><small id="omgp"></small></button><button id="go">タッチで始める</button><div class="foot"><div><p id="jobh"></p><div id="day"><small></small><b></b><span></span></div></div><button id="howgo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M15.5 16.5q0-5 4.500-5t4.500 4.300q0 2.700-4.500 5v2.700M20 28.500v.2"/></svg><span data-t="遊び方">遊び方</span></button><button id="vsgo"><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><path d="M3 33q0-11 9-11 5 0 8 5 3-5 8-5 9 0 9 11"/></svg><span data-t="対戦">対戦</span></button><button id="zu"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span id="zun"></span></button></div></div></section>
+<section class="ov on" id="start"><div><h1 aria-label="くつタワー"><i>く</i><i>つ</i><i>タ</i><i>ワ</i><i>ー</i></h1><p id="chal"></p><div id="muz" hidden role="group" aria-label="難しさ" data-a="難しさ"><button id="muz0" data-t="ノーマル">ノーマル</button><button id="muz1" data-t="ハード">ハード</button></div><button id="rt" hidden><span id="rth"></span><span id="rtm" data-t="全員を見る">全員を見る</span><ol id="rto"></ol></button></div><div class="menu"><button id="omgo"><svg viewBox="0 0 40 34"><path d="M6 15v15h28V15" fill="#fff"/><path d="M3 5h34l1 8q-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0z" fill="#ff6b2c"/><path d="M16 30V20h8v10"/></svg><span data-t="ショップ">ショップ</span><small id="omgp"></small></button><button id="go">タッチで始める</button><div class="foot"><div><p id="jobh"></p><div id="day"><small></small><b></b><span></span></div></div><button id="howgo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M15.5 16.5q0-5 4.500-5t4.500 4.300q0 2.700-4.500 5v2.700M20 28.500v.2"/></svg><span data-t="遊び方">遊び方</span></button><button id="vsgo"><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><path d="M3 33q0-11 9-11 5 0 8 5 3-5 8-5 9 0 9 11"/></svg><span data-t="対戦">対戦</span></button><button id="zu"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span data-t="コレクション">コレクション</span><b id="zun"></b></button></div></div></section>
 <section class="ov" id="got"><div id="gots"></div><button id="gotn" data-t="やった">やった</button></section>
-<section class="ov" id="zukan"><div class="zh"><h2 data-t="靴棚">靴棚</h2><p id="zinfo"></p></div><p id="zt"><span data-t="靴を押すと、その靴のページに飛べるよ">靴を押すと、その靴のページに飛べるよ</span></p><div id="zg"></div><div id="zf"><button id="zs" data-t="靴棚をシェア">靴棚をシェア</button><button id="zb" data-t="戻る">戻る</button></div></section>
+<section class="ov" id="zukan"><div class="zh"><h2 data-t="コレクション">コレクション</h2><p id="zinfo"></p></div><p id="zt"><span data-t="靴を押すと、その靴のページに飛べるよ">靴を押すと、その靴のページに飛べるよ</span></p><div id="zg"></div><div id="zf"><button id="zs" data-t="シェア">シェア</button><button id="zb" data-t="戻る">戻る</button></div></section>
 <section class="ov" id="end"><div class="res"><div id="n"></div><p id="endt"></p><p id="msg"></p></div>
 <div class="tabs" role="group" aria-label="ランキングの種類"><button id="tabAll" aria-pressed="true" data-t="みんな">みんな</button><button id="tabMe" aria-pressed="false" data-t="自分だけ">自分だけ</button><button id="zengo" data-t="全員を見る">全員を見る</button></div>
 <ol id="rank"></ol>
 <div class="nm"><label for="nick" data-t="名前">名前</label><input id="nick" maxlength="8" autocomplete="off" enterkeyhint="done" data-p="8文字まで" placeholder="8文字まで"><button id="nickok" type="button">決定</button></div>
 <p id="nx"></p><p id="job"></p>
-<div class="go2"><button id="home"><svg viewBox="0 0 40 40"><path d="M5 20 20 7l15 13M10 17v16h20V17"/></svg><span data-t="最初へ">最初へ</span></button><button id="again" data-t="もう一回">もう一回</button><button id="zu2"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span data-t="靴棚">靴棚</span></button></div>
+<div class="go2"><button id="home"><svg viewBox="0 0 40 40"><path d="M5 20 20 7l15 13M10 17v16h20V17"/></svg><span data-t="最初へ">最初へ</span></button><button id="again" data-t="もう一回">もう一回</button><button id="zu2"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span data-t="コレクション">コレクション</span></button></div>
 <button id="send">友達に挑戦状を送る</button>
 <button id="show">お店で見せる</button>
 <p class="fine webonly" data-t="名前はみんなに見えます。本名は入れないでください。">名前はみんなに見えます。本名は入れないでください。</p></section>
-<section class="ov" id="how"><h2 data-t="遊び方">遊び方</h2><div id="az"><p id="azn"></p><canvas id="azc"></canvas><h3 id="azt"></h3><p id="azs"></p><div id="azb"><button id="azp" data-t="前へ">前へ</button><button id="azx"></button></div><button id="azl"></button></div><div id="howl"><h3 data-t="ルール">ルール</h3><ul><li data-t="画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位">画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位</li><li data-t="1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け">1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け</li></ul><h3 data-t="ボタン">ボタン</h3><ul><li data-t="右下：靴の向きを変える">右下：靴の向きを変える</li><li data-t="左下：靴を1足取り置く。1足落とすたびに1回だけ">左下：靴を1足取り置く。1足落とすたびに1回だけ</li></ul><h3 data-t="高く積むコツ">高く積むコツ</h3><ul><li data-t="かかとの上に、次の靴のつま先が来るようにする">かかとの上に、次の靴のつま先が来るようにする</li><li data-t="真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる">真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる</li><li data-t="金の靴とでかい靴は2足分">金の靴とでかい靴は2足分</li></ul><h3 data-t="アイテム">アイテム</h3><ul><li data-t="貯まったら左に出る。押すと使える。3個ずつまで">貯まったら左に出る。押すと使える。3個ずつまで</li><li data-t="雨カバー：ノーマルの25足と、ぴったり5回ごとにもらえる。3足の間、風に流されない">雨カバー：ノーマルの25足と、ぴったり5回ごとにもらえる。3足の間、風に流されない</li><li data-t="防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない">防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない</li><li data-t="靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる">靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる</li><li data-t="対戦と今日の勝負では使えない">対戦と今日の勝負では使えない</li></ul><h3 data-t="高くなると">高くなると</h3><ul><li data-t="ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる">ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる</li><li data-t="ハード：3足で風、5足で大小の靴、10足ごとに台風。揺れが速く、アイテムは1個ずつまで。ノーマルで20足積むと開く">ハード：3足で風、5足で大小の靴、10足ごとに台風。揺れが速く、アイテムは1個ずつまで。ノーマルで20足積むと開く</li><li data-t="風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす">風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす</li><li data-t="台風は3足分。抜けると、塔が固まる">台風は3足分。抜けると、塔が固まる</li></ul><h3>CHAOS</h3><ul><li data-t="たまにカオスキャンバスが乱入する。乗せると靴棚に入り、次の3足が全部2足分になる">たまにカオスキャンバスが乱入する。乗せると靴棚に入り、次の3足が全部2足分になる</li></ul><h3 data-t="靴集め">靴集め</h3><ul><li data-t="足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で{0}種類">足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で30種類</li></ul><h3 data-t="対戦のルール">対戦のルール</h3><ul><li data-t="1つの塔に、交代で1足ずつ積む。崩した方が負け">1つの塔に、交代で1足ずつ積む。崩した方が負け</li><li data-t="1足10秒まで。過ぎると勝手に落ちる">1足10秒まで。過ぎると勝手に落ちる</li><li data-t="途中で帰っても負け">途中で帰っても負け</li></ul><h3 data-t="友達に挑戦">友達に挑戦</h3><ul><li data-t="友達にも、自分と同じ靴が出る。多く積んだ方が勝ち">友達にも、自分と同じ靴が出る。多く積んだ方が勝ち</li></ul><p id="howc" data-t="操作の記録に Microsoft Clarity を使っています。">操作の記録に Microsoft Clarity を使っています。</p></div><button id="howb" data-t="戻る">戻る</button></section>
+<section class="ov" id="how"><h2 data-t="遊び方">遊び方</h2><div id="az"><p id="azn"></p><canvas id="azc"></canvas><h3 id="azt"></h3><p id="azs"></p><div id="azb"><button id="azp" data-t="前へ">前へ</button><button id="azx"></button></div><button id="azl"></button></div><div id="howl"><h3 data-t="ルール">ルール</h3><ul><li data-t="画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位">画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位</li><li data-t="1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け">1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け</li></ul><h3 data-t="ボタン">ボタン</h3><ul><li data-t="右下：靴の向きを変える">右下：靴の向きを変える</li><li data-t="左下：靴を1足取り置く。1足落とすたびに1回だけ">左下：靴を1足取り置く。1足落とすたびに1回だけ</li></ul><h3 data-t="高く積むコツ">高く積むコツ</h3><ul><li data-t="かかとの上に、次の靴のつま先が来るようにする">かかとの上に、次の靴のつま先が来るようにする</li><li data-t="真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる">真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる</li><li data-t="金の靴とでかい靴は2足分">金の靴とでかい靴は2足分</li></ul><h3 data-t="アイテム">アイテム</h3><ul><li data-t="貯まったら左に出る。押すと使える。3個ずつまで">貯まったら左に出る。押すと使える。3個ずつまで</li><li data-t="雨カバー：ノーマルの25足と、ぴったり5回ごとにもらえる。3足の間、風に流されない">雨カバー：ノーマルの25足と、ぴったり5回ごとにもらえる。3足の間、風に流されない</li><li data-t="防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない">防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない</li><li data-t="靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる">靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる</li><li data-t="対戦と今日の勝負では使えない">対戦と今日の勝負では使えない</li></ul><h3 data-t="高くなると">高くなると</h3><ul><li data-t="ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる">ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる</li><li data-t="ハード：3足で風、5足で大小の靴、10足ごとに台風。揺れが速く、アイテムは1個ずつまで。ノーマルで20足積むと開く">ハード：3足で風、5足で大小の靴、10足ごとに台風。揺れが速く、アイテムは1個ずつまで。ノーマルで20足積むと開く</li><li data-t="風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす">風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす</li><li data-t="台風は3足分。抜けると、塔が固まる">台風は3足分。抜けると、塔が固まる</li></ul><h3>CHAOS</h3><ul><li data-t="たまにカオスキャンバスが乱入する。乗せるとコレクションに入り、次の3足が全部2足分になる">たまにカオスキャンバスが乱入する。乗せるとコレクションに入り、次の3足が全部2足分になる</li></ul><h3 data-t="靴集め">靴集め</h3><ul><li data-t="足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で{0}種類">足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で30種類</li></ul><h3 data-t="対戦のルール">対戦のルール</h3><ul><li data-t="1つの塔に、交代で1足ずつ積む。崩した方が負け">1つの塔に、交代で1足ずつ積む。崩した方が負け</li><li data-t="1足10秒まで。過ぎると勝手に落ちる">1足10秒まで。過ぎると勝手に落ちる</li><li data-t="途中で帰っても負け">途中で帰っても負け</li></ul><h3 data-t="友達に挑戦">友達に挑戦</h3><ul><li data-t="友達にも、自分と同じ靴が出る。多く積んだ方が勝ち">友達にも、自分と同じ靴が出る。多く積んだ方が勝ち</li></ul><p id="howc" data-t="操作の記録に Microsoft Clarity を使っています。">操作の記録に Microsoft Clarity を使っています。</p></div><button id="howb" data-t="戻る">戻る</button></section>
 <section class="ov" id="sh"><img id="shp" alt=""><p id="shm"></p><a id="shl" target="_blank" rel="noopener" href="https://line.me/" data-t="LINEで送る">LINEで送る</a><button id="sho" data-t="インスタ・ほかのアプリで送る">インスタ・ほかのアプリで送る</button><a id="shi" target="_blank" rel="noopener" href="https://www.instagram.com/direct/inbox/" data-t="インスタグラムで送る">インスタグラムで送る</a><a id="shx" class="tn" target="_blank" rel="noopener" href="https://x.com/" data-t="X">X</a><button id="shs" class="tn" data-t="ストーリー">ストーリー</button><button id="sht" class="tn" data-t="TikTok">TikTok</button><button id="shc" data-t="リンクをコピー">リンクをコピー</button><button id="shb" data-t="戻る">戻る</button></section>
 <section class="ov" id="vs"><h2 id="vst"></h2><p id="vsm"></p><div class="nm" id="vsnm"><label for="vsn" data-t="名前">名前</label><input id="vsn" maxlength="8" autocomplete="off" enterkeyhint="done" data-p="8文字まで" placeholder="8文字まで"></div>
 <button id="vsj" data-t="受ける">受ける</button><button id="vsl" data-t="リンクを送る">リンクを送る</button><button id="vsa">もう一回</button><button id="vsf" data-t="友達を呼ぶ">友達を呼ぶ</button><button id="vsq" data-t="誰かと対戦">誰かと対戦</button><button id="vsc" data-t="コンピューターと対戦">コンピューターと対戦</button><button id="vsb" data-t="戻る">戻る</button></section>
@@ -187,7 +187,7 @@ const WORDS={
 'カオスタイム おわり':["Chaos time is over","混沌时间结束"],
 'カオスキャンバス 乱入！':["Canvas Chaos crashes in!","CANVAS CHAOS 乱入！"],
 'カオスタイム あと{0}足 全部2足分':["Chaos time: {0} left, all count as 2","混沌时间 还剩{0}只 都算2只"],
-'たまにカオスキャンバスが乱入する。乗せると靴棚に入り、次の3足が全部2足分になる':["Sometimes Canvas Chaos crashes in. Land it to add it to your shelf, and the next 3 shoes count as 2","CANVAS CHAOS有时会乱入。叠上后会放进鞋架，接下来3只都算2只"],
+'たまにカオスキャンバスが乱入する。乗せるとコレクションに入り、次の3足が全部2足分になる':["Sometimes Canvas Chaos crashes in. Land it to add it to your collection, and the next 3 shoes count as 2","CANVAS CHAOS有时会乱入。叠上后会放进收藏，接下来3只都算2只"],
 '3足！ 風が出てきた':["3 shoes! Here comes the wind","3只！起风了"],
 '5足！ サイズがバラバラ':["5 shoes! Sizes go crazy","5只！大小不一了"],
 '20足！ 宇宙で台風':["20 shoes! A typhoon in space","20只！太空里的台风"],
@@ -449,17 +449,17 @@ const WORDS={
 '名前':["Name","名字"],
 '8文字まで':["Up to 8 letters","最多8个字"],
 '最初へ':["Home","首页"],
-'靴棚':["Shelf","鞋架"],
+'コレクション':["Collection","收藏"],
 '戻る':["Back","返回"],
 '新しい靴！':["New shoe!","新鞋！"],
 'やった':["Yes!","太好了"],
 '対戦':["Battle","对战"],
 '受ける':["Accept","接受"],
 '靴を押すと、その靴のページに飛べるよ':["Tap a shoe to hop to its page","点一下鞋子，就能跳到它的页面哦"],
-'靴棚をシェア':["Share my shelf","分享鞋架"],
-'私の靴棚':["My shoe shelf","我的鞋架"],
+'シェア':["Share","分享"],
+'私のコレクション':["My collection","我的收藏"],
 '{0}/{1}足 集まった':["{0} of {1} collected","收集了 {0}/{1} 双"],
-'くつタワーの靴棚、{0}/{1}足 集まった。':["My Shoe Tower shelf: {0} of {1} collected.","我的叠鞋塔鞋架：收集了 {0}/{1} 双。"],
+'くつタワーのコレクション、{0}/{1}足 集まった。':["My Shoe Tower collection: {0} of {1} collected.","我的叠鞋塔收藏：收集了 {0}/{1} 双。"],
 'LINE':["LINE","LINE"],'X':["X","X"],'TikTok':["TikTok","TikTok"],
 'ストーリー':["Story","快拍"],
 '画像を保存して投稿してね。保存されない時は、上の画像を長押し':["Save the picture and post it. If it did not save, press and hold it","保存图片后发布。没保存的话，请长按上面的图片"],
@@ -552,7 +552,7 @@ function home(){opening++;if(B)bleave();chal=M=null;if(location.search)try{histo
 const home2=()=>view('start');   // 挑戦を受けたまま戻る
 function lobby(){useD(chal?chal.r!==3:hard);const q=quest();$('chal').textContent=chal?t('{0}の挑戦状',pal()):'';$('go').textContent=chal?t('{0}足を超えろ',chal.s):t('タッチで始める');$('day').className=q.ok?'ok':'';$('day').children[0].textContent=t('今日のお題');$('day').children[1].textContent=q.t;$('day').children[2].textContent=q.ok?t('クリア！'):'';$('jobh').textContent=t(JOBS[job(Z.all)][1]);$('zun').textContent=mineShoes().length+'/'+SHOES.length;
   mode='start';shoes=[];held=cur=null;count=0;cam=camT=skyN=0;label=null;goal();view('start')}
-// 靴棚から開く商品ページ（oldorder.jp）。はじめの30足だけ。後から足した靴は、id がそのまま商品ページの名前
+// コレクションから開く商品ページ（oldorder.jp）。はじめの30足だけ。後から足した靴は、id がそのまま商品ページの名前
 const MISE={"gt":"old-order-turbo-gt-white-silver","smile":"ocai-smile-canvas-vintage-black","qboots":"bbimp-cartoon-boots-beige","bunny":"bbimp-black-bugs-bunny-shoes","red":"bbimp-catoon-sneaker-red","navy":"old-order-turbo-lite-2-0-navy","t2000":"oldorder-turbo-2000-snow-black","leo":"bbimp-twist-canvas-leopard","week":"oldorder-one-week-brown-marron","brunch":"oldo-rder-brunch-dark-riding","armor":"bbimp-ocai-armored-football-shoes-silver","berry":"old-order-turbo-gt-berry-black","bowl":"old-order-bowling-pinot-noir","cartblue":"bbimp-cartoon-sneakers-blue","dino":"bbimp-dinosaur-rfossil-black","divyel":"oldorder-division-sunshine-yellow","floatpk":"ocai-float-sakura-pink","iris":"old-order-turbo-lite-iris-purple","kanga":"bbimp-cartoon-kangaroo-sneakers-light-beige","lazy":"old-order-lazy-rouge-velvet","monet":"old-order-oo-canvas-tweed-monet-purple","ogstar":"old-order-ogoal-series-starring-blue-1","paris":"ocai-paris-boots-merci-blanc","puff":"bbimp-puff-lock-slippers-mustard-yellow","qorange":"bbimp-cartoon-boots-brown","resred":"old-order-resculpt-noir-etain","terrain":"ocai-terrain-foliage-green","tlyel":"old-order-turbo-lite-yellow","trackb":"old-order-track-blue-kyanite","wimb":"oldorder-one-week-wimbledon-mint"};
 const card=(s,no)=>{const u=!no&&(MISE[s.id]||s.id),d=document.createElement(u?'a':'div'),i=document.createElement('img'),p=document.createElement('span');i.loading='lazy';i.src='img/'+s.id+'.webp';i.alt='';p.textContent=no?'？？？':s.name+(Z.au.includes(s.id)?' ★':'');d.append(i,p);if(u){d.href='https://oldorder.jp/products/'+u+'?utm_source=kutsu-tower&utm_medium=game&utm_campaign=kutsudana';d.target='_blank';d.rel='noopener';d.onclick=()=>{try{window.clarity?.('event','kutsu_shohin')}catch{}}}d.className=no?'no':Z.au.includes(s.id)?'au':'';return d};
 function zukan(){$('zinfo').textContent=t('{0}/{1}足　金 {2}足',mineShoes().length,SHOES.length,Z.au.length);$('zg').replaceChildren(...[...mineShoes(),...SHOES.filter(s=>!have(s))].map(s=>card(s,!have(s))));$('zg').scrollTop=0;zback=mode==='end'?'end':'';view('zukan')}
@@ -792,9 +792,9 @@ $('shi').onclick=()=>{okuri('insta');copyIt().then(ok=>{if(ok)$('shm').textConte
 $('shc').onclick=async()=>{okuri('copy');if(await copyIt())$('shc').textContent=t('コピーした')};
 $('sho').onclick=async()=>{okuri('hoka');try{await navigator.share({text:$('sh').dataset.text,url:$('sh').dataset.url})}catch(e){if(e.name!=='AbortError'&&await copyIt()){$('shm').textContent=t('コピーした。送りたいアプリで貼り付けて送る');$('shi').hidden=false}}};   // 共有の画面が出せないブラウザ（アプリの中など）では、押しても何も起きないように見えるのでコピーに替える
 $('shb').onclick=shut;
-// Xへのリンクには画像を付けられない。靴棚の画像がある時は、スマホの共有の一覧から画像ごとXへ渡す。出せない時は今までどおり文とリンクで開く
+// Xへのリンクには画像を付けられない。コレクションの画像がある時は、スマホの共有の一覧から画像ごとXへ渡す。出せない時は今までどおり文とリンクで開く
 $('shx').onclick=async e=>{okuri('x');if(window.top!==window||!tana||!navigator.canShare?.({files:[tana]}))return;e.preventDefault();const u=$('shx').href;try{await navigator.share({files:[tana],text:shText})}catch(e){if(e.name!=='AbortError')window.open(u,'_blank')||(location.href=u)}};
-// 靴棚の画像（ストーリーと同じ縦長）を、押された時にその場で作る
+// コレクションの画像（ストーリーと同じ縦長）を、押された時にその場で作る
 let tana=null;
 async function tanaPic(){
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),l=mineShoes(),n=l.length,HH=920;
@@ -802,14 +802,14 @@ async function tanaPic(){
   const[logo,...im]=await Promise.all(['oo-logo',...l.map(s=>s.id)].map(pict));
   x.fillStyle='#f3f1ec';x.fillRect(0,0,1080,1920);x.fillStyle='#2f9ad6';x.fillRect(0,0,1080,420);x.fillRect(0,1700,1080,220);
   if(logo)x.drawImage(logo,540-240,262,480,480*logo.height/logo.width);   // 上の250pxはインスタの名前とかぶるので空ける
-  x.textAlign='center';x.fillStyle='#1b1b1b';x.font='400 96px '+FONT;x.fillText(t('私の靴棚'),540,540);x.font='400 46px '+FONT;x.fillStyle='#b5401a';x.fillText(t('{0}/{1}足 集まった',n,SHOES.length),540,608);
+  x.textAlign='center';x.fillStyle='#1b1b1b';x.font='400 96px '+FONT;x.fillText(t('私のコレクション'),540,540);x.font='400 46px '+FONT;x.fillStyle='#b5401a';x.fillText(t('{0}/{1}足 集まった',n,SHOES.length),540,608);
   let C=3;while(Math.ceil(n/C)*Math.min(1000/C*.62,205)>HH)C++;            // 集めた靴だけを、できるだけ大きく並べる
   const R=Math.ceil(n/C),w=1000/C,h=Math.min(HH/R,w*.72,230),Y=630+(HH-R*h)/2,e=Math.max(1.5,h*.07),g=h*.12;
   for(let j=0;j<R;j++){const y=Y+(j+1)*h;x.fillStyle='#c79a62';x.fillRect(30,y-e,1020,e);x.fillStyle='#9c7340';x.fillRect(30,y-e*.3,1020,e*.3)}
   im.forEach((i,k)=>{if(!i)return;const m=Math.min(w*.93/i.width,(h-g)/i.height);x.drawImage(i,40+(k%C+.5)*w-i.width*m/2,Y+((k/C|0)+1)*h-e-i.height*m,i.width*m,i.height*m)});
   x.fillStyle='#1b1b1b';x.font='400 58px '+FONT;x.fillText(t('くつタワー'),540,1650);x.fillStyle='#fff';x.font='400 42px '+FONT;x.fillText('omt-inc.com/game/kutsu-tower',540,1784);
   return new Promise(k=>c.toBlob(b=>k(b),'image/jpeg',.9))}
-$('zs').onclick=async()=>{okuri('tana');$('zs').disabled=true;try{const b=await tanaPic();tana=new File([b],'kutsudana.jpg',{type:'image/jpeg'});share(t('くつタワーの靴棚、{0}/{1}足 集まった。',mineShoes().length,SHOES.length),PAGE,true);if($('shp').src)URL.revokeObjectURL($('shp').src);$('shp').src=URL.createObjectURL(b)}finally{$('zs').disabled=false}};
+$('zs').onclick=async()=>{okuri('tana');$('zs').disabled=true;try{const b=await tanaPic();tana=new File([b],'kutsudana.jpg',{type:'image/jpeg'});share(t('くつタワーのコレクション、{0}/{1}足 集まった。',mineShoes().length,SHOES.length),PAGE,true);if($('shp').src)URL.revokeObjectURL($('shp').src);$('shp').src=URL.createObjectURL(b)}finally{$('zs').disabled=false}};
 // ストーリーとTikTokは、ウェブから画像を直接わたす入口が無い。スマホの共有の画面を出して選んでもらう。無ければ画像を保存する
 const sendPic=async k=>{okuri(k);if(navigator.canShare?.({files:[tana]}))try{await navigator.share({files:[tana]});return}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=$('shp').src;a.download=tana.name;a.click();$('shm').textContent=t('画像を保存して投稿してね。保存されない時は、上の画像を長押し')};
@@ -988,7 +988,7 @@ const KINO=[
 ['Cartoon Sneaker','ベルト3本で留める。ひもは結ばなくていい。','Three straps. No laces to tie.','三条绑带固定，不用系鞋带。'],
 ['Cartoon Blue','ベルト3本で留める。ひもは結ばなくていい。','Three straps. No laces to tie.','三条绑带固定，不用系鞋带。']];
 const mitsu=(L,s)=>{const h=L.find(h=>s.id===h[0])||L.find(h=>h[0].length>12&&s.id.startsWith(h[0]))||L.find(h=>s.name.startsWith(h[0]));return h?h[LANGS.indexOf(lang)+1]:''},hito=s=>mitsu(HITO,s),kino=s=>mitsu(KINO,s);
-// ---- カオスの乱入 ----  2回に1回、8〜13足目に CANVAS CHAOS（ノーマル=LOW、ハード=HIGH）が割りこむ。乗せると塔が固まり、靴棚に入り、次の3足が全部2足分（12/29 会長「特別イベント」）
+// ---- カオスの乱入 ----  2回に1回、8〜13足目に CANVAS CHAOS（ノーマル=LOW、ハード=HIGH）が割りこむ。乗せると塔が固まり、コレクションに入り、次の3足が全部2足分（12/29 会長「特別イベント」）
 // 出る・出ない、出る場所は番号（seed）で決まるので、挑戦状でも同じ。ほかの靴の順番は変えない。対戦・今日の勝負には出ない
 const KAO={at:0,n:0,t:-1e9,e:0,s:null},kaoOn=()=>!B&&!M&&!testing,nibai=b=>!!(b.gold||b.k>1||b.kao||(KAO.n>0&&b.s!==BOX));
 {const r0=reset,n0=next,d0=drop,k0=keepIt;
@@ -1384,7 +1384,7 @@ function shichaku(l){const a=[].concat(l);if(!a.length)return;if(a.length>1){tmI
   tmGo(renshu('shichaku',high?[b,s,b,b,b]:[b,s,s,s,s],high?[1,0,1]:[0,1,0,1],{goal:n=>t('あと{0}足で\n成功',n),ok:q=>{say(t('成功！'),q);[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(600*2**(n/12),.18,'triangle',.15),i*80))},
     end:(ok,c)=>tmShow(ok?t('成功！'):t('{0}足まで乗った',c),ok?t('{0}足 乗った',c):t('5足 乗ると成功'),s)}))}
 const showFresh0=showFresh;showFresh=end=>{const l=[...new Set(fresh.map(q=>q[0]))],b=document.createElement('button');showFresh0(end);b.className='bx tmb';b.textContent=l.length<2?t('この靴で試す'):t('試す靴を選ぶ');b.onclick=()=>shichaku(l);(end?document.querySelector('#end .res'):$('gots')).append(b)};
-// 靴棚：「試す」を押した時だけ、靴を押すと試せる。ふだんは今までどおり商品ページへ飛ぶ
+// コレクション：「試す」を押した時だけ、靴を押すと試せる。ふだんは今までどおり商品ページへ飛ぶ
 let era=false;const eraB=document.createElement('button'),eraP=$('zt').querySelector('span');eraB.id='ztb';$('zt').append(eraB);
 function erabu(v){era=v;eraP.dataset.t=v?'試したい靴を押してね':'靴を押すと、その靴のページに飛べるよ';eraB.dataset.t=v?'やめる':'靴を試す';for(const e of[eraP,eraB])e.textContent=t(e.dataset.t);$('zukan').classList.toggle('era',v)}
 erabu(false);eraB.onclick=()=>erabu(!era);$('zb').addEventListener('click',()=>erabu(false));
