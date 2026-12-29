@@ -78,6 +78,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #kyres{margin-top:auto}#kynn{font-size:104px;line-height:1}#kynn small{font-size:32px}#kynew{font-size:21px;color:var(--y)}#kynew.why{font-size:15px;color:#fff;opacity:.85}#kynew:empty,#kyx:empty{display:none}#kynm .fine{margin-top:4px;opacity:.8}#kynok{background:var(--y);color:var(--ink);border-radius:4px;padding:0 14px;min-width:84px}#kyx{font-size:16px;margin-top:10px}
 .kyg{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;margin:10px 0 14px}#kyhome{display:grid;justify-items:center;font-size:13px;padding:0}#kyhome svg{width:36px}#kysend{background:var(--y);font-size:19px;min-height:52px;margin-bottom:auto}
 @media(max-height:700px){#kynick{font-size:16px}#kynn{font-size:62px}.kyr{font-size:17px;margin-top:4px}.kyr li{padding:0}.kyr .gap{margin-top:3px}#kynm .nm{margin-top:4px}#kynm .fine{font-size:12px;margin-top:2px}#kyx{margin-top:4px}.kyg{margin:6px 0 11px}#kys{margin:8px 0;gap:4px 6px;padding:8px}#kyst{margin-top:10px}#kyouend:has(.bx) .kyr li:nth-child(n+4):not(.now){display:none}}
+#rt{margin:12px auto 0;width:min(78vw,290px);padding:7px 14px 8px;border-radius:12px;background:#0d3f63e0;text-shadow:none;font-size:17px;line-height:1.25}#rt[hidden]{display:none}#rt p{margin:0 0 2px;font-size:14px;color:var(--y)}#rt ol{list-style:none;margin:0;padding:0;text-align:left}#rt li{display:grid;grid-template-columns:44px 1fr auto;padding:1px 0}#rt li.now{color:var(--y)}#rt li:nth-child(n+4):not(.now){display:none}#rt b{font-weight:400}#rt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-height:700px){#rt{margin-top:7px;font-size:15px;padding:5px 12px}#rt p{font-size:12px}#rt li:nth-child(n+4){display:none}}
 /* 結果の数字の横に置く写真の札。下の「挑戦状を送る」を押し下げない高さにする */
 #shot[hidden]{display:none}#shot{padding:0;width:80px;font-size:13px;line-height:1.3;display:grid;justify-items:center;align-content:center;gap:5px}#shot canvas{position:static;width:66px;height:117px;border:3px solid #fff;border-radius:3px;rotate:3deg;box-shadow:0 4px 0 #0006}#shot:active canvas{transform:translateY(3px)}#shot:disabled{opacity:.6}
 .res:has(#shot:not([hidden])){display:grid;grid-template-columns:1fr 80px;column-gap:4px;align-items:center;width:min(100%,330px);margin-left:auto;margin-right:auto}.res #shot{grid-area:1/2/span 3/3}.res:has(#shot:not([hidden])) .bx{grid-column:1/3;justify-self:center}
@@ -102,7 +103,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <div id="lang" role="group" aria-label="Language"><button data-l="ja">日本語</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 <button id="flip" hidden data-a="向きを変える" aria-label="向きを変える"><svg viewBox="0 0 40 40"><path d="M7 15h24l-7-8M33 26H9l7 8"/></svg><i data-t="向きを変える">向きを変える</i></button>
 <button id="keep" hidden data-a="靴を取り置き" aria-label="靴を取り置き"></button>
-<section class="ov on" id="start"><div><h1 aria-label="くつタワー"><i>く</i><i>つ</i><i>タ</i><i>ワ</i><i>ー</i></h1><p id="chal"></p><div id="muz" hidden role="group" aria-label="難しさ" data-a="難しさ"><button id="muz0" data-t="ノーマル">ノーマル</button><button id="muz1" data-t="ハード">ハード</button></div></div><div class="menu"><button id="go">タッチで始める</button><div class="foot"><div><p id="jobh"></p><div id="day"><small></small><b></b><span></span></div></div><button id="howgo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M15.5 16.5q0-5 4.500-5t4.500 4.300q0 2.700-4.500 5v2.700M20 28.500v.2"/></svg><span data-t="遊び方">遊び方</span></button><button id="vsgo"><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><path d="M3 33q0-11 9-11 5 0 8 5 3-5 8-5 9 0 9 11"/></svg><span data-t="対戦">対戦</span></button><button id="zu"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span id="zun"></span></button></div></div></section>
+<section class="ov on" id="start"><div><h1 aria-label="くつタワー"><i>く</i><i>つ</i><i>タ</i><i>ワ</i><i>ー</i></h1><p id="chal"></p><div id="muz" hidden role="group" aria-label="難しさ" data-a="難しさ"><button id="muz0" data-t="ノーマル">ノーマル</button><button id="muz1" data-t="ハード">ハード</button></div><div id="rt" hidden><p id="rth"></p><ol id="rto"></ol></div></div><div class="menu"><button id="go">タッチで始める</button><div class="foot"><div><p id="jobh"></p><div id="day"><small></small><b></b><span></span></div></div><button id="howgo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M15.5 16.5q0-5 4.500-5t4.500 4.300q0 2.700-4.500 5v2.700M20 28.500v.2"/></svg><span data-t="遊び方">遊び方</span></button><button id="vsgo"><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><path d="M3 33q0-11 9-11 5 0 8 5 3-5 8-5 9 0 9 11"/></svg><span data-t="対戦">対戦</span></button><button id="zu"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span id="zun"></span></button></div></div></section>
 <section class="ov" id="got"><div id="gots"></div><button id="gotn" data-t="やった">やった</button></section>
 <section class="ov" id="zukan"><div class="zh"><h2 data-t="靴棚">靴棚</h2><p id="zinfo"></p></div><p id="zt"><span data-t="靴を押すと、その靴のページに飛べるよ">靴を押すと、その靴のページに飛べるよ</span></p><div id="zg"></div><div id="zf"><button id="zs" data-t="靴棚をシェア">靴棚をシェア</button><button id="zb" data-t="戻る">戻る</button></div></section>
 <section class="ov" id="end"><div class="res"><div id="n"></div><p id="endt"></p><p id="msg"></p></div>
@@ -165,6 +166,8 @@ const WORDS={
 '新しい版があります。ページを開き直してください':["There is a new version. Please reload the page","有新版本，请重新打开页面"],
 '端末の日付がずれているので、順位を出せません':["The date on this device is off, so rankings cannot be shown","设备日期不准确，无法显示排名"],
 '日付が変わったので、順位には入りません':["The day has changed, so this score is not ranked","日期已变，这次成绩不计入排名"],
+'いまのランキング':["Ranking now","现在的排名"],
+'ハードのランキング':["Hard ranking","困难排名"],
 'これ、\n耐えた。':["This one\nheld.","这只\n撑住了。"],
 'これ、\n乗った。':["This one\nlanded.","这只\n放上了。"],
 '自己ベスト\n{0}足':["New best\n{0} shoes","个人最佳\n{0}只"],
@@ -659,6 +662,7 @@ $('nick').onchange=()=>keep();
 function nickBtn(ok){$('nickok').textContent=t(ok?'決定済み':'決定');$('nickok').classList.toggle('ok',ok)}
 $('nickok').onclick=()=>{if(!nick){$('nick').focus();return}$('nick').blur();keep();nickBtn(true)};
 $('nick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('nickok').click()}};
+let nao=async()=>{};
 if(WEB)(async()=>{   // ウェブ版のランキング：このスマホの番号（ただの乱数）と、名前、足数だけを送る
   let id='';try{id=localStorage.getItem('kutsu_id')||'';if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('kutsu_id',id)}}catch{}
   const take=async r=>{if(!r.ok)throw 0;const J=await r.json();[J,J.h].forEach((j,d)=>{if(!j)return;const o={srv:j.mine||null,tail:j.top[99]||null,topT:new Map(j.top.filter(t=>t.i===J.me).map(t=>[name(t)+'/'+t.s,t.t])),others:j.top.map((t,k)=>({...t,r:k+1})).filter(t=>t.i!==J.me).map(t=>({id:t.i,p:[{s:t.s,n:t.n,t:t.t,r:t.r}].filter(okPlay)}))};if(d===D)({srv,tail,topT,others}=o);else Object.assign(S[d],o)});board()};
@@ -666,6 +670,10 @@ if(WEB)(async()=>{   // ウェブ版のランキング：このスマホの番�
   if(id)mine={set:async({p,h})=>{const l=p=>{const m=new Map;for(const q of p)if(!m.has(name(q)))m.set(name(q),{s:q.s,n:q.n});return[...m.values()]};await take(await fetch(API,{method:'POST',signal:AbortSignal.timeout?.(12e3),headers:{'content-type':'text/plain'},body:JSON.stringify({id,p:l(p),h:l(h)})}))}};
   if(id&&machi())sync();
   try{await take(await fetch(API,{headers:{'x-kutsu':id}}))}catch{}
+  // 遊んでいない画面（最初と結果）を開いている間は、15秒ごとに順位を取り直す。自分の記録を送っている途中は取らない
+  let yomu=false;const mieru=()=>!document.hidden&&!saving&&!machi()&&['start','end'].some(k=>$(k).classList.contains('on'));
+  nao=async()=>{if(yomu||!mieru())return;yomu=true;try{const r=await fetch(API,{headers:{'x-kutsu':id},signal:AbortSignal.timeout?.(8e3)});if(mieru())await take(r)}catch{}yomu=false};
+  setInterval(nao,15e3);document.addEventListener('visibilitychange',nao);
 })();
 else (async()=>{try{
   const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]),id=await user?.id();if(!db)return;
@@ -918,6 +926,12 @@ $('kynick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault()
 {const v0=view,a0=arrive;
   view=v=>{v0(v);for(const i of['kyou','kyouend'])$(i).classList.toggle('on',i===v);$('kygo').hidden=v!=='start'||!!chal;const s=kyMine(today()).s;$('kygo').classList.toggle('sub',!best&&!s);$('kygos').textContent=s?t('ベスト {0}足',s):t('全員同じ靴')};
   arrive=()=>{a0();if(!chal&&new URLSearchParams(location.search).get('k')==='1')kyou();else kyRe()}}
+// ---- 最初の画面のランキング ----  上の3人と、自分。順位の出し方は結果の画面（board）と同じ物を借りる
+{const l0=lobby,b0=board;
+  const top=()=>{if(mode!=='start')return;const on=!chal&&(!!srv||others.length>0);$('rt').hidden=!on;if(!on)return;
+    const t0=tab,n0=now;tab='all';now=plays.reduce((a,p)=>a&&a.s>=p.s?a:p,null);
+    try{b0();$('rth').textContent=t(D?'ハードのランキング':'いまのランキング');$('rto').replaceChildren(...$('rank').children)}finally{tab=t0;now=n0;b0()}};
+  lobby=()=>{l0();top()};board=()=>{b0();top()}}
 // ---- 奇跡の一足の写真 ----  1試合で1枚だけ、いちばん見せたい瞬間を値で覚えておき、結果の画面から縦1080×1920の画像にして送る
 // toru(種類,靴)=積めた瞬間（足数を足した後） toruOff()=新しい試合の前 toruEnd()=結果の画面が出る時
 const TORU=['pittari','best','taeta','chaos'];   // 右ほど見せたい
