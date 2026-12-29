@@ -65,6 +65,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #sh .tn,#shp{display:none}#sh.tana{display:none}#sh.tana.on{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:stretch;gap:10px;max-width:none}#sh.tana>*{width:auto}#sh.tana .tn{display:grid}#sh.tana #shi,#sh.tana #sho{display:none}#sh.tana #shp{display:block;grid-column:1/3;justify-self:center;height:min(44vh,360px);border-radius:4px;border:3px solid #fff}#sh.tana #shm,#sh.tana #shb{grid-column:1/3}#sh.tana #shm{font-size:16px;margin:0}#sh.tana #shx{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}#sh.tana #shs{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);color:#fff}#sh.tana #sht{background:#111;color:#fff;box-shadow:-2px 0 0 #25f4ee,2px 0 0 #fe2c55}#sh.tana #shc{grid-column:1/3}
 #zf{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:10px 18px 16px}#zf button{margin:0!important;font-size:20px}#zs{background:#ff6a2b;color:#fff}
 @media(max-height:600px){#send small{display:none}}
+#muz{display:inline-flex;margin-top:14px;padding:3px;border-radius:26px;background:#0d3f63b3;text-shadow:none}#muz[hidden]{display:none}#muz button{font-size:18px;min-height:44px;padding:0 18px;border-radius:22px}#muz [aria-pressed=true]{background:#fff;color:var(--ink)}#muz button:disabled{cursor:default;font-size:14px;padding:0 14px 0 10px;color:#fff}#msg.hd{color:var(--y);opacity:1;font-size:18px}
 .bx.hk{display:block;zoom:1;width:min(100%,340px);height:auto;margin:4px auto 0;padding:0 6px;font-size:15px;line-height:1.3;text-align:center;text-wrap:balance;word-break:auto-phrase;animation:mieru .3s 2s backwards}@media(max-height:700px){.bx.hk{font-size:14px;margin-top:2px}}@media(prefers-reduced-motion:reduce){.bx.hk{animation:none}}.res:has(#shot:not([hidden])) .bx.hk{width:100%}.bx.hk span{display:block;position:static;margin:0;animation:none}
 @media(max-height:700px){#end .hk span:not(:last-child),#kyres .hk span:not(:last-child){display:none}#kyres .bx:not(.hk):has(~.tmb){zoom:.6}}
 @media(max-height:620px){#end .bx.tmb,#kyres .bx.tmb{height:40px;margin-top:4px;font-size:16px}}
@@ -93,13 +94,15 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #tmf{position:absolute;inset:0;border:12px solid #e0231a;pointer-events:none;display:none;z-index:1;opacity:0}#tmf.on{display:block;animation:kaofuchi 1.2s ease-out}@keyframes kaofuchi{25%{opacity:1}}@media(prefers-reduced-motion:reduce){#tmf.on{animation:none;opacity:1}}
 #zt span,#tm h2{text-wrap:balance}@media(max-width:359px){#tm h2{font-size:29px}}
 #tmsh{display:grid;justify-items:center;gap:8px;margin:auto;font-size:15px;min-width:110px}#tmsh canvas{position:static;width:auto;height:min(30vh,230px);aspect-ratio:9/16;border:3px solid #fff;border-radius:3px}#tmsh:disabled{opacity:.6}
+#yame{position:absolute;top:10px;right:58px;width:48px;height:48px;padding:11px;text-shadow:none}#yame[hidden]{display:none}#yame svg{width:26px;filter:drop-shadow(0 2px 0 #0005)}
+#yamev{background:#000a;padding:20px 22px;text-align:center;justify-content:center;align-items:center;gap:14px;z-index:4}#yamev>*{flex:none;width:min(100%,330px)}#yamev h2{font-size:34px}#yamem{font-size:18px;margin-bottom:6px}#yamev button{background:#fff;color:var(--ink);font-size:23px;min-height:60px;border-radius:6px;box-shadow:0 5px 0 #0006}#yamev #yamez{background:var(--y)}
 </style></head><body>
 <div id="g"><canvas id="c" aria-label="靴を積むゲームの画面"></canvas>
 <div id="top"><div id="goal"></div><button id="snd" aria-pressed="true" data-a="音" aria-label="音"><svg viewBox="0 0 28 28"><path d="M4 11v7h5l7 5V6l-7 5z"/><path class="on" d="M20 11q3 3.500 0 7M23.500 8q5 6 0 13"/><path class="no" d="m20 11 6 7m0-7-6 7"/></svg></button></div>
 <div id="lang" role="group" aria-label="Language"><button data-l="ja">日本語</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 <button id="flip" hidden data-a="向きを変える" aria-label="向きを変える"><svg viewBox="0 0 40 40"><path d="M7 15h24l-7-8M33 26H9l7 8"/></svg><i data-t="向きを変える">向きを変える</i></button>
 <button id="keep" hidden data-a="靴を取り置き" aria-label="靴を取り置き"></button>
-<section class="ov on" id="start"><div><h1 aria-label="くつタワー"><i>く</i><i>つ</i><i>タ</i><i>ワ</i><i>ー</i></h1><p id="chal"></p></div><div class="menu"><button id="go">タッチで始める</button><div class="foot"><div><p id="jobh"></p><div id="day"><small></small><b></b><span></span></div></div><button id="howgo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M15.5 16.5q0-5 4.500-5t4.500 4.300q0 2.700-4.500 5v2.700M20 28.500v.2"/></svg><span data-t="遊び方">遊び方</span></button><button id="vsgo"><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><path d="M3 33q0-11 9-11 5 0 8 5 3-5 8-5 9 0 9 11"/></svg><span data-t="対戦">対戦</span></button><button id="zu"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span id="zun"></span></button></div></div></section>
+<section class="ov on" id="start"><div><h1 aria-label="くつタワー"><i>く</i><i>つ</i><i>タ</i><i>ワ</i><i>ー</i></h1><p id="chal"></p><div id="muz" hidden role="group" aria-label="難しさ" data-a="難しさ"><button id="muz0" data-t="ノーマル">ノーマル</button><button id="muz1" data-t="ハード">ハード</button></div></div><div class="menu"><button id="go">タッチで始める</button><div class="foot"><div><p id="jobh"></p><div id="day"><small></small><b></b><span></span></div></div><button id="howgo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M15.5 16.5q0-5 4.500-5t4.500 4.300q0 2.700-4.500 5v2.700M20 28.500v.2"/></svg><span data-t="遊び方">遊び方</span></button><button id="vsgo"><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="6"/><circle cx="28" cy="12" r="6"/><path d="M3 33q0-11 9-11 5 0 8 5 3-5 8-5 9 0 9 11"/></svg><span data-t="対戦">対戦</span></button><button id="zu"><svg viewBox="0 0 40 40"><path d="M20 11q-6-5-15-4v23q9-1 15 4 6-5 15-4V7q-9-1-15 4zv23"/></svg><span id="zun"></span></button></div></div></section>
 <section class="ov" id="got"><div id="gots"></div><button id="gotn" data-t="やった">やった</button></section>
 <section class="ov" id="zukan"><div class="zh"><h2 data-t="靴棚">靴棚</h2><p id="zinfo"></p></div><p id="zt"><span data-t="靴を押すと、その靴のページに飛べるよ">靴を押すと、その靴のページに飛べるよ</span></p><div id="zg"></div><div id="zf"><button id="zs" data-t="靴棚をシェア">靴棚をシェア</button><button id="zb" data-t="戻る">戻る</button></div></section>
 <section class="ov" id="end"><div class="res"><div id="n"></div><p id="endt"></p><p id="msg"></p></div>
@@ -111,7 +114,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <button id="send">友達に挑戦状を送る</button>
 <button id="show">お店で見せる</button>
 <p class="fine webonly" data-t="名前はみんなに見えます。本名は入れないでください。">名前はみんなに見えます。本名は入れないでください。</p></section>
-<section class="ov" id="how"><h2 data-t="遊び方">遊び方</h2><div id="howl"><h3 data-t="ルール">ルール</h3><ul><li data-t="画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位">画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位</li><li data-t="1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け">1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け</li></ul><h3 data-t="ボタン">ボタン</h3><ul><li data-t="右下：靴の向きを変える">右下：靴の向きを変える</li><li data-t="左下：靴を1足取り置く。1足落とすたびに1回だけ">左下：靴を1足取り置く。1足落とすたびに1回だけ</li></ul><h3 data-t="高く積むコツ">高く積むコツ</h3><ul><li data-t="かかとの上に、次の靴のつま先が来るようにする">かかとの上に、次の靴のつま先が来るようにする</li><li data-t="真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる">真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる</li><li data-t="ぴったり3連続で、広い靴箱が来る（足数には入らない）">ぴったり3連続で、広い靴箱が来る（足数には入らない）</li><li data-t="金の靴とでかい靴は2足分">金の靴とでかい靴は2足分</li></ul><h3 data-t="高くなると">高くなると</h3><ul><li data-t="5足で風、10足で大小の靴、15足で台風、20足で宇宙">5足で風、10足で大小の靴、15足で台風、20足で宇宙</li><li data-t="風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす">風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす</li><li data-t="台風は3足分。抜けると、塔が固まる">台風は3足分。抜けると、塔が固まる</li></ul><h3 data-t="靴集め">靴集め</h3><ul><li data-t="足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で{0}種類">足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で30種類</li></ul><h3 data-t="対戦のルール">対戦のルール</h3><ul><li data-t="1つの塔に、交代で1足ずつ積む。崩した方が負け">1つの塔に、交代で1足ずつ積む。崩した方が負け</li><li data-t="1足10秒まで。過ぎると勝手に落ちる">1足10秒まで。過ぎると勝手に落ちる</li><li data-t="途中で帰っても負け">途中で帰っても負け</li></ul><h3 data-t="友達に挑戦">友達に挑戦</h3><ul><li data-t="友達にも、自分と同じ靴が出る。多く積んだ方が勝ち">友達にも、自分と同じ靴が出る。多く積んだ方が勝ち</li></ul><p id="howc" data-t="操作の記録に Microsoft Clarity を使っています。">操作の記録に Microsoft Clarity を使っています。</p></div><button id="howb" data-t="戻る">戻る</button></section>
+<section class="ov" id="how"><h2 data-t="遊び方">遊び方</h2><div id="howl"><h3 data-t="ルール">ルール</h3><ul><li data-t="画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位">画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位</li><li data-t="1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け">1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け</li></ul><h3 data-t="ボタン">ボタン</h3><ul><li data-t="右下：靴の向きを変える">右下：靴の向きを変える</li><li data-t="左下：靴を1足取り置く。1足落とすたびに1回だけ">左下：靴を1足取り置く。1足落とすたびに1回だけ</li></ul><h3 data-t="高く積むコツ">高く積むコツ</h3><ul><li data-t="かかとの上に、次の靴のつま先が来るようにする">かかとの上に、次の靴のつま先が来るようにする</li><li data-t="真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる">真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる</li><li data-t="ぴったり3連続で、広い靴箱が来る（足数には入らない）">ぴったり3連続で、広い靴箱が来る（足数には入らない）</li><li data-t="金の靴とでかい靴は2足分">金の靴とでかい靴は2足分</li></ul><h3 data-t="高くなると">高くなると</h3><ul><li data-t="ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる">ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる</li><li data-t="ハード：5足で風、10足で大小の靴、15足で台風、20足で宇宙。ノーマルで20足積むと開く">ハード：5足で風、10足で大小の靴、15足で台風、20足で宇宙。ノーマルで20足積むと開く</li><li data-t="風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす">風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす</li><li data-t="台風は3足分。抜けると、塔が固まる">台風は3足分。抜けると、塔が固まる</li></ul><h3 data-t="靴集め">靴集め</h3><ul><li data-t="足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で{0}種類">足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で30種類</li></ul><h3 data-t="対戦のルール">対戦のルール</h3><ul><li data-t="1つの塔に、交代で1足ずつ積む。崩した方が負け">1つの塔に、交代で1足ずつ積む。崩した方が負け</li><li data-t="1足10秒まで。過ぎると勝手に落ちる">1足10秒まで。過ぎると勝手に落ちる</li><li data-t="途中で帰っても負け">途中で帰っても負け</li></ul><h3 data-t="友達に挑戦">友達に挑戦</h3><ul><li data-t="友達にも、自分と同じ靴が出る。多く積んだ方が勝ち">友達にも、自分と同じ靴が出る。多く積んだ方が勝ち</li></ul><p id="howc" data-t="操作の記録に Microsoft Clarity を使っています。">操作の記録に Microsoft Clarity を使っています。</p></div><button id="howb" data-t="戻る">戻る</button></section>
 <section class="ov" id="sh"><img id="shp" alt=""><p id="shm"></p><a id="shl" target="_blank" rel="noopener" href="https://line.me/" data-t="LINEで送る">LINEで送る</a><button id="sho" data-t="インスタ・ほかのアプリで送る">インスタ・ほかのアプリで送る</button><a id="shi" target="_blank" rel="noopener" href="https://www.instagram.com/direct/inbox/" data-t="インスタグラムで送る">インスタグラムで送る</a><a id="shx" class="tn" target="_blank" rel="noopener" href="https://x.com/" data-t="X">X</a><button id="shs" class="tn" data-t="ストーリー">ストーリー</button><button id="sht" class="tn" data-t="TikTok">TikTok</button><button id="shc" data-t="リンクをコピー">リンクをコピー</button><button id="shb" data-t="戻る">戻る</button></section>
 <section class="ov" id="vs"><h2 id="vst"></h2><p id="vsm"></p><div class="nm" id="vsnm"><label for="vsn" data-t="名前">名前</label><input id="vsn" maxlength="8" autocomplete="off" enterkeyhint="done" data-p="8文字まで" placeholder="8文字まで"></div>
 <button id="vsj" data-t="受ける">受ける</button><button id="vsl" data-t="リンクを送る">リンクを送る</button><button id="vsa">もう一回</button><button id="vsf" data-t="友達を呼ぶ">友達を呼ぶ</button><button id="vsq" data-t="誰かと対戦">誰かと対戦</button><button id="vsc" data-t="コンピューターと対戦">コンピューターと対戦</button><button id="vsb" data-t="戻る">戻る</button></section>
@@ -123,6 +126,8 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <button id="shot" hidden data-a="写真を送る" aria-label="写真を送る"><canvas></canvas><span data-t="写真">写真</span></button>
 <div id="tmf" aria-hidden="true"></div>
 <section class="ov" id="tm"><h2 id="tmt"></h2><p id="tms"></p><div id="tmi"></div><p id="tmn"></p><div id="tmg" hidden></div><button id="tma" data-t="もう一回試す">もう一回試す</button><button id="tmp" data-t="普通に遊ぶ">普通に遊ぶ</button><button id="tmr" data-t="戻る">戻る</button></section>
+<button id="yame" hidden data-a="やめる画面を開く" aria-label="やめる画面を開く"><svg viewBox="0 0 28 28"><path d="M6 6l16 16M22 6 6 22"/></svg></button>
+<section class="ov" id="yamev"><h2 data-t="ひと休み">ひと休み</h2><p id="yamem"></p><button id="yamez" data-t="続ける">続ける</button><button id="yamey" data-t="ここで終わる">ここで終わる</button></section>
 <section hidden id="pass"><i id="off"></i><i id="who"></i><i id="clock"></i><select id="shop"></select><button id="use"></button><button id="back"></button></section>
 </div>
 <script src="matter.min.js"></script>
@@ -140,6 +145,12 @@ let send=()=>{};const ev=(n,o)=>{if(!WEB)return;send({ev:n,...o});try{window.cla
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- 言葉 ----  日本語が元。[英語, 中国語]。{0} に数や名前が入る
 const WORDS={
+'ノーマル':["Normal","普通"],
+'ハード':["Hard","困难"],
+'難しさ':["Difficulty","难度"],
+'ハード（20足で開く）':["Hard (unlock at 20)","困难（20只解锁）"],
+'ハードのみんな':["Everyone on Hard","困难榜"],
+'ハードが開いた！ 最初の画面で選べる':["Hard unlocked! Pick it on the start screen","困难已解锁！在首页可以选择"],
 '今日の勝負':["Daily match","今日对决"],
 '全員同じ靴':["Same for all","大家同样的鞋"],
 '全員同じ靴、同じ順番。':["Same shoes and order for all.","大家的鞋和顺序都一样。"],
@@ -186,6 +197,14 @@ const WORDS={
 '次はHIGH。両方乗せると称号':["HIGH is next. Land both for a title","下次是HIGH，两款都叠上可得称号"],
 '称号「混沌を積む」':["Title: Chaos Stacker","称号“叠起混沌”"],
 'あと1足だった':["One shoe short","就差1只"],
+'やめる画面を開く':["Pause or quit","暂停或退出"],
+'ひと休み':["Paused","暂停"],
+'続ける':["Keep going","继续"],
+'ここで終わる':["Finish here","到此为止"],
+'{0}足の記録は残ります':["Your {0} shoes will be saved","{0}只的记录会保留"],
+'まだ1足も積んでいません':["No shoes stacked yet","还没叠任何鞋"],
+'終わると、この対戦は負けになります':["Leaving counts as a loss","退出算输"],
+'終わると、対戦をやめて最初に戻ります':["Leaving takes you back to the start","退出后回到首页"],
 '耐えた！':["It held!","撑住了！"],
 '下から{0}足目がずれた':["Shoe {0} from the bottom slipped","从下数第{0}只滑了"],
 '最後の靴が右にずれた':["The last shoe landed too far right","最后一只偏右了"],
@@ -213,7 +232,8 @@ const WORDS={
 'ぴったり3連続で、広い靴箱が来る（足数には入らない）':["3 Perfects in a row bring a wide shoe box (not counted)","连续3次完美，会来一个宽鞋盒（不算只数）"],
 '金の靴とでかい靴は2足分':["Gold and huge shoes count as 2","金鞋和超大鞋算2只"],
 '高くなると':["As you go up","越高越难"],
-'5足で風、10足で大小の靴、15足で台風、20足で宇宙':["Wind at 5, odd sizes at 10, a typhoon at 15, space at 20","5只起风，10只大小不一，15只台风，20只到太空"],
+'ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる':["Normal: big and small shoes at 15, space and wind at 20, typhoon at 30. The tower locks in every 5 shoes","普通：15只出现大小鞋，20只到太空并起风，30只来台风。每5只塔会固定一次"],
+'ハード：5足で風、10足で大小の靴、15足で台風、20足で宇宙。ノーマルで20足積むと開く':["Hard: wind at 5, big and small shoes at 10, typhoon at 15, space at 20. Stack 20 on Normal to unlock","困难：5只起风，10只出现大小鞋，15只来台风，20只到太空。普通叠到20只即可解锁"],
 '風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす':["Wind grows from breeze to strong wind, storm and typhoon. Shoes drift the way the arrows point, so aim to the other side","风会从微风变成强风、暴风、台风。鞋会往箭头方向飘，要提前错开"],
 '台風は3足分。抜けると、塔が固まる':["A typhoon lasts 3 shoes. Get through it and the tower locks","台风持续3只。挺过去后塔会固定"],
 '靴集め':["Collecting shoes","收集鞋子"],
@@ -409,7 +429,7 @@ const heads=()=>others.map(o=>o.p.reduce((m,p)=>!m||p.s>m.s?p:m,null)).filter(p=
 const rival=c=>heads().filter(p=>p.s>=c).sort((a,b)=>a.s-b.s||b.t-a.t)[0];
 // ---- 靴の順番 ----  番号（seed）が同じなら、出る靴・風・大きさが同じになる。挑戦のリンクと対戦で使う
 const rnd=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-let G={seed:1,pool:[]},que=[],stash=null,kept=false,made=0,R1,R2,chal=null,B=null,M=null;   // M=別の遊び方（下の説明）
+let G={seed:1,pool:[]},que=[],stash=null,kept=false,made=0,R1,R2,chal=null,B=null,M=null,hard=false;   // M=別の遊び方（下の説明）
 // M={k:名前, seed, pool, keep:取り置き可, earn:積んだ分を次の靴に数える, wind:風あり, size:大小あり, gold:n個ごとに金(0=なし), box:靴箱あり,
 //    next(i):i番目に出す {s,flip,gold,k} か null, settled(靴,何足目):1足積めた時, goal():左上の文, end(足数):終わった時の画面}。普段の記録・順位・お題には書かない
 // que=次に出る靴 stash=取り置き chal=受けた挑戦 B=対戦
@@ -450,7 +470,7 @@ function earn(){Z.pt+=count;Z.all+=count;settle('たくさん積んだご褒美'
 const nextTxt=()=>lockN()?t('あと{0}足積むと、新しい靴',need()-Z.pt):t('{0}足全部揃いました！',SHOES.length);
 function home(){opening++;if(B)bleave();chal=M=null;if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch{}lobby()}
 const home2=()=>view('start');   // 挑戦を受けたまま戻る
-function lobby(){const q=quest();$('chal').textContent=chal?t('{0}の挑戦状',pal()):'';$('go').textContent=chal?t('{0}足を超えろ',chal.s):t('タッチで始める');$('day').className=q.ok?'ok':'';$('day').children[0].textContent=t('今日のお題');$('day').children[1].textContent=q.t;$('day').children[2].textContent=q.ok?t('クリア！'):'';$('jobh').textContent=t(JOBS[job(Z.all)][1]);$('zun').textContent=mineShoes().length+'/'+SHOES.length;
+function lobby(){useD(chal?chal.r<3:hard);const q=quest();$('chal').textContent=chal?t('{0}の挑戦状',pal()):'';$('go').textContent=chal?t('{0}足を超えろ',chal.s):t('タッチで始める');$('day').className=q.ok?'ok':'';$('day').children[0].textContent=t('今日のお題');$('day').children[1].textContent=q.t;$('day').children[2].textContent=q.ok?t('クリア！'):'';$('jobh').textContent=t(JOBS[job(Z.all)][1]);$('zun').textContent=mineShoes().length+'/'+SHOES.length;
   mode='start';shoes=[];held=cur=null;count=0;cam=camT=skyN=0;label=null;goal();view('start')}
 // 靴棚から開く商品ページ（oldorder.jp）。はじめの30足だけ。後から足した靴は、id がそのまま商品ページの名前
 const MISE={"gt":"old-order-turbo-gt-white-silver","smile":"ocai-smile-canvas-vintage-black","qboots":"bbimp-cartoon-boots-beige","bunny":"bbimp-black-bugs-bunny-shoes","red":"bbimp-catoon-sneaker-red","navy":"old-order-turbo-lite-2-0-navy","t2000":"oldorder-turbo-2000-snow-black","leo":"bbimp-twist-canvas-leopard","week":"oldorder-one-week-brown-marron","brunch":"oldo-rder-brunch-dark-riding","armor":"bbimp-ocai-armored-football-shoes-silver","berry":"old-order-turbo-gt-berry-black","bowl":"old-order-bowling-pinot-noir","cartblue":"bbimp-cartoon-sneakers-blue","dino":"bbimp-dinosaur-rfossil-black","divyel":"oldorder-division-sunshine-yellow","floatpk":"ocai-float-sakura-pink","iris":"old-order-turbo-lite-iris-purple","kanga":"bbimp-cartoon-kangaroo-sneakers-light-beige","lazy":"old-order-lazy-rouge-velvet","monet":"old-order-oo-canvas-tweed-monet-purple","ogstar":"old-order-ogoal-series-starring-blue-1","paris":"ocai-paris-boots-merci-blanc","puff":"bbimp-puff-lock-slippers-mustard-yellow","qorange":"bbimp-cartoon-boots-brown","resred":"old-order-resculpt-noir-etain","terrain":"ocai-terrain-foliage-green","tlyel":"old-order-turbo-lite-yellow","trackb":"old-order-track-blue-kyanite","wimb":"oldorder-one-week-wimbledon-mint"};
@@ -473,8 +493,8 @@ const shape=()=>{for(const s of SHOES){const F=T.flat;
   s.pts=s.hull.map(([x,y])=>{const top=y<s.h*.62,bot=y>s.h*.85;return{x:(top?x+(x<180?-(x-14)*F*.75:(346-x)*F*.6):bot?x+(x<180?-(x-14)*F*.6:(346-x)*F*.6):x)*s.k,y:(top?y*(1-F)+s.h*.2*F:bot?s.h:y)*s.k}});
   s.pts=Vertices.hull(s.pts)}};shape();   // 凹みと、底の途中の余分な点を取る。残すと、その靴が固定される時に塔が崩れやすく、靴を集めた人ほど不利だった（12/29に各2000試合で確認）
 const pick=()=>{if(!bag.length){bag=G.pool.slice();for(let i=bag.length;--i;){const j=R1()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
-// やさしい始まり（12/29 会長OK）。1人用と新しい挑戦状（r=3）だけ。対戦・今日の勝負・前の挑戦状（r=2まで）は元の難しさ：はじめの5足は平たい靴、揺れは元の6割の速さから（4割は会長「ゆっくりすぎるかも」）、5足ごとに塔が固まる、風は20足から（会長「最初の20まで風ない」）・大きさは15足・台風は30足から。会長くらいの腕で20足に届くのが狙い
-const yasa=()=>mode==='play'&&!B&&!M&&!testing&&(!chal||chal.r>=3);
+// やさしい始まり＝ノーマル（12/29 会長OK）。1人用のノーマルと、その挑戦状（r=3）だけ。ハード（挑戦状は r=2）・対戦・今日の勝負は元の難しさ：はじめの5足は平たい靴、揺れは元の6割の速さから（4割は会長「ゆっくりすぎるかも」）、5足ごとに塔が固まる、風は20足から（会長「最初の20まで風ない」）・大きさは15足・台風は30足から。会長くらいの腕で20足に届くのが狙い
+const yasa=()=>mode==='play'&&!B&&!M&&!testing&&(chal?chal.r>=3:!hard);
 const hira=(s,i)=>{if(!yasa()||i>4)return s;const n=G.pool.indexOf(s);if(chal?chal.ex.includes(n):Z.nw.includes(s.id)){G.ex.push(n);return s}   // もらったばかりの靴は平たくなくても出す。挑戦状では ex で相手にも同じ順番を伝える
   const l=G.pool.filter(x=>x.h/x.w<.42);return l.length?l[((G.seed>>>3)+i)%l.length]:s};
 function gen(){const s=hira(pick(),made),a=R1(),u=R1(),flip=R1()<.5,i=made,mn=M?.next?.(i);if(mn){made++;return{gold:false,flip:false,k:1,...mn}}const gold=!B&&++made>3&&(M?M.gold>0&&made%M.gold===1:a<T.gold||made%G.kin===1);  // 10足に1回は必ず金。持っている靴の数で変わらない
@@ -491,6 +511,7 @@ const batPool=seed=>{const r=rnd(seed^0x2f6e2b1),l=SHOES.slice();for(let i=l.len
 function newSeed(pool){let sd=Math.random()*2**31|0;const w=Z.nw.map(i=>pool.findIndex(s=>s.id===i)).filter(i=>i>=0);if(!w.length)return sd;
   for(let q=0;q<900;q++){const x=sd+q&0x7fffffff,r=rnd(x),b=pool.map((_,i)=>i);for(let i=b.length;--i;){const j=r()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}if(w.includes(b[b.length-2])||w.includes(b[b.length-3]))return x}return sd}
 function reset(seed){
+  if(!testing&&!B&&!M)useD(chal?chal.r<3:hard);
   G=M&&!B&&!testing?{seed:M.seed,pool:M.pool}:chal&&!B&&!testing?{seed:chal.seed,pool:chal.pool}:(p=>({seed:seed??(testing||B?Math.random()*2**31|0:newSeed(p)),pool:p}))(testing?SHOES.slice():B?batPool(seed):mineShoes());G.ex=[];G.day=today();G.kin=chal&&!chal.r&&!B&&!M&&!testing?G.pool.length:10;G.pool.forEach(load);R1=rnd(G.seed);R2=rnd(G.seed^0x5bd1e995);que=[];stash=null;made=0;lap=0;seen=new Set;
   eng=Engine.create({positionIterations:12,velocityIterations:10});eng.gravity.y=1.1;
   Composite.add(eng.world,Bodies.rectangle(W/2,40,BASE,80,{isStatic:true,friction:1,frictionStatic:12}));
@@ -598,13 +619,24 @@ const okPlay=p=>p&&Number.isFinite(p.s)&&p.s>0&&p.s<1000&&Number.isFinite(p.t);
 const order=(a,b)=>b.s-a.s||a.t-b.t,name=p=>String(p.n||t('名無し')).slice(0,8);
 function tidy(){const seen=new Set;plays=plays.filter(p=>okPlay(p)&&!seen.has(p.t)&&seen.add(p.t)).sort(order).slice(0,10)}
 function record(){now=null;if(count){now={s:count,n:nick,t:Date.now()};plays.push(now);tidy();keep()}board()}
-function keep(){try{localStorage.setItem('kutsu_plays',JSON.stringify(plays));localStorage.setItem('kutsu_nick',nick);localStorage.setItem('kutsu_machi',1)}catch{}miss=0;sync()}
+// ノーマルとハード（会長 12/29「A」）：記録とランキングは別。いま出している方が best・plays など、もう片方は S に置く
+// 12/29 12:09 より前の記録は、難しかった時の物なのでハード。鍵は kutsu_plays＝ハード、kutsu_plays_n＝ノーマル
+const KIRE=Date.parse('2026-12-29T12:09:00+09:00'),NAKAMI=(p=[])=>({best:p[0]?.s||0,plays:p,srv:null,tail:null,topT:new Map,others:[]}),S=[];
+let D=0;
+const ima=()=>({best,plays,srv,tail,topT,others}),bk=d=>d===D?ima():S[d],okini=()=>{for(const d of[0,1])localStorage.setItem(d?'kutsu_plays':'kutsu_plays_n',JSON.stringify(bk(d).plays))};
+function useD(h){h=h?1:0;if(h===D)return;S[D]=ima();({best,plays,srv,tail,topT,others}=S[h]);D=h;now=null}
+const hirai=()=>bk(0).best>=20||bk(1).best>=20;   // どちらかで20足積んだら、ハードが選べる
+{let n=null;try{n=JSON.parse(localStorage.getItem('kutsu_plays_n'))}catch{}tidy();const l=plays,f=q=>{plays=q;tidy();return NAKAMI(plays)};
+  if(Array.isArray(n)){S[1]=f(l);S[0]=f(n)}else{S[1]=f(l.filter(p=>p.t<KIRE));S[0]=f(l.filter(p=>p.t>=KIRE))}
+  ({best,plays,srv,tail,topT,others}=S[0]);if(!Array.isArray(n))try{okini()}catch{}}
+try{hard=localStorage.getItem('kutsu_hard')==='1'&&hirai()}catch{}
+function keep(){try{okini();localStorage.setItem('kutsu_nick',nick);localStorage.setItem('kutsu_machi',1)}catch{}miss=0;sync()}
 // 送れていない記録があれば、間をあけて送り直す。通信が戻った時・画面に戻った時・次に開いた時にも送る
 let miss=0,again0;const machi=()=>{try{return!!localStorage.getItem('kutsu_machi')}catch{return false}};
 const resync=()=>{if(machi()&&!document.hidden){miss=0;sync()}};addEventListener('online',resync);document.addEventListener('visibilitychange',()=>{resync();if(!document.hidden&&mode==='start'&&$('start').classList.contains('on'))lobby()});
 async function sync(){   // 書きこみは1つずつ
   if(!mine)return;dirty=true;if(saving)return;saving=true;
-  while(dirty){dirty=false;try{await mine.set({p:plays.map(({s,n,t})=>({s,n,t})),z:Z});if(!dirty){miss=0;try{localStorage.removeItem('kutsu_machi')}catch{}}}catch{clearTimeout(again0);if(++miss<6)again0=setTimeout(sync,4e3*3**miss);break}}saving=false}
+  while(dirty){dirty=false;try{const[p,h]=[0,1].map(d=>bk(d).plays.map(({s,n,t})=>({s,n,t})));await mine.set({p,h,z:Z});if(!dirty){miss=0;try{localStorage.removeItem('kutsu_machi')}catch{}}}catch{clearTimeout(again0);if(++miss<6)again0=setTimeout(sync,4e3*3**miss);break}}saving=false}
 function board(){
   let l;
   if(tab==='me')l=[...plays];
@@ -629,9 +661,9 @@ $('nickok').onclick=()=>{if(!nick){$('nick').focus();return}$('nick').blur();kee
 $('nick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('nickok').click()}};
 if(WEB)(async()=>{   // ウェブ版のランキング：このスマホの番号（ただの乱数）と、名前、足数だけを送る
   let id='';try{id=localStorage.getItem('kutsu_id')||'';if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('kutsu_id',id)}}catch{}
-  const take=async r=>{if(!r.ok)throw 0;const j=await r.json();srv=j.mine||null;tail=j.top[99]||null;topT=new Map(j.top.filter(t=>t.i===j.me).map(t=>[name(t)+'/'+t.s,t.t]));others=j.top.map((t,k)=>({...t,r:k+1})).filter(t=>t.i!==j.me).map(t=>({id:t.i,p:[{s:t.s,n:t.n,t:t.t,r:t.r}].filter(okPlay)}));board()};
+  const take=async r=>{if(!r.ok)throw 0;const J=await r.json();[J,J.h].forEach((j,d)=>{if(!j)return;const o={srv:j.mine||null,tail:j.top[99]||null,topT:new Map(j.top.filter(t=>t.i===J.me).map(t=>[name(t)+'/'+t.s,t.t])),others:j.top.map((t,k)=>({...t,r:k+1})).filter(t=>t.i!==J.me).map(t=>({id:t.i,p:[{s:t.s,n:t.n,t:t.t,r:t.r}].filter(okPlay)}))};if(d===D)({srv,tail,topT,others}=o);else Object.assign(S[d],o)});board()};
   if(id){send=o=>fetch(API,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({id,...o})}).catch(()=>{});ev('open')}
-  if(id)mine={set:async({p})=>{const m=new Map;for(const q of p)if(!m.has(name(q)))m.set(name(q),{s:q.s,n:q.n});await take(await fetch(API,{method:'POST',signal:AbortSignal.timeout?.(12e3),headers:{'content-type':'text/plain'},body:JSON.stringify({id,p:[...m.values()]})}))}};
+  if(id)mine={set:async({p,h})=>{const l=p=>{const m=new Map;for(const q of p)if(!m.has(name(q)))m.set(name(q),{s:q.s,n:q.n});return[...m.values()]};await take(await fetch(API,{method:'POST',signal:AbortSignal.timeout?.(12e3),headers:{'content-type':'text/plain'},body:JSON.stringify({id,p:l(p),h:l(h)})}))}};
   if(id&&machi())sync();
   try{await take(await fetch(API,{headers:{'x-kutsu':id}}))}catch{}
 })();
@@ -639,12 +671,13 @@ else (async()=>{try{
   const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]),id=await user?.id();if(!db)return;
   let first=true;
   db.collection('scores').onSnapshot(q=>{
-    others=q.docs.filter(d=>d.id!==id).map(d=>({id:d.id,p:(Array.isArray(d.data()?.p)?d.data().p:[]).filter(okPlay)}));
+    const wake=(o,h)=>{const a=Array.isArray(o?.p)?o.p:[],b=Array.isArray(o?.h)?o.h:null;return(b?h?b:a:a.filter(p=>p?.t<KIRE===!!h)).filter(okPlay)};   // h が無いのは、分ける前の記録
+    for(const h of[0,1]){const l=q.docs.filter(d=>d.id!==id).map(d=>({id:d.id,p:wake(d.data(),h)}));if(h===D)others=l;else S[h].others=l}
     if(first&&!q.metadata.fromCache&&id){first=false;   // 前に残した自分の記録と合わせる
-      const me=q.docs.find(d=>d.id===id)?.data(),old=me?.p,n=plays.length;
+      const me=q.docs.find(d=>d.id===id)?.data(),n=bk(0).plays.length+bk(1).plays.length,d0=D;
       if(me?.z){const o=fixZ(me.z);if(o.got.length>Z.got.length||(o.got.length===Z.got.length&&o.pt>Z.pt))Z.pt=o.pt;Z.got=[...new Set([...Z.got,...o.got])];Z.au=[...new Set([...Z.au,...o.au])];Z.all=Math.max(Z.all,o.all);Z.st=Math.max(Z.st,o.st);if(o.day>Z.day)Z.day=o.day;saveZ();if(mode==='start'&&$('start').classList.contains('on'))lobby()}
-      if(Array.isArray(old))plays.push(...old.filter(okPlay).map(p=>({...p})));
-      tidy();if(plays[0]&&plays[0].s>best)best=plays[0].s;mine=db.doc('scores/'+id);if(n)keep()}
+      for(const h of[1-d0,d0]){const w=now;useD(h);if(h===d0)now=w;plays.push(...wake(me,h).map(p=>({...p})));tidy();if(plays[0]?.s>best)best=plays[0].s}
+      mine=db.doc('scores/'+id);if(n)keep()}
     board()},()=>{})}catch{}})();
 function goal(){$('keep').hidden=!!B||mode!=='play'||!!(M&&!M.keep);if(B)return bgoal();if(M){$('goal').textContent=mode==='play'?M.goal?.()??'':'';return}
   if(chal&&mode==='play'){$('goal').textContent=count>chal.s?t('{0}に勝った！',pal()):t('あと{0}足で\n{1}に勝ち',chal.s-count+1,pal());return}
@@ -657,7 +690,7 @@ function view(v){$('sh').classList.remove('on');for(const i of['start','end','pa
 
 // ---- 友達に挑戦状を送る ----  リンクに、靴の順番の番号・出る靴・足数・名前を入れる
 const PAGE=location.protocol.startsWith('http')&&WEB?location.origin+location.pathname:'https://omt-inc.com/game/kutsu-tower/';
-const chalUrl=()=>PAGE+'?c='+[G.seed.toString(36),maskOf(G.pool).toString(36),count.toString(36)].join('-')+(chal&&chal.r<3?'&r=2':'&r=3'+(G.ex.length?'&e='+G.ex.join('.'):''))+(nick?'&n='+encodeURIComponent(nick):'');
+const chalUrl=()=>PAGE+'?c='+[G.seed.toString(36),maskOf(G.pool).toString(36),count.toString(36)].join('-')+(D?'&r=2':'&r=3'+(G.ex.length?'&e='+G.ex.join('.'):''))+(nick?'&n='+encodeURIComponent(nick):'');
 // 送り先を選ぶ画面。スマホの共有の一覧（navigator.share）を使う。出せないブラウザだけ、コピーしてインスタのメッセージの画面を開くボタンを出す
 let shText='';
 function share(text,url,pic){$('sh').classList.toggle('tana',!!pic);if(!pic)$('shp').removeAttribute('src');$('shx').href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);shText=text+'\n'+url;$('shl').href='https://line.me/R/share?text='+encodeURIComponent(shText);$('shc').textContent=t('リンクをコピー');$('shm').textContent=text;$('shi').hidden=!($('sho').hidden=!navigator.share);$('sh').dataset.url=url;$('sh').dataset.text=text;$('sh').classList.add('on')}
@@ -694,6 +727,15 @@ const sendChal=()=>{share(t('くつタワーで{0}足積んだ。超えられる
 function chalEnd(){$('send').style.display=count?'':'none';$('send').textContent=t(chal?'結果を送り返す':'友達に挑戦状を送る');if(!chal){const m=document.createElement('small');m.textContent=t('{0}足を超えられるか勝負',count);$('send').append(m)}if(!chal)return;const d=count-chal.s,n=pal();
   $('msg').textContent=d>0?t('{0}に{1}足差で勝った！',n,d):d?t('{0}の{1}足まで あと{2}足',n,chal.s,-d):t('{0}と引き分け',n)}
 
+// ---- ノーマルとハードの選び方と見え方 ----  記録の分け方は、本体の「ノーマルとハード」の所
+{const l0=lobby,g0=goal,f0=finish,b0=board;
+  lobby=()=>{l0();const o=hirai();$('muz').hidden=!!chal||!(o||bk(0).best||bk(1).best);$('muz1').disabled=!o;$('muz1').dataset.t=o?'ハード':'ハード（20足で開く）';$('muz1').textContent=t($('muz1').dataset.t);$('muz0').setAttribute('aria-pressed',!hard);$('muz1').setAttribute('aria-pressed',hard);
+    if(chal&&D)$('chal').textContent+='（'+t('ハード')+'）'};
+  goal=()=>{g0();if(D&&mode==='play'&&!B&&!M&&!testing){const s=document.createElement('small');s.className='ok';s.textContent=t('ハード');$('goal').append(s)}};
+  finish=()=>{const o=hirai(),n=!B&&!M;$('msg').className='';f0();if(n&&!o&&hirai()){$('msg').className='hd';$('msg').textContent=t('ハードが開いた！ 最初の画面で選べる')}};
+  board=()=>{b0();const k=D?'ハードのみんな':'みんな';$('tabAll').dataset.t=k;$('tabAll').textContent=t(k)};
+  const pick=h=>{hard=h&&hirai();try{localStorage.setItem('kutsu_hard',hard?1:0)}catch{}lobby()};
+  $('muz0').onclick=()=>pick(false);$('muz1').onclick=()=>pick(true)}
 // ---- 新しい靴の一言 ----  写真で見て分かることだけを書く。素材・開発の話・売れ方・ソールの高さは書かない
 // 左は靴の id（1足だけの文）か、名前の始まり（型の文）。上から順に見て、最初に合った物を使う
 const HITO=[
@@ -1092,6 +1134,22 @@ function kaoPic(p){const b=document.createElement('button'),c=document.createEle
 if(CHAOS){const b=document.createElement('button');b.id='kao';b.dataset.t='カオスに挑戦';b.onclick=()=>chaos();document.querySelector('#start .foot').before(b)}
 $('tmp').onclick=tmPlay;$('tmr').onclick=tmBack;
 addEventListener('pagehide',e=>{if(!e.persisted&&TM?.B)B=TM.B},true);   // 試している間に閉じても、対戦の相手に帰ったことが伝わる
+// ---- 途中でやめる（右上の×） ----  押すと止まる（対戦だけは相手がいるので止まらない）。「ここで終わる」は、そこまでの足数を記録に残して結果を出す
+let yasumi=false;
+const yameOff=()=>{yasumi=false;$('yamev').classList.remove('on')};
+function yameOn(){if(mode!=='play'||testing||yasumi)return;yasumi=true;
+  $('yamem').textContent=B?t(B.cpu?'終わると、対戦をやめて最初に戻ります':'終わると、この対戦は負けになります'):count?t('{0}足の記録は残ります',count):t('まだ1足も積んでいません');$('yamev').classList.add('on')}
+function yameru(){if(!yasumi)return;yameOff();if(mode!=='play')return;
+  if(B)return vsHome();
+  if(!count&&!M){const c=chal;opening++;if(c)lobby();else home();return}   // 何も積んでいない時は最初へ。挑戦状は受けたまま
+  held=cur=null;flash=shake=0;why='';finish()}
+$('yame').onclick=yameOn;$('yamez').onclick=yameOff;$('yamey').onclick=yameru;
+addEventListener('keydown',e=>{if(e.code==='Escape'){yasumi?yameOff():yameOn()}});
+{const v0=view,s0=step,d0=drop,k0=keepIt;
+  view=v=>{yameOff();v0(v);$('yame').hidden=!!v};
+  // 対戦は止めない（相手の靴や時間切れの靴も drop を通る）
+  step=()=>{if(yasumi&&mode!=='play')yameOff();if(!yasumi||B)s0()};   // 対戦で、開いている間に勝負がついたら閉じる
+  drop=x=>{if(!yasumi||B)d0(x)};keepIt=()=>{if(!yasumi)k0()}}
 // リンクから来た人
 let inv='';
 function arrive(){const p=new URLSearchParams(location.search),m=/^([0-9a-z]{1,6})-([0-9a-z]{1,60})-([0-9a-z]{1,2})$/.exec(p.get('c')||'');
@@ -1112,7 +1170,7 @@ const STARS=Array.from({length:60},(_,i)=>[(i*137.5)%W,-(i*61%1500)-1300,i%3?1:1
 const fuchi=(s,x,y)=>{cx.strokeStyle='#0d2b3f99';cx.lineWidth=4;cx.lineJoin='round';cx.strokeText(s,x,y);cx.fillText(s,x,y)};
 let dt0=0;
 // 初めての人への案内。1度に1つ、その場面が来た時だけ。できたら二度と出さない
-let an0=0;try{an0=+localStorage.getItem('kutsu_an')||0}catch{}if(best>=8)an0=15;
+let an0=0;try{an0=+localStorage.getItem('kutsu_an')||0}catch{}if(Math.max(bk(0).best,bk(1).best)>=8)an0=15;
 const oboe=b=>{if(!(an0&b)){an0|=b;try{localStorage.setItem('kutsu_an',an0)}catch{}}};
 function annai(){if(B||M||chal||testing||mode!=='play'||!held||label||an0===15)return'';const u=shoes[shoes.length-1];
   if(!(an0&1))return t('タップで落とす');if(!(an0&2))return t('箱の真ん中を狙おう');
@@ -1182,7 +1240,7 @@ function loop(t){if(B){bclock(t-(last||t));btick()}acc+=Math.min(t-(last||t),100
 // ---- 操作 ----
 const begin=()=>{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.();if(WEB)try{window.clarity?.('event',games++?'kutsu_mouikkai':'kutsu_hajime')}catch{};B=null;reset();goal();view('')};
 const start=m=>{M=m;chal=null;begin()};   // 別の遊び方で始める。やめる時は home() で M が消える
-const turn=()=>{if(held&&(!B||mine2())){held.flip=!held.flip;turned=true;if(!B&&!M&&!testing)oboe(4);hintF();goal();beep(400,.05,'triangle',.06)}};
+const turn=()=>{if(!yasumi&&held&&(!B||mine2())){held.flip=!held.flip;turned=true;if(!B&&!M&&!testing)oboe(4);hintF();goal();beep(400,.05,'triangle',.06)}};
 $('go').onclick=$('again').onclick=begin;$('home').onclick=home;$('keep').onclick=keepIt;$('send').onclick=sendChal;$('zb').onclick=()=>zback?view(zback):home();$('howgo').onclick=()=>{view('how');$('how').scrollTop=0};$('howb').onclick=home2;$('zu').onclick=$('zu2').onclick=zukan;$('gotn').onclick=()=>B?view('vs'):mode==='end'?view('end'):home();$('flip').onclick=turn;
 cv.addEventListener('pointerdown',()=>{if(mode==='start'){if($('start').classList.contains('on'))begin()}else if(!B||mine2())drop()});
 addEventListener('keydown',e=>{if(e.target.closest('button,select,input'))return;if(e.code==='Space'){e.preventDefault();if(!B||mine2())drop()}if(e.code==='ArrowDown')keepIt();if(e.code==='ArrowLeft'||e.code==='ArrowRight')turn()});
