@@ -97,6 +97,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #tmf{position:absolute;inset:0;border:12px solid #e0231a;pointer-events:none;display:none;z-index:1;opacity:0}#tmf.on{display:block;animation:kaofuchi 1.2s ease-out}@keyframes kaofuchi{25%{opacity:1}}@media(prefers-reduced-motion:reduce){#tmf.on{animation:none;opacity:1}}
 #zt span,#tm h2{text-wrap:balance}@media(max-width:359px){#tm h2{font-size:29px}}
 #tmsh{display:grid;justify-items:center;gap:8px;margin:auto;font-size:15px;min-width:110px}#tmsh canvas{position:static;width:auto;height:min(30vh,230px);aspect-ratio:9/16;border:3px solid #fff;border-radius:3px}#tmsh:disabled{opacity:.6}
+#tk{position:absolute;left:104px;width:min(236px,calc(100% - 116px));padding:9px 14px 11px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 5px 0 #0005;font-size:17px;line-height:1.3;text-shadow:none;pointer-events:none;transform-origin:0 50%;animation:tkpon .38s cubic-bezier(.2,1.7,.4,1)}#tk.nashi:before{display:none}#tkt{word-break:auto-phrase}#tk[hidden]{display:none}#tk b{display:block;font-weight:400;font-size:22px;line-height:1.25}#tk:before{content:"";position:absolute;left:-13px;top:50%;margin-top:-10px;border:10px solid transparent;border-left:0;border-right:14px solid #fff}@keyframes tkpon{0%{transform:scale(.2);opacity:0}}@media(prefers-reduced-motion:reduce){#tk{animation:none}}
 #yame{position:absolute;top:10px;right:58px;width:48px;height:48px;padding:11px;text-shadow:none}#yame[hidden]{display:none}#yame svg{width:26px;filter:drop-shadow(0 2px 0 #0005)}
 #yamev{background:#000a;padding:20px 22px;text-align:center;justify-content:center;align-items:center;gap:14px;z-index:4}#yamev>*{flex:none;width:min(100%,330px)}#yamev h2{font-size:34px}#yamem{font-size:18px;margin-bottom:6px}#yamev button{background:#fff;color:var(--ink);font-size:23px;min-height:60px;border-radius:6px;box-shadow:0 5px 0 #0006}#yamev #yamez{background:var(--y)}
 #zen{background:#17364aF7;padding:16px 18px 14px;text-align:center}#zen .tabs{margin-top:0}#zenm{font-size:15px;color:var(--y);margin:2px 0 8px}#zenl{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;list-style:none;margin:0 0 12px;padding:0;text-align:left;font-size:19px;border-top:1px solid #fff3;border-bottom:1px solid #fff3}#zenl li{display:grid;grid-template-columns:56px 1fr auto 74px;align-items:baseline;padding:8px 6px;border-bottom:1px solid #fff2}#zenl li:nth-child(-n+3){font-size:23px}#zenl li.now{background:var(--y);color:var(--ink);border-radius:6px}#zenl b{font-weight:400;white-space:nowrap}#zenl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#zenl i{font-style:normal;font-size:13px;opacity:.75;text-align:right;white-space:nowrap}#zenl .nai{display:block}#zenb{flex:none;background:#fff;color:var(--ink);font-size:23px;min-height:58px;border-radius:6px;box-shadow:0 5px 0 #0006;margin-bottom:5px}#zengo{opacity:1!important}#zengo::after,#rtm::after{content:' ›'}
@@ -118,7 +119,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <button id="send">友達に挑戦状を送る</button>
 <button id="show">お店で見せる</button>
 <p class="fine webonly" data-t="名前はみんなに見えます。本名は入れないでください。">名前はみんなに見えます。本名は入れないでください。</p></section>
-<section class="ov" id="how"><h2 data-t="遊び方">遊び方</h2><div id="howl"><h3 data-t="ルール">ルール</h3><ul><li data-t="画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位">画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位</li><li data-t="1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け">1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け</li></ul><h3 data-t="ボタン">ボタン</h3><ul><li data-t="右下：靴の向きを変える">右下：靴の向きを変える</li><li data-t="左下：靴を1足取り置く。1足落とすたびに1回だけ">左下：靴を1足取り置く。1足落とすたびに1回だけ</li></ul><h3 data-t="高く積むコツ">高く積むコツ</h3><ul><li data-t="かかとの上に、次の靴のつま先が来るようにする">かかとの上に、次の靴のつま先が来るようにする</li><li data-t="真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる">真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる</li><li data-t="金の靴とでかい靴は2足分">金の靴とでかい靴は2足分</li></ul><h3 data-t="アイテム">アイテム</h3><ul><li data-t="貯まったら左に出る。押すと使える。3個ずつまで">貯まったら左に出る。押すと使える。3個ずつまで</li><li data-t="雨カバー：台風の前と、ぴったり5回ごとにもらえる。3足の間、風に流されない">雨カバー：台風の前と、ぴったり5回ごとにもらえる。3足の間、風に流されない</li><li data-t="防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない">防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない</li><li data-t="靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる">靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる</li><li data-t="対戦と今日の勝負では使えない">対戦と今日の勝負では使えない</li></ul><h3 data-t="高くなると">高くなると</h3><ul><li data-t="ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる">ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる</li><li data-t="ハード：5足で風、10足で大小の靴、15足で台風、20足で宇宙。ノーマルで20足積むと開く">ハード：5足で風、10足で大小の靴、15足で台風、20足で宇宙。ノーマルで20足積むと開く</li><li data-t="風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす">風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす</li><li data-t="台風は3足分。抜けると、塔が固まる">台風は3足分。抜けると、塔が固まる</li></ul><h3 data-t="靴集め">靴集め</h3><ul><li data-t="足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で{0}種類">足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で30種類</li></ul><h3 data-t="対戦のルール">対戦のルール</h3><ul><li data-t="1つの塔に、交代で1足ずつ積む。崩した方が負け">1つの塔に、交代で1足ずつ積む。崩した方が負け</li><li data-t="1足10秒まで。過ぎると勝手に落ちる">1足10秒まで。過ぎると勝手に落ちる</li><li data-t="途中で帰っても負け">途中で帰っても負け</li></ul><h3 data-t="友達に挑戦">友達に挑戦</h3><ul><li data-t="友達にも、自分と同じ靴が出る。多く積んだ方が勝ち">友達にも、自分と同じ靴が出る。多く積んだ方が勝ち</li></ul><p id="howc" data-t="操作の記録に Microsoft Clarity を使っています。">操作の記録に Microsoft Clarity を使っています。</p></div><button id="howb" data-t="戻る">戻る</button></section>
+<section class="ov" id="how"><h2 data-t="遊び方">遊び方</h2><div id="howl"><h3 data-t="ルール">ルール</h3><ul><li data-t="画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位">画面をタッチすると、揺れている靴が落ちる。たくさん積むほど上の順位</li><li data-t="1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け">1足でも落ちたら終わり。下まで落ちなくても、横にずり落ちたら負け</li></ul><h3 data-t="ボタン">ボタン</h3><ul><li data-t="右下：靴の向きを変える">右下：靴の向きを変える</li><li data-t="左下：靴を1足取り置く。1足落とすたびに1回だけ">左下：靴を1足取り置く。1足落とすたびに1回だけ</li></ul><h3 data-t="高く積むコツ">高く積むコツ</h3><ul><li data-t="かかとの上に、次の靴のつま先が来るようにする">かかとの上に、次の靴のつま先が来るようにする</li><li data-t="真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる">真ん中に落とすと「ぴったり」。塔が固まって揺れなくなる</li><li data-t="金の靴とでかい靴は2足分">金の靴とでかい靴は2足分</li></ul><h3 data-t="アイテム">アイテム</h3><ul><li data-t="貯まったら左に出る。押すと使える。3個ずつまで">貯まったら左に出る。押すと使える。3個ずつまで</li><li data-t="雨カバー：ノーマルの25足と、ぴったり5回ごとにもらえる。3足の間、風に流されない">雨カバー：ノーマルの25足と、ぴったり5回ごとにもらえる。3足の間、風に流されない</li><li data-t="防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない">防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない</li><li data-t="靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる">靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる</li><li data-t="対戦と今日の勝負では使えない">対戦と今日の勝負では使えない</li></ul><h3 data-t="高くなると">高くなると</h3><ul><li data-t="ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる">ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる</li><li data-t="ハード：3足で風、5足で大小の靴、10足ごとに台風。揺れが速く、アイテムは1個ずつまで。ノーマルで20足積むと開く">ハード：3足で風、5足で大小の靴、10足ごとに台風。揺れが速く、アイテムは1個ずつまで。ノーマルで20足積むと開く</li><li data-t="風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす">風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす</li><li data-t="台風は3足分。抜けると、塔が固まる">台風は3足分。抜けると、塔が固まる</li></ul><h3>CHAOS</h3><ul><li data-t="たまにカオスキャンバスが乱入する。乗せると靴棚に入り、次の3足が全部2足分になる">たまにカオスキャンバスが乱入する。乗せると靴棚に入り、次の3足が全部2足分になる</li></ul><h3 data-t="靴集め">靴集め</h3><ul><li data-t="足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で{0}種類">足数がたまるか、今日のお題をクリアすると、新しい靴が増える。全部で30種類</li></ul><h3 data-t="対戦のルール">対戦のルール</h3><ul><li data-t="1つの塔に、交代で1足ずつ積む。崩した方が負け">1つの塔に、交代で1足ずつ積む。崩した方が負け</li><li data-t="1足10秒まで。過ぎると勝手に落ちる">1足10秒まで。過ぎると勝手に落ちる</li><li data-t="途中で帰っても負け">途中で帰っても負け</li></ul><h3 data-t="友達に挑戦">友達に挑戦</h3><ul><li data-t="友達にも、自分と同じ靴が出る。多く積んだ方が勝ち">友達にも、自分と同じ靴が出る。多く積んだ方が勝ち</li></ul><p id="howc" data-t="操作の記録に Microsoft Clarity を使っています。">操作の記録に Microsoft Clarity を使っています。</p></div><button id="howb" data-t="戻る">戻る</button></section>
 <section class="ov" id="sh"><img id="shp" alt=""><p id="shm"></p><a id="shl" target="_blank" rel="noopener" href="https://line.me/" data-t="LINEで送る">LINEで送る</a><button id="sho" data-t="インスタ・ほかのアプリで送る">インスタ・ほかのアプリで送る</button><a id="shi" target="_blank" rel="noopener" href="https://www.instagram.com/direct/inbox/" data-t="インスタグラムで送る">インスタグラムで送る</a><a id="shx" class="tn" target="_blank" rel="noopener" href="https://x.com/" data-t="X">X</a><button id="shs" class="tn" data-t="ストーリー">ストーリー</button><button id="sht" class="tn" data-t="TikTok">TikTok</button><button id="shc" data-t="リンクをコピー">リンクをコピー</button><button id="shb" data-t="戻る">戻る</button></section>
 <section class="ov" id="vs"><h2 id="vst"></h2><p id="vsm"></p><div class="nm" id="vsnm"><label for="vsn" data-t="名前">名前</label><input id="vsn" maxlength="8" autocomplete="off" enterkeyhint="done" data-p="8文字まで" placeholder="8文字まで"></div>
 <button id="vsj" data-t="受ける">受ける</button><button id="vsl" data-t="リンクを送る">リンクを送る</button><button id="vsa">もう一回</button><button id="vsf" data-t="友達を呼ぶ">友達を呼ぶ</button><button id="vsq" data-t="誰かと対戦">誰かと対戦</button><button id="vsc" data-t="コンピューターと対戦">コンピューターと対戦</button><button id="vsb" data-t="戻る">戻る</button></section>
@@ -131,6 +132,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <button id="shot" hidden data-a="写真を送る" aria-label="写真を送る"><canvas></canvas><span data-t="写真">写真</span></button>
 <div id="tmf" aria-hidden="true"></div>
 <section class="ov" id="tm"><h2 id="tmt"></h2><p id="tms"></p><div id="tmi"></div><p id="tmn"></p><div id="tmg" hidden></div><button id="tma" data-t="もう一回試す">もう一回試す</button><button id="tmp" data-t="普通に遊ぶ">普通に遊ぶ</button><button id="tmr" data-t="戻る">戻る</button></section>
+<div id="tk" hidden role="status"><b id="tkn"></b><span id="tkt"></span></div>
 <button id="yame" hidden data-a="やめる画面を開く" aria-label="やめる画面を開く"><svg viewBox="0 0 28 28"><path d="M6 6l16 16M22 6 6 22"/></svg></button>
 <section class="ov" id="yamev"><h2 data-t="ひと休み">ひと休み</h2><p id="yamem"></p><button id="yamez" data-t="続ける">続ける</button><button id="yamey" data-t="ここで終わる">ここで終わる</button></section>
 <section class="ov" id="zen"><h2 data-t="ランキング">ランキング</h2><div class="tabs" role="group" aria-label="難しさ" data-a="難しさ"><button id="zen0" data-t="ノーマル">ノーマル</button><button id="zen1" data-t="ハード">ハード</button></div><p id="zenm"></p><ol id="zenl"></ol><button id="zenb" data-t="戻る">戻る</button></section>
@@ -157,6 +159,17 @@ const WORDS={
 'ハード（20足で開く）':["Hard (unlock at 20)","困难（20只解锁）"],
 'ハードのみんな':["Everyone on Hard","困难榜"],
 'ハードが開いた！ 最初の画面で選べる':["Hard unlocked! Pick it on the start screen","困难已解锁！在首页可以选择"],
+'カオスを乗せた':["You landed the chaos","叠上了混沌"],
+'カオスを乗せた！':["Chaos landed!","混沌叠上了！"],
+'次の3足は 全部2足分！':["Next 3 shoes count as 2!","接下来3只都算2只！"],
+'カオスタイム おわり':["Chaos time is over","混沌时间结束"],
+'カオスキャンバス 乱入！':["Canvas Chaos crashes in!","CANVAS CHAOS 乱入！"],
+'カオスタイム あと{0}足 全部2足分':["Chaos time: {0} left, all count as 2","混沌时间 还剩{0}只 都算2只"],
+'たまにカオスキャンバスが乱入する。乗せると靴棚に入り、次の3足が全部2足分になる':["Sometimes Canvas Chaos crashes in. Land it to add it to your shelf, and the next 3 shoes count as 2","CANVAS CHAOS有时会乱入。叠上后会放进鞋架，接下来3只都算2只"],
+'3足！ 風が出てきた':["3 shoes! Here comes the wind","3只！起风了"],
+'5足！ サイズがバラバラ':["5 shoes! Sizes go crazy","5只！大小不一了"],
+'20足！ 宇宙で台風':["20 shoes! A typhoon in space","20只！太空里的台风"],
+'40足！ また台風':["40 shoes! Another typhoon","40只！又来台风"],
 '今日の勝負':["Daily match","今日对决"],
 '全員同じ靴':["Same for all","大家同样的鞋"],
 '全員同じ靴、同じ順番。':["Same shoes and order for all.","大家的鞋和顺序都一样。"],
@@ -182,7 +195,7 @@ const WORDS={
 '風に流されない':["Wind can't push it","不会被风吹走"],
 '{0}連続！':["{0} in a row!","连续{0}次！"],
 '貯まったら左に出る。押すと使える。3個ずつまで':["Items appear on the left. Tap to use. Up to 3 of each","获得后出现在左边，点一下使用。每种最多3个"],
-'雨カバー：台風の前と、ぴったり5回ごとにもらえる。3足の間、風に流されない':["Rain cover: given before the typhoon and every 5 perfect drops. No wind for 3 shoes","雨鞋套：台风前以及每5次完美时获得。3只鞋内不受风影响"],
+'雨カバー：ノーマルの25足と、ぴったり5回ごとにもらえる。3足の間、風に流されない':["Rain cover: given at 25 on Normal and every 5 perfect drops. No wind for 3 shoes","雨鞋套：普通的第25只以及每5次完美时获得。3只鞋内不受风影响"],
 '防水スプレー：金の靴を積むともらえる。今の1足だけ、風に流されない':["Rain spray: stack a gold shoe to get one. No wind for the current shoe","防水喷雾：叠上金鞋可获得。只让当前这只鞋不受风影响"],
 '靴箱：ぴったり3連続でもらえる。広い台になって、塔が固まる':["Shoebox: 3 perfect drops in a row. A wide base that locks the tower","鞋盒：连续3次完美可获得。变成宽台并固定塔"],
 '対戦と今日の勝負では使えない':["Not available in versus or the daily match","对战和今日比赛中不能使用"],
@@ -220,6 +233,9 @@ const WORDS={
 '次はHIGH。両方乗せると称号':["HIGH is next. Land both for a title","下次是HIGH，两款都叠上可得称号"],
 '称号「混沌を積む」':["Title: Chaos Stacker","称号“叠起混沌”"],
 'あと1足だった':["One shoe short","就差1只"],
+'押すと、3足の間 風に流されない':["Tap it: no wind for 3 shoes","点一下：3只鞋内不受风影响"],
+'押すと、この1足だけ 風に流されない':["Tap it: no wind for this one shoe","点一下：只让这只鞋不受风影响"],
+'押すと、広い台が出て 塔が固まる':["Tap it: a wide box drops in and locks the tower","点一下：出现宽台并固定塔"],
 'やめる画面を開く':["Pause or quit","暂停或退出"],
 'ひと休み':["Paused","暂停"],
 '続ける':["Keep going","继续"],
@@ -261,7 +277,7 @@ const WORDS={
 '金の靴とでかい靴は2足分':["Gold and huge shoes count as 2","金鞋和超大鞋算2只"],
 '高くなると':["As you go up","越高越难"],
 'ノーマル：15足で大小の靴、20足で宇宙と風、30足で台風。5足ごとに塔が固まる':["Normal: big and small shoes at 15, space and wind at 20, typhoon at 30. The tower locks in every 5 shoes","普通：15只出现大小鞋，20只到太空并起风，30只来台风。每5只塔会固定一次"],
-'ハード：5足で風、10足で大小の靴、15足で台風、20足で宇宙。ノーマルで20足積むと開く':["Hard: wind at 5, big and small shoes at 10, typhoon at 15, space at 20. Stack 20 on Normal to unlock","困难：5只起风，10只出现大小鞋，15只来台风，20只到太空。普通叠到20只即可解锁"],
+'ハード：3足で風、5足で大小の靴、10足ごとに台風。揺れが速く、アイテムは1個ずつまで。ノーマルで20足積むと開く':["Hard: wind at 3, big and small shoes at 5, a typhoon every 10. Faster swing, 1 of each item at most. Stack 20 on Normal to unlock","困难：3只起风，5只出现大小鞋，每10只来一次台风。晃动更快，每种道具最多1个。普通叠到20只即可解锁"],
 '風は、そよ風・強い風・嵐・台風の順に強くなる。矢印の向きに流されるので、その分ずらして落とす':["Wind grows from breeze to strong wind, storm and typhoon. Shoes drift the way the arrows point, so aim to the other side","风会从微风变成强风、暴风、台风。鞋会往箭头方向飘，要提前错开"],
 '台風は3足分。抜けると、塔が固まる':["A typhoon lasts 3 shoes. Get through it and the tower locks","台风持续3只。挺过去后塔会固定"],
 '靴集め':["Collecting shoes","收集鞋子"],
@@ -446,6 +462,7 @@ const BOX={id:'box',name:'靴箱',w:200,h:44,dh:44,pts:[{x:-25,y:0},{x:175,y:0},
 // 10足ごとに変わること
 const STAGE={5:'5足！ 風が出てきた',10:'10足！ サイズがバラバラ',15:'台風が来た！',18:'台風を抜けた！',20:'20足！ 宇宙に着いた',30:'30足！ また台風',33:'台風を抜けた！',50:'50足！ 伝説'};
 const STAGE_Y={15:'15足！ サイズがバラバラ',20:STAGE[20],30:STAGE[30],33:STAGE[33],50:STAGE[50]};   // やさしい始まりの時
+const STAGE_H={3:'3足！ 風が出てきた',5:'5足！ サイズがバラバラ',10:'台風が来た！',13:'台風を抜けた！',20:'20足！ 宇宙で台風',23:'台風を抜けた！',30:STAGE[30],33:STAGE[33],40:'40足！ また台風',43:STAGE[33],50:STAGE[50]};   // ハード
 const WIND=.16;            // 風の強さ。落ちる間に、いちばん強くて約30px流れる
 // 働いた分だけ上がる肩書き [これまでの足数, 名前]
 const JOBS=[[0,'バイト初日'],[40,'バイト'],[120,'社員'],[250,'副店長'],[500,'店長'],[1000,'エリア長'],[2000,'社長'],[4000,'会長']];
@@ -462,9 +479,9 @@ let G={seed:1,pool:[]},que=[],stash=null,kept=false,made=0,R1,R2,chal=null,B=nul
 // 風の段階。1 そよ風・2 強い風・3 嵐・4 台風。[吹く割合, いちばん弱い, いちばん強い]。台風は3足の間だけで、抜けると塔が固まる
 const KAZE=[null,['そよ風',.6,.35,.6],['強い風',.65,.65,1],['嵐',.7,1,1.35],['台風',1,1.5,1.9]];
 const KAZE_Y=['台風',1,1.15,1.5];   // ノーマルの台風（12/29 30〜32足で終わる人が多く、会長が弱くした）。ほかは KAZE の強さのまま
-const taifu=c=>B?c>=12&&c<15:c>=(yasa()?30:15)&&c%15<3;
-const kaze=c=>taifu(c)?4:yasa()?(c<20?0:c<25?1:2):B?(c<5?0:c<8?1:c<12?2:3):c<5?0:c<10?1:c<18?2:3;
-const LV=()=>B?[5,8,99]:yasa()?[10,15,20]:[5,10,20];          // 風・大きさ・宇宙が始まる足数。対戦は早く荒れる
+const taifu=c=>B?c>=12&&c<15:muzu()?c>=10&&c%10<3:c>=(yasa()?30:15)&&c%15<3;
+const kaze=c=>taifu(c)?4:yasa()?(c<20?0:c<25?1:2):muzu()?(c<3?0:c<6?1:c<10?2:3):B?(c<5?0:c<8?1:c<12?2:3):c<5?0:c<10?1:c<18?2:3;
+const LV=()=>B?[5,8,99]:yasa()?[10,15,20]:muzu()?[3,5,20]:[5,10,20];          // 風・大きさ・宇宙が始まる足数。対戦は早く荒れる
 // 出る靴の組を、リンクに入れる短い文字にする（1足1ビット。足数が増えても前のリンクはそのまま読める）
 const maskOf=l=>l.reduce((m,s)=>m|1n<<BigInt(SHOES.indexOf(s)),0n),big36=t=>[...t].reduce((m,c)=>m*36n+BigInt(parseInt(c,36)),0n),fromMask=m=>SHOES.filter((s,i)=>m>>BigInt(i)&1n);
 const cut=n=>[...String(n??'').normalize('NFKC').replace(/[\p{C}<>]/gu,'').trim()].slice(0,8).join('');
@@ -497,7 +514,7 @@ function earn(){Z.pt+=count;Z.all+=count;settle('たくさん積んだご褒美'
 const nextTxt=()=>lockN()?t('あと{0}足積むと、新しい靴',need()-Z.pt):t('{0}足全部揃いました！',SHOES.length);
 function home(){opening++;if(B)bleave();chal=M=null;if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch{}lobby()}
 const home2=()=>view('start');   // 挑戦を受けたまま戻る
-function lobby(){useD(chal?chal.r<3:hard);const q=quest();$('chal').textContent=chal?t('{0}の挑戦状',pal()):'';$('go').textContent=chal?t('{0}足を超えろ',chal.s):t('タッチで始める');$('day').className=q.ok?'ok':'';$('day').children[0].textContent=t('今日のお題');$('day').children[1].textContent=q.t;$('day').children[2].textContent=q.ok?t('クリア！'):'';$('jobh').textContent=t(JOBS[job(Z.all)][1]);$('zun').textContent=mineShoes().length+'/'+SHOES.length;
+function lobby(){useD(chal?chal.r!==3:hard);const q=quest();$('chal').textContent=chal?t('{0}の挑戦状',pal()):'';$('go').textContent=chal?t('{0}足を超えろ',chal.s):t('タッチで始める');$('day').className=q.ok?'ok':'';$('day').children[0].textContent=t('今日のお題');$('day').children[1].textContent=q.t;$('day').children[2].textContent=q.ok?t('クリア！'):'';$('jobh').textContent=t(JOBS[job(Z.all)][1]);$('zun').textContent=mineShoes().length+'/'+SHOES.length;
   mode='start';shoes=[];held=cur=null;count=0;cam=camT=skyN=0;label=null;goal();view('start')}
 // 靴棚から開く商品ページ（oldorder.jp）。はじめの30足だけ。後から足した靴は、id がそのまま商品ページの名前
 const MISE={"gt":"old-order-turbo-gt-white-silver","smile":"ocai-smile-canvas-vintage-black","qboots":"bbimp-cartoon-boots-beige","bunny":"bbimp-black-bugs-bunny-shoes","red":"bbimp-catoon-sneaker-red","navy":"old-order-turbo-lite-2-0-navy","t2000":"oldorder-turbo-2000-snow-black","leo":"bbimp-twist-canvas-leopard","week":"oldorder-one-week-brown-marron","brunch":"oldo-rder-brunch-dark-riding","armor":"bbimp-ocai-armored-football-shoes-silver","berry":"old-order-turbo-gt-berry-black","bowl":"old-order-bowling-pinot-noir","cartblue":"bbimp-cartoon-sneakers-blue","dino":"bbimp-dinosaur-rfossil-black","divyel":"oldorder-division-sunshine-yellow","floatpk":"ocai-float-sakura-pink","iris":"old-order-turbo-lite-iris-purple","kanga":"bbimp-cartoon-kangaroo-sneakers-light-beige","lazy":"old-order-lazy-rouge-velvet","monet":"old-order-oo-canvas-tweed-monet-purple","ogstar":"old-order-ogoal-series-starring-blue-1","paris":"ocai-paris-boots-merci-blanc","puff":"bbimp-puff-lock-slippers-mustard-yellow","qorange":"bbimp-cartoon-boots-brown","resred":"old-order-resculpt-noir-etain","terrain":"ocai-terrain-foliage-green","tlyel":"old-order-turbo-lite-yellow","trackb":"old-order-track-blue-kyanite","wimb":"oldorder-one-week-wimbledon-mint"};
@@ -521,7 +538,9 @@ const shape=()=>{for(const s of SHOES){const F=T.flat;
   s.pts=Vertices.hull(s.pts)}};shape();   // 凹みと、底の途中の余分な点を取る。残すと、その靴が固定される時に塔が崩れやすく、靴を集めた人ほど不利だった（12/29に各2000試合で確認）
 const pick=()=>{if(!bag.length){bag=G.pool.slice();for(let i=bag.length;--i;){const j=R1()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
 // やさしい始まり＝ノーマル（12/29 会長OK）。1人用のノーマルと、その挑戦状（r=3）だけ。ハード（挑戦状は r=2）・対戦・今日の勝負は元の難しさ：はじめの5足は平たい靴、揺れは元の6割の速さから（4割は会長「ゆっくりすぎるかも」）、5足ごとに塔が固まる、風は20足から（会長「最初の20まで風ない」）・大きさは15足・台風は30足から。会長くらいの腕で20足に届くのが狙い
-const yasa=()=>mode==='play'&&!B&&!M&&!testing&&(chal?chal.r>=3:!hard);
+const yasa=()=>mode==='play'&&!B&&!M&&!testing&&(chal?chal.r===3:!hard);
+// いまのハード（12/29 会長「もっと難しく」）。挑戦状は r=4。r=2 と番号なしは前のハードのまま
+const muzu=()=>mode==='play'&&!B&&!M&&!testing&&(chal?chal.r>=4:hard),HAYA=1.2;
 const hira=(s,i)=>{if(!yasa()||i>4)return s;const n=G.pool.indexOf(s);if(chal?chal.ex.includes(n):Z.nw.includes(s.id)){G.ex.push(n);return s}   // もらったばかりの靴は平たくなくても出す。挑戦状では ex で相手にも同じ順番を伝える
   const l=G.pool.filter(x=>x.h/x.w<.42);return l.length?l[((G.seed>>>3)+i)%l.length]:s};
 function gen(){const s=hira(pick(),made),a=R1(),u=R1(),flip=R1()<.5,i=made,mn=M?.next?.(i);if(mn){made++;return{gold:false,flip:false,k:1,...mn}}const gold=!B&&++made>3&&(M?M.gold>0&&made%M.gold===1:a<T.gold||made%G.kin===1);  // 10足に1回は必ず金。持っている靴の数で変わらない
@@ -538,8 +557,8 @@ const batPool=seed=>{const r=rnd(seed^0x2f6e2b1),l=SHOES.slice();for(let i=l.len
 function newSeed(pool){let sd=Math.random()*2**31|0;const w=Z.nw.map(i=>pool.findIndex(s=>s.id===i)).filter(i=>i>=0);if(!w.length)return sd;
   for(let q=0;q<900;q++){const x=sd+q&0x7fffffff,r=rnd(x),b=pool.map((_,i)=>i);for(let i=b.length;--i;){const j=r()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}if(w.includes(b[b.length-2])||w.includes(b[b.length-3]))return x}return sd}
 function reset(seed){
-  if(!testing&&!B&&!M)useD(chal?chal.r<3:hard);
-  G=M&&!B&&!testing?{seed:M.seed,pool:M.pool}:chal&&!B&&!testing?{seed:chal.seed,pool:chal.pool}:(p=>({seed:seed??(testing||B?Math.random()*2**31|0:newSeed(p)),pool:p}))(testing?SHOES.slice():B?batPool(seed):mineShoes());G.ex=[];G.day=today();G.kin=chal&&!chal.r&&!B&&!M&&!testing?G.pool.length:10;G.pool.forEach(load);R1=rnd(G.seed);R2=rnd(G.seed^0x5bd1e995);que=[];stash=null;made=0;lap=0;seen=new Set;
+  if(!testing&&!B&&!M)useD(chal?chal.r!==3:hard);
+  G=M&&!B&&!testing?{seed:M.seed,pool:M.pool}:chal&&!B&&!testing?{seed:chal.seed,pool:chal.pool}:(p=>({seed:seed??(testing||B?Math.random()*2**31|0:newSeed(p)),pool:p}))(testing?SHOES.slice():B?batPool(seed):mineShoes());G.ex=[];G.r=chal&&!B&&!M&&!testing?chal.r||2:D?4:3;G.day=today();G.kin=chal&&!chal.r&&!B&&!M&&!testing?G.pool.length:10;G.pool.forEach(load);R1=rnd(G.seed);R2=rnd(G.seed^0x5bd1e995);que=[];stash=null;made=0;lap=0;seen=new Set;
   eng=Engine.create({positionIterations:12,velocityIterations:10});eng.gravity.y=1.1;
   Composite.add(eng.world,Bodies.rectangle(W/2,40,BASE,80,{isStatic:true,friction:1,frictionStatic:12}));
   shoes=[];count=0;cur=null;cam=camT=0;wait=0;dust=[];overT=0;combo=flash=golds=bonus=boxes=0;best0=best;pop=tae=taeN=0;ochi=null;why='';fuku=0;boxNext=false;label=say2=null;hits=maxc=0;bag=[];mode='play';hakoOff();if(!testing&&typeof toruOff==='function')toruOff();next(false)}
@@ -570,7 +589,7 @@ function kuzure(){const i=shoes.findIndex(fell),b=shoes[i];ochi={b,k:16};if(b!==
 function step(){
   if(B)bstep();     // 対戦の待ち時間は、固定のこまで数える
   if(mode!=='play'&&mode!=='over')return;
-  if(held)phase+=(.026+Math.min(count,30)*.0011)*(held.gold?1.35:1)*(yasa()?Math.min(1,.6+shoes.length*.003):1);
+  if(held)phase+=(.026+Math.min(count,30)*.0011)*(held.gold?1.35:1)*(yasa()?Math.min(1,.6+shoes.length*.003):muzu()?HAYA:1);
   if(B&&mode==='play'&&(!cur||B.halt))return;     // 対戦では、落としている間だけ塔が動く
   for(const b of shoes)if(!b.isStatic)Body.setAngularVelocity(b,b.angularVelocity*T.spin);
   if(cur&&!cur.hit&&cur.wind)Body.setVelocity(cur,{x:cur.velocity.x+cur.wind*WIND,y:cur.velocity.y});
@@ -591,9 +610,9 @@ function step(){
       if(B)return bsettle();
       const was=count,below=shoes[shoes.length-2],f=!cur.flip,mid=b=>b.position.x-b.ox;
       if(cur.gold){golds++;if(!testing&&!M&&!Z.au.includes(cur.s.id)){Z.au.push(cur.s.id);saveZ()}}
-      const isBox=cur.s===BOX,big=cur.k>1;if(isBox){bonus--;boxes++}else if(cur.gold||big)bonus++;
+      const isBox=cur.s===BOX,big=cur.k>1;if(isBox){bonus--;boxes++}else if(nibai(cur))bonus++;
       count=shoes.length+bonus;
-      const passed=testing||M?null:heads().filter(p=>p.s>=was&&p.s<count).sort((a,b)=>b.s-a.s)[0],SG=yasa()?STAGE_Y:STAGE,st=SG[Object.keys(SG).find(k=>was<k&&count>=k)];
+      const passed=testing||M?null:heads().filter(p=>p.s>=was&&p.s<count).sort((a,b)=>b.s-a.s)[0],SG=yasa()?STAGE_Y:muzu()?STAGE_H:STAGE,st=SG[Object.keys(SG).find(k=>was<k&&count>=k)];
       if(!testing)pop=1;
       if(isBox){for(const b of shoes)if(!b.isStatic)Body.setStatic(b,true);say(t('固まった！'),cur);[0,5,12].forEach((n,i)=>setTimeout(()=>beep(440*2**(n/12),.18,'triangle',.16),i*70))}
       else if(Math.abs(mid(cur)-(below?mid(below):W/2))<T.pit&&Math.abs(cur.angle)<.12){
@@ -608,13 +627,13 @@ function step(){
         if(!B&&cur.age<=210&&taeN<2&&count>=tae&&!(taifu(was)&&!taifu(count))&&((cur.tilt>=.21&&Math.abs(cur.angle)<.105)||oya)){taeN++;tae=count+4;say(t('耐えた！'),cur);buzz(40);[0,7,12].forEach((n,i)=>setTimeout(()=>beep(392*2**(n/12),.16,'triangle',.16),i*70));kisu('taeta',cur)}
         else if(cur.gold||big)say(cur.gold?t('金の靴！ 2足分'):t('でかい！ 2足分'),cur)}
       // 持っている靴を全部積んだら1周。30足なら30種類で1周
-      if(!isBox&&seen.add(cur.s.id).size===G.pool.length){seen.clear();lap++;say(t('{0}種類 全部積んだ！ {1}周目',G.pool.length,lap+1),cur);flash=1;[0,4,7,12,16].forEach((n,i)=>setTimeout(()=>beep(600*2**(n/12),.18,'triangle',.15),i*80))}
+      if(!isBox&&!cur.kao&&seen.add(cur.s.id).size===G.pool.length){seen.clear();lap++;say(t('{0}種類 全部積んだ！ {1}周目',G.pool.length,lap+1),cur);flash=1;[0,4,7,12,16].forEach((n,i)=>setTimeout(()=>beep(600*2**(n/12),.18,'triangle',.15),i*80))}
       if(st)say2=t(st);else if(passed)say2=t('{0}を抜いた！',name(passed));
       if(yasa()&&shoes.length%5===0&&shoes.some(b=>!b.isStatic)){for(const b of shoes)if(!b.isStatic)Body.setStatic(b,true);flash=.6;if(!st)say2=t('5足ごとに固まる！');[0,5,12].forEach((n,i)=>setTimeout(()=>beep(440*2**(n/12),.18,'triangle',.14),i*70))}
       // 台風を抜けたら、塔がその場で固まる
       if(taifu(was)&&!taifu(count)){for(const b of shoes)if(!b.isStatic)Body.setStatic(b,true);flash=1;[0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(440*2**(n/12),.2,'triangle',.16),i*80))}
       if(!M&&!isBox&&count>best0&&best0)kisu('best',cur);
-      const done=cur;monoGet(was,done,!isBox&&combo>0);if(done.gold||(big&&!isBox))kinDon(done);cur=null;M?.settled?.(done,count);
+      const done=cur;monoGet(was,done,!isBox&&combo>0);if(!isBox&&nibai(done))kinDon(done);kaoGet(done);cur=null;M?.settled?.(done,count);
       const s=shoes[shoes.length-1-T.keep];if(s&&!s.isStatic)Body.setStatic(s,true);
       const w=PRIZES.some(p=>was<p[0]&&count>=p[0]);[0,4,7].slice(0,w?3:1).forEach((n,i)=>setTimeout(()=>beep(520*2**((n+nota((count-1)%14))/12),.12,'triangle',.12),i*90));
       checkQuest();next(f);goal()}}}
@@ -726,7 +745,7 @@ function view(v){$('sh').classList.remove('on');for(const i of['start','end','pa
 
 // ---- 友達に挑戦状を送る ----  リンクに、靴の順番の番号・出る靴・足数・名前を入れる
 const PAGE=location.protocol.startsWith('http')&&WEB?location.origin+location.pathname:'https://omt-inc.com/game/kutsu-tower/';
-const chalUrl=()=>PAGE+'?c='+[G.seed.toString(36),maskOf(G.pool).toString(36),count.toString(36)].join('-')+(D?'&r=2':'&r=3'+(G.ex.length?'&e='+G.ex.join('.'):''))+(nick?'&n='+encodeURIComponent(nick):'');
+const chalUrl=()=>PAGE+'?c='+[G.seed.toString(36),maskOf(G.pool).toString(36),count.toString(36)].join('-')+(D?'&r='+(G.r===3?4:G.r||4):'&r=3'+(G.ex.length?'&e='+G.ex.join('.'):''))+(nick?'&n='+encodeURIComponent(nick):'');
 // 送り先を選ぶ画面。スマホの共有の一覧（navigator.share）を使う。出せないブラウザだけ、コピーしてインスタのメッセージの画面を開くボタンを出す
 let shText='';
 function share(text,url,pic){$('sh').classList.toggle('tana',!!pic);if(!pic)$('shp').removeAttribute('src');$('shx').href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);shText=text+'\n'+url;$('shl').href='https://line.me/R/share?text='+encodeURIComponent(shText);$('shc').textContent=t('リンクをコピー');$('shm').textContent=text;$('shi').hidden=!($('sho').hidden=!navigator.share);$('sh').dataset.url=url;$('sh').dataset.text=text;$('sh').classList.add('on')}
@@ -895,6 +914,30 @@ const KINO=[
 ['Cartoon Sneaker','ベルト3本で留める。ひもは結ばなくていい。','Three straps. No laces to tie.','三条绑带固定，不用系鞋带。'],
 ['Cartoon Blue','ベルト3本で留める。ひもは結ばなくていい。','Three straps. No laces to tie.','三条绑带固定，不用系鞋带。']];
 const mitsu=(L,s)=>{const h=L.find(h=>s.id===h[0])||L.find(h=>h[0].length>12&&s.id.startsWith(h[0]))||L.find(h=>s.name.startsWith(h[0]));return h?h[LANGS.indexOf(lang)+1]:''},hito=s=>mitsu(HITO,s),kino=s=>mitsu(KINO,s);
+// ---- カオスの乱入 ----  2回に1回、8〜13足目に CANVAS CHAOS（ノーマル=LOW、ハード=HIGH）が割りこむ。乗せると塔が固まり、靴棚に入り、次の3足が全部2足分（12/29 会長「特別イベント」）
+// 出る・出ない、出る場所は番号（seed）で決まるので、挑戦状でも同じ。ほかの靴の順番は変えない。対戦・今日の勝負には出ない
+const KAO={at:0,n:0,t:-1e9,e:0,s:null},kaoOn=()=>!B&&!M&&!testing,nibai=b=>!!(b.gold||b.k>1||b.kao||(KAO.n>0&&b.s!==BOX));
+{const r0=reset,n0=next,d0=drop,k0=keepIt;
+  reset=s=>{KAO.at=KAO.n=0;KAO.t=-1e9;KAO.s=null;r0(s);if(!kaoOn())return;const r=rnd(G.seed^0x3c6ef372);if(r()<.5){KAO.at=7+(r()*6|0);KAO.s=SHOES.find(q=>q.id===`old-order-canvas-chaos-${D?'high':'low'}-chaos-black`);if(KAO.s)load(KAO.s)}};
+  next=f=>{n0(f);if(!KAO.s||!KAO.at||!kaoOn()||held.s===BOX||shoes.length<KAO.at)return;KAO.at=0;const{s,gold,k,flip,mo}=held;que.unshift({s,gold,k,flip,mo});
+    const u=shoes[shoes.length-1];held={s:KAO.s,gold:false,k:1,flip:!u?.flip,wind:0,kao:true};KAO.t=performance.now();if(!calm)shake=9;buzz([60,50,60,50,120]);[0,0,-5,1].forEach((n,i)=>setTimeout(()=>beep(98*2**(n/12),.32,'sawtooth',.13),i*150))};
+  drop=x=>{const h=held;d0(x);if(h?.kao&&!held&&cur)cur.kao=true};
+  keepIt=()=>{if(!held?.kao)k0()}}
+// 1足積めた時（足数を数えた後）
+function kaoGet(b){if(!kaoOn())return;if(!b.kao){if(KAO.n>0&&b.s!==BOX&&!--KAO.n)say2=say2||t('カオスタイム おわり');return}
+  KAO.n=3;for(const o of shoes)if(!o.isStatic)Body.setStatic(o,true);say(t('カオスを乗せた！'),b);say2=t('次の3足は 全部2足分！');if(typeof toru==='function')toru('chaos',b);
+  if(!have(b.s)){Z.got.push(b.s.id);fresh.push([b.s,'カオスを乗せた']);saveZ()}[0,7,12,19].forEach((m,j)=>setTimeout(()=>beep(330*2**(m/12),.25,'triangle',.16),j*110))}
+// 空を黒と銀のびょうに変える（靴の後ろ）
+function kaoSora(H,dk){const on=mode==='play'&&(held?.kao||cur?.kao||KAO.n>0);KAO.e+=((on?1:0)-KAO.e)*(1-.9**dk);if(KAO.e<.02)return;const T=calm?0:performance.now()/1000;
+  cx.save();cx.globalAlpha=KAO.e*.93;cx.fillStyle='#08080a';cx.fillRect(0,0,W,H);cx.globalAlpha=KAO.e;
+  cx.save();cx.translate(W/2,H*.42);cx.rotate(-.2);cx.textAlign='center';cx.font='400 118px '+FONT;cx.fillStyle='#ffffff12';for(let i=-3;i<4;i++)cx.fillText('CHAOS CHAOS',((T*26*(i%2?1:-1))%120),i*124);cx.restore();
+  for(let j=0;j<H/52+1;j++)for(let i=0;i<8;i++){const x=i*52+(j%2)*26,y=j*52+8,l=.3+.3*Math.sin(T*2+i*1.7+j);cx.globalAlpha=KAO.e*l*.8;cx.fillStyle='#e8e8ee';cx.beginPath();cx.moveTo(x,y-7);cx.lineTo(x+7,y);cx.lineTo(x,y);cx.lineTo(x-7,y);cx.fill();cx.fillStyle='#77777f';cx.beginPath();cx.moveTo(x-7,y);cx.lineTo(x+7,y);cx.lineTo(x,y+7);cx.fill()}
+  cx.restore()}
+// 赤と水色にずれた文字
+function zure(s,x,y,f,z){const j=calm?0:Math.sin(performance.now()/47)*z*.6;cx.font='400 '+f+'px '+FONT;cx.textAlign='center';for(const[d,c]of[[-z-j,'#ff2d2d'],[z+j,'#23d5ff'],[0,'#fff']]){cx.fillStyle=c;cx.fillText(s,x+d,y,W-16)}}
+{const d0=draw;draw=()=>{d0();if(mode!=='play')return;const H=cv.height/(cv.width/W),q=(performance.now()-KAO.t)/1300;
+  if(q>=0&&q<1&&held?.kao){cx.save();cx.globalAlpha=Math.min(1,q*9,(1-q)*5);cx.fillStyle='#000';cx.fillRect(0,H*.7-46,W,92);cx.fillStyle='#fff';cx.fillRect(0,H*.7-46,W,3);cx.fillRect(0,H*.7+43,W,3);zure('CHAOS',W/2,H*.7+13,66,4);cx.font='400 17px '+FONT;cx.fillStyle='#fff';cx.fillText(t('カオスキャンバス 乱入！'),W/2,H*.7+36);cx.restore()}
+  if(KAO.n>0&&held&&!held.kao){cx.save();cx.lineWidth=5;cx.strokeStyle='#000';zure(t('カオスタイム あと{0}足 全部2足分',KAO.n),W/2,H<620?148:166,19,1.5);cx.restore()}}}
 // ---- 金の靴の演出 ----  出た時：光の筋＋金の帯＋ファンファーレ。落ちる間：金の尾。積めた時：星がはじけて「+2」。見た目だけで、動きの決まりは変えない（12/29 会長）
 const KIN={t:-1e9,mae:null,hoshi:[],plus:null};
 const kinBeep=l=>l.forEach(([n,m,d=.16])=>setTimeout(()=>beep(523*2**(n/12),d,'triangle',.15),m));
@@ -978,16 +1021,16 @@ $('kynick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault()
   view=v=>{v0(v);for(const i of['kyou','kyouend'])$(i).classList.toggle('on',i===v);$('kygo').hidden=v!=='start'||!!chal;const s=kyMine(today()).s;$('kygo').classList.toggle('sub',!best&&!s);$('kygos').textContent=s?t('ベスト {0}足',s):t('全員同じ靴')};
   arrive=()=>{a0();if(!chal&&new URLSearchParams(location.search).get('k')==='1')kyou();else kyRe()}}
 // ---- 貯めて使うアイテム ----  靴箱・防水スプレー・雨カバー（12/29 会長）。1人用のノーマルとハードだけ。対戦・今日の勝負は今までどおり靴箱がすぐ出る
-// もらい方：靴箱=ぴったり3連続、スプレー=金の靴を積む、雨カバー=台風の5足前と、ぴったり合計5回ごと。3個まで。次の試合には持ちこせない（順位が不公平にならないように）
+// もらい方：靴箱=ぴったり3連続、スプレー=金の靴を積む、雨カバー=ノーマルの25足と、ぴったり合計5回ごと。3個まで（ハードは1個まで）。次の試合には持ちこせない（順位が不公平にならないように）
 const MO={hako:0,spray:0,kasa:0,on:0},MOL=['kasa','spray','hako'],MON={hako:'靴箱',spray:'防水スプレー',kasa:'雨カバー'},monoOn=()=>!B&&!M&&!testing;   // on=雨カバーが効く残りの足数
 let moS=false;try{moS=!!localStorage.getItem('kutsu_mono')}catch{}
-const monoOk=k=>mode==='play'&&!!held&&held.s!==BOX&&(k==='hako'||(k==='spray'?!!held.wind:!MO.on&&kaze(count)>0));
+const monoOk=k=>mode==='play'&&!!held&&held.s!==BOX&&!held.kao&&(k==='hako'||(k==='spray'?!!held.wind:!MO.on&&kaze(count)>0));
 function monoE(){const a=monoOn()&&mode==='play'&&!$('keep').hidden;$('mono').hidden=!a;if(!a)return;for(const k of MOL){const b=$('mo_'+k);b.hidden=!MO[k];$('mn_'+k).textContent=MO[k];b.classList.toggle('off',!monoOk(k));b.classList.toggle('hint',!moS&&monoOk(k))}}
-function morau(k){if(MO[k]>=3)return;MO[k]++;say2=say2||t('{0}をもらった！',t(MON[k]));const c=$('mo_'+k).classList;c.remove('pop');void $('mo_'+k).offsetWidth;c.add('pop');setTimeout(()=>c.remove('pop'),600)}
+function morau(k){if(MO[k]>=(muzu()?1:3))return;MO[k]++;say2=say2||t('{0}をもらった！',t(MON[k]));const c=$('mo_'+k).classList;c.remove('pop');void $('mo_'+k).offsetWidth;c.add('pop');setTimeout(()=>c.remove('pop'),600)}
 // 1足積めた時。was=積む前の足数
-function monoGet(was,b,pit){if(!monoOn())return;if(b.s!==BOX&&b.gold)morau('spray');const g=yasa()?25:10;if((was<g&&count>=g)||(pit&&hits%5===0))morau('kasa')}
+function monoGet(was,b,pit){if(!monoOn())return;if(b.s!==BOX&&b.gold)morau('spray');if((yasa()&&was<25&&count>=25)||(pit&&hits%5===0))morau('kasa')}
 function tsukau(k){if(yasumi||!monoOn()||!MO[k]||mode!=='play'||!held)return;
-  if(!monoOk(k)){if(held.s!==BOX&&shoes.length)say(t(k==='kasa'&&MO.on?'雨カバーは、もう効いている':'今は風が無い'),shoes[shoes.length-1]);return}
+  if(!monoOk(k)){if(held.s!==BOX&&!held.kao&&shoes.length)say(t(k==='kasa'&&MO.on?'雨カバーは、もう効いている':'今は風が無い'),shoes[shoes.length-1]);return}
   MO[k]--;if(!moS){moS=true;try{localStorage.setItem('kutsu_mono',1)}catch{}}
   if(k==='hako'){const{s,gold,k,flip,mo}=held;que.unshift({s,gold,k,flip,mo});held={s:BOX,k:1,flip:false,wind:0}}   // 持っていた靴は、箱の次に出る
   else{held.wind=0;held.mo=k;if(k==='kasa')MO.on=3}
@@ -1235,6 +1278,17 @@ function kaoPic(p){const b=document.createElement('button'),c=document.createEle
 if(CHAOS){const b=document.createElement('button');b.id='kao';b.dataset.t='カオスに挑戦';b.onclick=()=>chaos();document.querySelector('#start .foot').before(b)}
 $('tmp').onclick=tmPlay;$('tmr').onclick=tmBack;
 addEventListener('pagehide',e=>{if(!e.persisted&&TM?.B)B=TM.B},true);   // 試している間に閉じても、対戦の相手に帰ったことが伝わる
+// ---- アイテムの使い方の吹き出し ----  もらった時と、今は使えない物を押した時に、そのアイテムの横へポンと出す（12/29 会長）
+const TK={l:[],id:0},TKT={kasa:'押すと、3足の間 風に流されない',spray:'押すと、この1足だけ 風に流されない',hako:'押すと、広い台が出て 塔が固まる'};
+function tkDe(){clearTimeout(TK.id);const k=TK.l[0],e=$('tk');e.hidden=true;if(!k)return;if(mode!=='play'||!monoOn()||!MO[k]){TK.l=[];return}
+  const b=$('mo_'+k),g=$('mono');$('tkn').textContent=t(MON[k]);$('tkt').textContent=t(TKT[k]);void e.offsetWidth;e.hidden=false;const c=g.offsetTop+b.offsetTop+b.offsetHeight/2,y=Math.max(c-e.offsetHeight/2,$('g').clientHeight*.62);   // 塔のてっぺん（次に落とす所）は隠さない
+  e.style.top=y+'px';e.classList.toggle('nashi',c<y+16);
+  TK.id=setTimeout(()=>{TK.l.shift();tkDe()},TK.l.length>1?2400:3600)}
+const tkDasu=k=>{if(TK.l.includes(k))return;TK.l.push(k);if(TK.l.length===1)tkDe()},tkKesu=()=>{TK.l=[];tkDe()};
+{const m0=morau,u0=tsukau,r0=reset,v0=view;
+  morau=k=>{const n=MO[k];m0(k);if(MO[k]>n){monoE();tkDasu(k)}};
+  tsukau=k=>{const n=MO[k];u0(k);if(MO[k]<n)tkKesu();else if(n&&mode==='play'&&held&&held.s!==BOX&&!held.kao&&!yasumi){tkKesu();tkDasu(k)}};
+  reset=s=>{tkKesu();r0(s)};view=v=>{if(v)tkKesu();v0(v)}}
 // ---- 途中でやめる（右上の×） ----  押すと止まる（対戦だけは相手がいるので止まらない）。「ここで終わる」は、そこまでの足数を記録に残して結果を出す
 let yasumi=false;
 const yameOff=()=>{yasumi=false;$('yamev').classList.remove('on')};
@@ -1302,8 +1356,9 @@ function draw(){
   // はじめの画面は、「タッチで始める」の文字が箱に重ならない高さに塔を置く（会長12/29）
   if(mode==='start'){const g=$('go').getBoundingClientRect();if(g.height)goY=(g.top-r.top+3)*W/r.width-80}
   const gy=mode==='start'?Math.min(H-200,goY):H-(H<620?120:165);
+  kaoSora(H,dk);
   // 雲。はじめの画面だけ左から右へ流れ、はしから出たら反対から入る（遊んでいる間は止まる・会長12/29）。画面の上のはしで切れて見えないように、全体が入ってから出す
-  cx.fillStyle='#fff';const ca=Math.max(0,.92-Math.max(0,skyN-6)*.1);
+  cx.fillStyle='#fff';const ca=Math.max(0,.92-Math.max(0,skyN-6)*.1)*(1-KAO.e);
   const aki=gy-415;   // はじめの画面の、題字と靴の間のあき。広い時だけ、そこにも雲を流す（会長12/29）
   for(const[x0,y,k]of mode==='start'?[...CLOUD,[170,-405,.7],...aki>45?[[20,aki*.32-88-gy,.8],[215,aki*.72-88-gy,.6]]:[]]:CLOUD){const x=mode==='start'&&!calm?(x0+70+performance.now()/1000*45)%(W+140)-70:x0,v=gy+y-cam*.6+(mode==='start'?230:0),al=Math.min(1,(v-27*k-4)/24);if(al<=0)continue;cx.globalAlpha=ca*al;cx.beginPath();for(const[a,b,c]of[[-34,4,15],[-14,-6,21],[12,-3,18],[34,5,13]]){cx.moveTo(x+a*k+c*k,v+b*k);cx.arc(x+a*k,v+b*k,c*k,0,7)}cx.rect(x-36*k,v+3*k,72*k,15*k);cx.fill()}
   cx.globalAlpha=1;
@@ -1321,7 +1376,7 @@ function draw(){
   hata();if(fuku>.03){const b=shoes[shoes.length-1];if(b){cx.globalAlpha=fuku;cx.fillStyle='#ffd21f';cx.fillRect(W/2-150*(1.6-fuku*.6),b.bounds.max.y-3,300*(1.6-fuku*.6),5);cx.globalAlpha=1}fuku*=.9**dk}
   if(held&&mode==='play'){const x=swing(),y=holdY();cx.strokeStyle='#ffffff66';cx.lineWidth=2;cx.setLineDash([5,7]);cx.beginPath();cx.moveTo(x,y+50);cx.lineTo(x,topY());cx.stroke();cx.setLineDash([]);
     const mk=calm?1:Math.min(1,(performance.now()-muki0)/200);if(held.gold)kinUra(x,y);cx.save();if(mk<1){cx.translate(x,0);cx.scale(-Math.cos(mk*Math.PI)||.01,1);cx.translate(-x,0)}pic(held.s,x,y,Math.cos(phase)*.05,held.flip,0,0,held.gold,held.k);if(held.mo)monoPic(held,x,y,Math.cos(phase)*.05,held.flip);cx.restore();if(held.gold)kinUe(x,y);   // 向きを変えた時は、くるっと回って見える
-    cx.fillStyle='#fff';cx.font='400 15px '+FONT;if(y-held.s.dh*held.k/2-cam+gy>(atoN()?146:126))fuchi(held.gold?t('金の靴（2足分）'):held.k>1?t(B?'でかい靴':'でかい靴（2足分）'):held.k<1?t('キッズサイズ'):held.s===BOX?t('靴箱'):held.s.name,Math.min(Math.max(x,70),W-70),y-held.s.dh*held.k/2-10);
+    cx.fillStyle='#fff';cx.font='400 15px '+FONT;if(y-held.s.dh*held.k/2-cam+gy>(atoN()?146:126))fuchi(held.gold?t('金の靴（2足分）'):held.k>1?t(B?'でかい靴':'でかい靴（2足分）'):held.k<1?t('キッズサイズ'):held.s===BOX?t('靴箱'):held.kao?held.s.name.replace(' Chaos Black',''):held.s.name,Math.min(Math.max(x,70),W-70),y-held.s.dh*held.k/2-10);
     if(held.wind){const v=Math.abs(held.wind),n=v>1.4||yasa()&&taifu(count)?5:v>=1?4:v>.6?3:2,d=Math.sign(held.wind);cx.strokeStyle='#fff';cx.lineWidth=3.5;cx.lineCap=cx.lineJoin='round';for(let i=0;i<n;i++){const X=W/2+d*((i-(n-1)/2)*20+Math.sin(performance.now()/160)*3),Y=y+82;cx.beginPath();cx.moveTo(X-d*6,Y-9);cx.lineTo(X+d*5,Y);cx.lineTo(X-d*6,Y+9);cx.stroke()}cx.font='400 15px '+FONT;fuchi(t(KAZE[n-1][0]),W/2,y+112)}
     MO.y=y+92-cam+gy;
     const an=held.mo?'':annai();if(an){cx.font='400 '+(count<2?24:18)+'px '+FONT;cx.lineWidth=4;fuchi(an,W/2,y+(held.wind?140:98))}}
@@ -1333,7 +1388,7 @@ function draw(){
   amE+=((mode==='play'&&taifu(count)&&(!M||M.wind)?1:0)-amE)*(1-.95**dk);
   if(amE>.02){const T0=performance.now()/(calm?2600:620),d=Math.sign(held?.wind||cur?.wind||amD);amD=d;cx.fillStyle='#0b1a2c';cx.globalAlpha=amE*.38;cx.fillRect(0,0,W,H);cx.globalAlpha=amE*.55;cx.strokeStyle='#cfe6f5';cx.lineWidth=1.6;cx.beginPath();for(let i=0;i<46;i++){const k=(i*.618+T0*(1+i%3*.25))%1,X=((i*83.7+d*k*260)%W+W)%W,Y=k*(H+60)-40;cx.moveTo(X,Y);cx.lineTo(X+d*13,Y+24)}cx.stroke();cx.globalAlpha=1}
   if(mode==='play'||mode==='over'){cx.textAlign='center';cx.font='400 72px '+FONT;cx.lineWidth=9;cx.lineJoin='round';cx.strokeStyle='#1b1b1b';pop=Math.max(0,pop-dk/10);if(pop&&!calm){const k=1+pop*.28;cx.save();cx.translate(W/2,54);cx.scale(k,k);cx.strokeText(count,0,24);cx.fillStyle='#fff';cx.fillText(count,0,24);cx.restore()}else{cx.strokeText(count,W/2,78);cx.fillStyle='#fff';cx.fillText(count,W/2,78)}
-    const nx=B||M||mode!=='play'?null:(yasa()?[[15,'大きい靴'],[20,'宇宙'],[30,'台風']]:[[5,'風'],[10,'大きい靴'],[15,'台風'],[20,'宇宙'],[30,'台風']]).find(v=>v[0]>count),ty=mode==='play'&&taifu(count);if(nx||ty){const s=ty&&!B?t('台風！ あと{0}足で抜ける',Math.ceil((count+1)/15)*15-(count%15<3?12:0)-count):ty?t('台風'):t('あと{0}足で {1}',nx[0]-count,t(nx[1]));cx.font='400 15px '+FONT;cx.lineWidth=4;cx.strokeText(s,W/2,103);cx.fillText(s,W/2,103)}const an=atoN();if(an){cx.font='400 15px '+FONT;cx.lineWidth=4;cx.fillStyle='#ffd21f';cx.strokeText(an,W/2,123);cx.fillText(an,W/2,123);cx.fillStyle='#fff'}}
+    const nx=B||M||mode!=='play'?null:(yasa()?[[15,'大きい靴'],[20,'宇宙'],[30,'台風']]:muzu()?[[3,'風'],[5,'大きい靴'],[10,'台風'],[20,'台風'],[30,'台風'],[40,'台風']]:[[5,'風'],[10,'大きい靴'],[15,'台風'],[20,'宇宙'],[30,'台風']]).find(v=>v[0]>count),ty=mode==='play'&&taifu(count);if(nx||ty){const s=ty&&!B?t('台風！ あと{0}足で抜ける',3-count%(muzu()?10:15)):ty?t('台風'):t('あと{0}足で {1}',nx[0]-count,t(nx[1]));cx.font='400 15px '+FONT;cx.lineWidth=4;cx.strokeText(s,W/2,103);cx.fillText(s,W/2,103)}const an=atoN();if(an){cx.font='400 15px '+FONT;cx.lineWidth=4;cx.fillStyle='#ffd21f';cx.strokeText(an,W/2,123);cx.fillText(an,W/2,123);cx.fillStyle='#fff'}}
   if(mode==='play'&&count+shoes.length>0||mode==='play'&&held){const c=r.width/W,mini=(o,x,y,m)=>{const s=o.s===BOX?.33:.42*o.k*m;pic(o.s,x,y,0,0,0,0,o.gold,s)};cx.textAlign='center';cx.fillStyle='#fff';cx.font='400 14px '+FONT;
     if(que[0]){fuchi(t('次'),W-34,76);mini(que[0],W-40,100,1)}
     if(!B&&(!M||M.keep)){const x=51/c,y=H-53/c;cx.globalAlpha=kept?.45:1;cx.strokeStyle='#fff';cx.lineWidth=3;cx.setLineDash(stash?[]:[6,6]);cx.beginPath();cx.arc(x,y,37/c,0,7);cx.stroke();cx.setLineDash([]);if(stash)mini(stash,x,y,1.05);else fuchi(t('取り置き'),x,y+5);cx.globalAlpha=1}}
