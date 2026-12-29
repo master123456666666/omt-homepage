@@ -134,7 +134,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 #mn.ph #mnl button{grid-template-columns:1fr;justify-items:center!important;align-content:center;text-align:center;gap:2px;min-height:112px!important;border-radius:16px;padding:8px 4px!important}#mn.ph #mnl b{font-size:min(18px,4.5vw);line-height:1.2}#mn.ph #mnl small{display:none}#mn.ph #mnl svg{width:58px!important;height:46px!important}
 #mn.ph #mnp{color:#fff;text-shadow:0 2px 0 #0005}#mn.ph #mnk_ga,#mn.ph #mnk_tu{order:-1}#mn.ph #mnl #mnk_kyou{order:1;grid-column:1/-1;min-height:92px!important}
 /* 12/30 に足した4つ。先頭に並べて NEW を付ける */
-#mn.ph #mnk_ta,#mn.ph #mnk_si,#mn.ph #mnk_mi,#mn.ph #mnk_da{order:-2}:is(#mnk_ta,#mnk_si,#mnk_mi,#mnk_da)::after{content:'NEW';position:absolute;top:-5px;left:-3px;background:#e2231a;color:#fff;font-size:14px;line-height:1;padding:5px 9px;border-radius:12px}
+#mn.ph #mnk_tt{order:-3}#mn.ph #mnk_ta,#mn.ph #mnk_si,#mn.ph #mnk_mi,#mn.ph #mnk_da{order:-2}:is(#mnk_tt,#mnk_ta,#mnk_si,#mnk_mi,#mnk_da)::after{content:'NEW';position:absolute;top:-5px;left:-3px;background:#e2231a;color:#fff;font-size:14px;line-height:1;padding:5px 9px;border-radius:12px}
 #ie{background:#17364a;overflow:hidden;justify-content:flex-end}#iei{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}#iei[hidden]{display:none}
 #iew{position:relative;padding:150px 18px 18px;display:grid;gap:8px;text-align:center;background:linear-gradient(transparent,#17364ae6 46%,#17364a)}#iew h1{font-size:min(15vw,60px);white-space:normal;color:var(--y);-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b,0 0 .22em #17364a,0 0 .22em #17364a}#ies{font-size:16px;line-height:1.45;text-shadow:0 0 6px #17364a,0 0 6px #17364a}#ieb{color:var(--y);font-size:17px}#ieb:empty{display:none}#ien{font-size:13px;opacity:.9}
 #iew button{border-radius:14px;background:#fff;color:var(--ink);min-height:54px;font-size:18px;box-shadow:0 5px 0 #0005}#iew #iego{background:var(--y);min-height:72px;font-size:32px;margin-top:4px}#iew button:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}#iew div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
@@ -757,6 +757,479 @@ const WORDS={
 'おまけ':["Bonus","额外"],
 'ナイス！ あと{0}回で、おまけの1投':["{0} more Nice! for a bonus throw","再{0}次漂亮，多甩一次"],
 '押すと、とび降りる':["Tap to jump off","点击跳下来"],
+'稚内':["Wakkanai","稚内"],
+'北風スープ屋':["North Wind Soup","北风汤铺"],
+'ほたて船団':["Scallop Fleet","扇贝船队"],
+'ほたて':["Scallops","扇贝"],
+'旭川':["Asahikawa","旭川"],
+'湯気のらーめん館':["Steamy Ramen","热气拉面馆"],
+'氷の動物ひろば':["Ice Animal Park","冰雪动物园"],
+'雪ぐつ工房':["Snow Boot Studio","雪靴工坊"],
+'しょうゆラーメン':["Soy Ramen","酱油拉面"],
+'網走':["Abashiri","网走"],
+'かに汁の小屋':["Crab Soup Hut","蟹汤小屋"],
+'流氷ながめ宿':["Drift Ice Inn","流冰旅馆"],
+'かに':["Crab","螃蟹"],
+'釧路':["Kushiro","钏路"],
+'炭火やきとと':["Charcoal Fish Grill","炭火烤鱼"],
+'つるの湿原ツアー':["Crane Marsh Tour","仙鹤湿地游"],
+'朝市の港':["Morning Market Pier","早市码头"],
+'さけ':["Salmon","鲑鱼"],
+'帯広':["Obihiro","带广"],
+'ひろびろ牧場':["Wide-Open Ranch","辽阔牧场"],
+'バターおかし店':["Butter Sweets","黄油点心店"],
+'牛乳':["Milk","牛奶"],
+'札幌':["Sapporo","札幌"],
+'時計台カフェ':["Clock Tower Cafe","钟楼咖啡"],
+'とうきび畑':["Corn Field","玉米田"],
+'雪まつり広場':["Snow Festival Plaza","雪节广场"],
+'ふかふかブーツ店':["Fluffy Boots Shop","绒绒靴店"],
+'雪だるま':["Snowman","雪人"],
+'函館':["Hakodate","函馆"],
+'いかめし横丁':["Squid Rice Alley","鱿鱼饭巷"],
+'坂の上のホテル':["Hilltop Hotel","坡上酒店"],
+'赤れんが倉庫市':["Red Brick Market","红砖仓库市集"],
+'いか':["Squid","鱿鱼"],
+'青森':["Aomori","青森"],
+'まっかなりんご園':["Red Apple Orchard","红苹果园"],
+'りんごパイ工場':["Apple Pie Factory","苹果派工厂"],
+'祭りばやし館':["Festival Music Hall","祭典音乐馆"],
+'りんご':["Apple","苹果"],
+'盛岡':["Morioka","盛冈"],
+'おかわりそば屋':["Second-Helping Soba","再来一碗荞麦"],
+'鉄びん工房':["Iron Kettle Works","铁壶工坊"],
+'鉄びん':["Iron Kettle","铁壶"],
+'秋田':["Akita","秋田"],
+'こまち田んぼ':["Golden Rice Fields","稻香水田"],
+'いろりの宿':["Hearthside Inn","围炉旅馆"],
+'お米':["Rice","大米"],
+'仙台':["Sendai","仙台"],
+'ずんだもち茶屋':["Green Bean Mochi Tea House","毛豆年糕茶屋"],
+'杜のくつ市場':["Forest Shoe Market","森之鞋市场"],
+'七夕アーケード':["Tanabata Arcade","七夕商店街"],
+'みなと水産':["Harbor Seafood","港口水产"],
+'七夕かざり':["Star Festival Streamers","七夕装饰"],
+'山形':["Yamagata","山形"],
+'さくらんぼ園':["Cherry Orchard","樱桃园"],
+'雪見の温泉宿':["Snow-View Spa Inn","赏雪温泉旅馆"],
+'さくらんぼ':["Cherries","樱桃"],
+'福島':["Fukushima","福岛"],
+'もも色果樹園':["Pink Peach Orchard","粉桃果园"],
+'赤いべこ工房':["Red Ox Toy Studio","红牛玩具工坊"],
+'湖のボート場':["Lake Boat House","湖畔游船"],
+'もも':["Peach","桃子"],
+'新潟':["Niigata","新潟"],
+'日本海おにぎり':["Seaside Rice Balls","海滨饭团"],
+'雪国スキー場':["Snow Country Ski","雪国滑雪场"],
+'せんべい工場':["Rice Cracker Factory","仙贝工厂"],
+'おにぎり':["Rice Ball","饭团"],
+'水戸':["Mito","水户"],
+'ねばねば納豆屋':["Sticky Natto Shop","黏黏纳豆屋"],
+'梅の庭園':["Plum Garden","梅花庭园"],
+'梅の花':["Plum Blossom","梅花"],
+'宇都宮':["Utsunomiya","宇都宫"],
+'パリパリぎょうざ':["Crispy Gyoza","脆脆饺子"],
+'いちごハウス':["Strawberry House","草莓温室"],
+'石のくら倉庫':["Stone Storehouse","石造仓库"],
+'ぎょうざ':["Gyoza","饺子"],
+'高崎':["Takasaki","高崎"],
+'だるま市':["Daruma Market","达摩市集"],
+'湯けむり旅館':["Hot Spring Inn","温泉旅馆"],
+'こんにゃく畑':["Konjac Field","魔芋田"],
+'だるま':["Daruma","达摩"],
+'東京':["Tokyo","东京"],
+'OLD ORDER 原宿店':["OLD ORDER Harajuku","OLD ORDER 原宿店"],
+'OLD ORDER 明治通り店':["OLD ORDER Meiji-dori","OLD ORDER 明治通店"],
+'もくもくクレープ':["Puffy Crepe","蓬松可丽饼"],
+'空中展望ビル':["Sky View Tower","空中展望大楼"],
+'おもちゃ工場':["Toy Factory","玩具工厂"],
+'スニーカー':["Sneakers","运动鞋"],
+'千葉':["Chiba","千叶"],
+'落花生ばたけ':["Peanut Field","花生田"],
+'なみうち遊園地':["Wavefront Park","海浪游乐园"],
+'菜の花カフェ':["Canola Cafe","油菜花咖啡"],
+'落花生':["Peanuts","花生"],
+'横浜':["Yokohama","横滨"],
+'ほかほか肉まん店':["Hot Bun Shop","热腾腾肉包店"],
+'港の観覧車':["Harbor Ferris Wheel","港口摩天轮"],
+'マドロスくつ店':["Sailor Shoes","水手鞋店"],
+'汽笛ホテル':["Steam Whistle Hotel","汽笛酒店"],
+'肉まん':["Meat Bun","肉包"],
+'長野':["Nagano","长野"],
+'高原そば処':["Highland Soba","高原荞麦馆"],
+'白い高原スキー場':["White Peak Ski","白色高原滑雪场"],
+'時計の工場':["Watch Factory","钟表工厂"],
+'そば':["Soba","荞麦面"],
+'甲府':["Kofu","甲府"],
+'ぶどう棚の丘':["Grape Hill","葡萄架山丘"],
+'水晶みがき工房':["Crystal Studio","水晶工坊"],
+'ほうとう鍋屋':["Noodle Hotpot","宽面锅屋"],
+'ぶどう':["Grapes","葡萄"],
+'静岡':["Shizuoka","静冈"],
+'みどり茶畑':["Green Tea Field","绿茶园"],
+'プラもけい工場':["Model Kit Factory","模型工厂"],
+'富士見テラス宿':["Mountain View Inn","观山露台旅馆"],
+'お茶':["Green Tea","绿茶"],
+'浜松':["Hamamatsu","滨松"],
+'うなぎの蒲焼亭':["Grilled Eel House","蒲烧鳗鱼亭"],
+'ピアノ工場':["Piano Factory","钢琴工厂"],
+'うなぎ':["Eel","鳗鱼"],
+'名古屋':["Nagoya","名古屋"],
+'OLD ORDER 名古屋店':["OLD ORDER Nagoya","OLD ORDER 名古屋店"],
+'こってりみそ食堂':["Rich Miso Diner","浓味噌食堂"],
+'くるま部品工場':["Car Parts Factory","汽车零件工厂"],
+'金ぴか城ひろば':["Golden Castle Plaza","金光城堡广场"],
+'エビフライ':["Fried Shrimp","炸虾"],
+'高山':["Takayama","高山"],
+'古い町なみ団子':["Old Town Dumplings","古街团子"],
+'合わせ屋根の宿':["Steep Roof Inn","尖顶民宿"],
+'わらぶきの家':["Thatched House","茅草屋"],
+'富山':["Toyama","富山"],
+'チューリップ畑':["Tulip Field","郁金香花田"],
+'ガラス細工館':["Glass Art House","玻璃工艺馆"],
+'チューリップ':["Tulips","郁金香"],
+'金沢':["Kanazawa","金泽"],
+'金ぱくアイス店':["Gold Leaf Ice Cream","金箔冰淇淋店"],
+'和紙と器の店':["Paper & Pottery","和纸器皿店"],
+'庭のきれいな宿':["Garden Inn","庭园旅馆"],
+'金のアイス':["Golden Ice Cream","金箔冰淇淋"],
+'福井':["Fukui","福井"],
+'恐竜ほりほり園':["Dino Dig Park","恐龙挖掘园"],
+'めがね工場':["Glasses Factory","眼镜工厂"],
+'恐竜の化石':["Dinosaur Fossil","恐龙化石"],
+'京都':["Kyoto","京都"],
+'まっちゃ甘味処':["Matcha Sweets","抹茶甜品店"],
+'ぞうり職人の店':["Sandal Craftsman","草履匠人铺"],
+'石だたみの宿':["Stone Lane Inn","石板路旅馆"],
+'おうぎ工房':["Fan Workshop","折扇工坊"],
+'おうぎ':["Folding Fan","折扇"],
+'大阪':["Osaka","大阪"],
+'OLD ORDER 大阪店':["OLD ORDER Osaka","OLD ORDER 大阪店"],
+'まんまるたこ焼き':["Perfect Takoyaki","圆圆章鱼烧"],
+'お笑い劇場':["Comedy Theater","搞笑剧场"],
+'ネオン看板工場':["Neon Sign Factory","霓虹招牌工厂"],
+'たこ焼き':["Takoyaki","章鱼烧"],
+'神戸':["Kobe","神户"],
+'港のパン屋':["Harbor Bakery","港口面包店"],
+'くつの町工場':["Shoe Workshop","制鞋小厂"],
+'夜景の丘ホテル':["Night View Hotel","夜景山丘酒店"],
+'パン':["Bread","面包"],
+'奈良':["Nara","奈良"],
+'しかせんべい屋':["Deer Cracker Stand","鹿仙贝铺"],
+'墨と筆の店':["Ink & Brush Shop","笔墨店"],
+'しか':["Deer","小鹿"],
+'和歌山':["Wakayama","和歌山"],
+'みかん山':["Mandarin Hill","橘子山"],
+'パンダ色まんじゅう':["Black & White Buns","黑白馒头"],
+'海のどうくつ湯':["Sea Cave Bath","海蚀洞温泉"],
+'みかん':["Mandarin","橘子"],
+'伊勢':["Ise","伊势"],
+'真珠のいかだ':["Pearl Rafts","珍珠筏"],
+'おかげ横の茶屋':["Pilgrim Tea House","参道茶屋"],
+'真珠':["Pearl","珍珠"],
+'鳥取':["Tottori","鸟取"],
+'なしの木園':["Pear Orchard","梨园"],
+'砂山らくだ乗り':["Sand Dune Camels","沙丘骑骆驼"],
+'なし':["Pear","梨"],
+'松江':["Matsue","松江"],
+'しじみ汁の店':["Clam Soup Shop","蚬汤店"],
+'湖の夕日宿':["Lake Sunset Inn","湖畔夕阳旅馆"],
+'おだんご':["Dumplings","团子"],
+'岡山':["Okayama","冈山"],
+'きびだんご本舗':["Millet Dumpling House","黍团子本铺"],
+'ジーンズ工場':["Jeans Factory","牛仔裤工厂"],
+'白ももハウス':["White Peach House","白桃温室"],
+'きびだんご':["Millet Dumplings","黍团子"],
+'広島':["Hiroshima","广岛"],
+'鉄板お好み村':["Teppan Village","铁板煎饼村"],
+'かきの養殖場':["Oyster Farm","牡蛎养殖场"],
+'もみじの島の宿':["Maple Island Inn","枫叶岛旅馆"],
+'しゃもじ工房':["Rice Paddle Studio","饭勺工坊"],
+'お好み焼き':["Okonomiyaki","什锦煎饼"],
+'下関':["Shimonoseki","下关"],
+'海峡の魚市場':["Strait Fish Market","海峡鱼市"],
+'ふくふく食堂':["Lucky Puffer Diner","福福食堂"],
+'ふぐ':["Pufferfish","河豚"],
+'高松':["Takamatsu","高松"],
+'こしつよ製麺所':["Chewy Noodle Works","劲道制面所"],
+'オリーブの丘':["Olive Hill","橄榄山丘"],
+'瀬戸内うちわ店':["Inland Sea Fans","濑户内团扇店"],
+'うどん':["Udon","乌冬面"],
+'徳島':["Tokushima","德岛"],
+'踊りのれん街':["Dancers Street","舞蹈商店街"],
+'すだち畑':["Sudachi Field","酸橘园"],
+'すだち':["Sudachi Citrus","酸橘"],
+'松山':["Matsuyama","松山"],
+'三階だての湯':["Three-Storey Bath","三层温泉"],
+'みかんジュース工場':["Mandarin Juice Plant","橘子汁工厂"],
+'温泉':["Hot Spring","温泉"],
+'高知':["Kochi","高知"],
+'わら焼きかつお':["Straw-Seared Bonito","稻草烤鲣鱼"],
+'くじら見物船':["Whale Watching","观鲸船"],
+'かつお':["Bonito","鲣鱼"],
+'福岡':["Fukuoka","福冈"],
+'屋台ならび':["Food Stall Row","小吃摊街"],
+'どんたくシューズ':["Festival Shoes","庆典鞋店"],
+'海べのドーム':["Seaside Dome","海滨巨蛋"],
+'いちご農園':["Strawberry Farm","草莓农园"],
+'とんこつラーメン':["Pork Bone Ramen","豚骨拉面"],
+'長崎':["Nagasaki","长崎"],
+'ふわふわカステラ':["Fluffy Castella","松软蛋糕"],
+'船づくり工場':["Shipyard","造船厂"],
+'花の町テーマ園':["Flower Town Park","花城乐园"],
+'カステラ':["Castella Cake","长崎蛋糕"],
+'熊本':["Kumamoto","熊本"],
+'すいかばたけ':["Watermelon Field","西瓜田"],
+'石がき城公園':["Stone Wall Castle Park","石墙城堡公园"],
+'火の国らーめん':["Fire Country Ramen","火之国拉面"],
+'すいか':["Watermelon","西瓜"],
+'大分':["Oita","大分"],
+'湯めぐり旅館街':["Spa Inn Street","温泉旅馆街"],
+'しいたけの森':["Shiitake Forest","香菇森林"],
+'温泉たまご':["Hot Spring Egg","温泉蛋"],
+'宮崎':["Miyazaki","宫崎"],
+'マンゴー温室':["Mango Greenhouse","芒果温室"],
+'南国ビーチ宿':["Tropical Beach Inn","南国海滩旅馆"],
+'マンゴー':["Mango","芒果"],
+'鹿児島':["Kagoshima","鹿儿岛"],
+'ほくほく芋畑':["Sweet Potato Field","香甜红薯田"],
+'火山ながめ湯':["Volcano View Bath","火山观景温泉"],
+'黒い豚まん店':["Black Pork Buns","黑猪肉包店"],
+'さつまいも':["Sweet Potato","红薯"],
+'那覇':["Naha","那霸"],
+'パイナップル園':["Pineapple Park","菠萝园"],
+'青い海ホテル':["Blue Sea Hotel","碧海酒店"],
+'島ぞうり屋':["Island Sandals","海岛拖鞋店"],
+'海の生き物館':["Sea Life House","海洋生物馆"],
+'パイナップル':["Pineapple","菠萝"],
+'石垣':["Ishigaki","石垣"],
+'島そば食堂':["Island Noodles","海岛面馆"],
+'さんご礁ツアー':["Coral Reef Tour","珊瑚礁之旅"],
+'さんご':["Coral","珊瑚"],
+'三段ダッシュ':["Triple Dash","三段冲刺"],
+'サイコロを3つ振る':["Roll 3 dice","掷3个骰子"],
+'四つ足ダッシュ':["Quad Dash","四足冲刺"],
+'サイコロを4つ振る':["Roll 4 dice","掷4个骰子"],
+'流れ星スニーカー':["Comet Sneakers","流星运动鞋"],
+'サイコロを5つ振る':["Roll 5 dice","掷5个骰子"],
+'ぴったり歩数計':["Exact Step Meter","精准计步器"],
+'6マスまで、好きな所に止まれる':["Stop anywhere within 6 spaces","6格以内，想停哪就停哪"],
+'となり町の足音':["Next Town Hop","邻镇脚步声"],
+'いちばん近い町へひとっとび':["Hop to the nearest town","飞到最近的城镇"],
+'風船シューズ':["Balloon Shoes","气球鞋"],
+'目的地の近くへ飛ぶ':["Float close to the goal","飞到目的地附近"],
+'原宿ゆき直行便':["Harajuku Direct","原宿直达车"],
+'東京へ一気に行く':["Go straight to Tokyo","一口气到东京"],
+'入れかわりマット':["Swap Mat","交换垫"],
+'選んだ人と場所を入れかえる':["Trade places with a rival","和选中的人交换位置"],
+'集合のふえ':["Gather Whistle","集合哨"],
+'みんなを自分の所に呼ぶ':["Call everyone to your spot","把大家叫到自己这里"],
+'行き先くじ':["Goal Lottery","目的地抽签"],
+'目的地を決めなおす':["Draw a new goal","重新决定目的地"],
+'おとりよせ帳':["Order Book","订购册"],
+'目的地のお店を、今すぐ買える':["Buy shops at the goal right now","现在就能买目的地的店"],
+'どろ水たまり':["Mud Puddle","泥水坑"],
+'選んだ人は2回、サイコロ1つ':["A rival rolls 1 die for 2 turns","选中的人2次只掷1个骰子"],
+'かた結び':["Tight Knot","死结"],
+'選んだ人は1回休み':["A rival skips 1 turn","选中的人休息1次"],
+'ちゃっかり手ぶくろ':["Sneaky Glove","顺手手套"],
+'選んだ人のカードを1枚もらう':["Take 1 card from a rival","拿走选中的人1张卡"],
+'くつみがき代':["Shoeshine Fee","擦鞋费"],
+'選んだ人から持ち金の1割をもらう':["Get 10% of a rival's cash","拿走选中的人一成现金"],
+'うしろ歩きの靴':["Backward Shoes","倒走鞋"],
+'選んだ人を、目的地から遠ざける':["Send a rival away from the goal","让选中的人远离目的地"],
+'紙ふぶき':["Paper Storm","纸片风暴"],
+'ほかの3人のカードが1枚ずつ飛ぶ':["Each rival loses 1 card","其他3人各飞走1张卡"],
+'長ぐつバリア':["Boot Barrier","长靴护盾"],
+'持っているだけで、いじわるを1回防ぐ':["Just hold it to block 1 attack","带着就能挡1次捣乱"],
+'お日さまのかさ':["Sunny Umbrella","太阳伞"],
+'3か月、出費マスがただになる':["No repair costs for 3 months","3个月内支出格免费"],
+'ほどきピン':["Untangle Pin","解结针"],
+'もつれっこを、ほかの人に飛ばす':["Fling Tangly to someone else","把小缠缠弹给别人"],
+'バトンくつ下':["Baton Sock","接力袜"],
+'もつれっこを、選んだ人に渡す':["Hand Tangly to a rival you pick","把小缠缠交给选中的人"],
+'半額シール':["Half-Price Sticker","半价贴纸"],
+'今回の買い物が半額':["Shop at half price this turn","这次购物半价"],
+'まとめ買いかご':["Bulk Basket","批发篮"],
+'3か月、買い物が2割引き':["20% off for 3 months","3个月购物八折"],
+'のれん分け':["Branch Out","开分店"],
+'自分のお店を1つ、ただで大きくする':["Upgrade 1 of your shops for free","免费扩大自己的1家店"],
+'大入り袋':["Lucky Bag","大红包"],
+'800万から2400万もらえる':["Get 8M to 24M","获得800万到2400万"],
+'ぴかぴか看板':["Shiny Sign","闪亮招牌"],
+'いちばんのお店の町が、次の決算で1.5倍':["Your best town earns x1.5 next report","最好的城镇下次结算1.5倍"],
+'貯金くつ下':["Savings Sock","存钱袜"],
+'持ち金が1割ふえる':["Your cash grows by 10%","现金增加一成"],
+'名物つめ合わせ':["Specialty Box","特产礼盒"],
+'めずらしい名物で荷台がいっぱい':["Fill your wagon with rare goods","车斗装满稀有特产"],
+'なかよし握手':["Friendly Handshake","友好握手"],
+'みんなに300万、自分は1200万':["3M for all, 12M for you","大家300万，自己1200万"],
+'てるてる靴':["Sunshine Shoes","晴天鞋"],
+'天気の足止めが消えて、サイコロ3つ':["Ignore bad weather and roll 3 dice","无视坏天气，掷3个骰子"],
+'靴':["Shoes","鞋"],
+'食べ物':["Food","美食"],
+'工場':["Factory","工厂"],
+'宿':["Inn","旅馆"],
+'畑と海':["Farm & Sea","田与海"],
+'遊び場':["Fun","游乐"],
+'お花見まつり':["Blossom Festival","赏花节"],
+'食べ物のお店に行列！ 決算が1.4倍':["Food shops are packed! Profit x1.4","美食店排长队！结算1.4倍"],
+'新しい靴の季節':["New Shoe Season","新鞋季节"],
+'靴のお店が大いそがし！ 決算が1.5倍':["Shoe shops are busy! Profit x1.5","鞋店忙翻天！结算1.5倍"],
+'雨ふり月':["Rainy Month","雨月"],
+'今月はみんなに、お日さまのかさ':["Sunny Umbrellas for all this month","本月人人有太阳伞"],
+'夏まつり':["Summer Festival","夏日祭"],
+'遊び場がにぎわう！ 決算が1.4倍':["Fun spots are full! Profit x1.4","游乐场很热闹！结算1.4倍"],
+'大風の足止め':["Strong Winds","大风受阻"],
+'西の人は今月、サイコロ1つ':["West side: 1 die this month","西边的人本月只掷1个骰子"],
+'大豊作':["Big Harvest","大丰收"],
+'畑と海のお店が、決算で1.6倍':["Farm & Sea profit x1.6","田与海的店结算1.6倍"],
+'もみじ旅行':["Autumn Trips","红叶之旅"],
+'宿が満室！ 決算が1.5倍':["Inns are full! Profit x1.5","旅馆客满！结算1.5倍"],
+'北の人は今月、サイコロ1つ':["North side: 1 die this month","北边的人本月只掷1个骰子"],
+'お年玉':["New Year Gift","压岁钱"],
+'みんなに500万':["5M for everyone","每人500万"],
+'チョコの日':["Chocolate Day","巧克力日"],
+'みんなにカードを1枚':["1 card for everyone","每人1张卡"],
+'大そうじ':["Big Clean-Up","大扫除"],
+'カードが多い人ほど、ごほうび':["More cards, bigger reward","卡越多奖励越多"],
+'みんなで遠足':["Group Picnic","一起远足"],
+'町に止まっている人に600万':["6M if you are in a town","停在城镇的人得600万"],
+'ものづくり大会':["Makers' Fair","制造大会"],
+'工場が大かつやく！ 決算が1.4倍':["Factories shine! Profit x1.4","工厂大显身手！结算1.4倍"],
+'流れ星の夜':["Starry Night","流星之夜"],
+'いちばん後ろの人に、いいカード':["A great card for last place","最后一名得到好卡"],
+'テレビに出た町':["Town on TV","上电视的城镇"],
+'{0}のお店は、決算が1.5倍':["{0} shops: profit x1.5","{0}的店结算1.5倍"],
+'線路のおそうじ':["Track Clean-Up","铁轨清扫"],
+'お店を持つ人は、1つにつき60万':["Owners pay 0.6M per shop","每家店付60万"],
+'くつ下くじ':["Sock Raffle","袜子抽奖"],
+'{0}に、{1}の当たり！':["{0} wins {1}!","{0}中了{1}！"],
+'靴ひもが かた結び！':["Laces in a knot!","鞋带打了死结！"],
+'今回はお休み':["Skip this turn","这次休息"],
+'荷物のお手伝い':["Parcel work","帮忙送货"],
+'お日さまのかさ！':["Sunny Umbrella!","太阳伞！"],
+'出費なしですんだ':["No cost this time","没有花钱"],
+'線路のなおし代':["Track repair","铁轨修理费"],
+'お客さんが来た':["A customer came","来客人了"],
+'長ぐつバリア！':["Boot Barrier!","长靴护盾！"],
+'{0}のいじわるを防いだ':["Blocked {0}'s trick","挡住了{0}的捣乱"],
+'どろどろの道！':["Muddy road!","泥泞的路！"],
+'2回、サイコロ1つ':["1 die for 2 turns","2次只掷1个骰子"],
+'次はお休み':["Skips the next turn","下次休息"],
+'カードをもらった！':["Got a card!","得到卡片！"],
+'カードがなかった':["No cards to take","没有卡片"],
+'靴がピカピカ！':["Sparkling shoes!","鞋子闪闪亮！"],
+'くつみがき代 {0}':["Shoeshine fee {0}","擦鞋费 {0}"],
+'カードが舞った！':["Cards everywhere!","卡片飞舞！"],
+'みんな1枚ずつ なくした':["Each rival lost 1","每人丢了1张"],
+'もつれっこは、いなかった':["Tangly isn't with you","小缠缠不在你这里"],
+'半額シール！':["Half price!","半价贴纸！"],
+'まとめ買いかご！':["Bulk Basket!","批发篮！"],
+'お店が大きくなった！':["Your shop grew!","店变大了！"],
+'大きくできるお店がない':["No shop to upgrade","没有能扩大的店"],
+'カードは戻った':["The card came back","卡片退回了"],
+'ぴかぴか看板！':["Shiny Sign!","闪亮招牌！"],
+'お店がまだない':["No shops yet","还没有店"],
+'荷台がいっぱい！':["Wagon is full!","车斗装满了！"],
+'虹のひもで、お宝を釣った！':["Rainbow lace found treasure!","用彩虹带钓到宝物！"],
+'虹のひもで、カードを釣った！':["Rainbow lace found a card!","用彩虹带钓到卡片！"],
+'お店をぐるぐる巻き！ 手ばなした':["Shop tied up and sold!","店被缠住，卖掉了！"],
+'カードをぐるぐる巻き！':["Cards tied up!","卡片被缠住！"],
+'{0}枚なくした':["Lost {0}","丢了{0}张"],
+'ひもで引っぱられた！':["Pulled away by the lace!","被鞋带拉走了！"],
+'{0}まで飛ばされる':["Flung to {0}","被甩到{0}"],
+'お金をぐるぐる巻き！':["Cash tied up!","钱被缠住！"],
+'カードをひもで引っぱった！':["Lace pulled a card away!","用鞋带拉走了卡片！"],
+'{0}をなくした':["Lost {0}","丢了{0}"],
+'荷台の名物を食べちゃった！':["Ate your cargo!","吃掉了车上的特产！"],
+'車輪にひもがからまった！':["Lace in the wheels!","鞋带缠住了车轮！"],
+'次はサイコロ1つ':["1 die next turn","下次只掷1个骰子"],
+'かってに買い物してきた！':["Went shopping for you!","擅自去买了东西！"],
+'お金をひもで引っぱった！':["Lace pulled cash away!","用鞋带拉走了钱！"],
+'お金が足りない！':["Out of cash!","钱不够了！"],
+'お店を{0}つ手ばなした':["Sold {0} shop(s)","卖掉了{0}家店"],
+'がんばって取り返そう':["Let's earn it back","努力赚回来吧"],
+'到着王':["Top Arriver","到达王"],
+'町まるごと王':["Top Town Owner","整镇王"],
+'あと{0}':["{0} left","还有{0}"],
+'おまかせ中。さわると戻る':["Auto play. Tap to return","托管中，点击返回"],
+'サイコロ':["Roll","骰子"],
+'全体図':["Map","全图"],
+'車輪が重い。サイコロ1つ':["Heavy wheels: 1 die","车轮很重，只有1个骰子"],
+'天気が悪い。サイコロ1つ':["Bad weather: 1 die","天气不好，只有1个骰子"],
+'目的地まで あと{0}マス':["{0} spaces to the goal","离目的地还有{0}格"],
+'えらび直す':["Undo","重选"],
+'出発！':["Go!","出发！"],
+'光る所を押してね':["Tap a glowing spot","点发光的地方"],
+'おすすめへ':["Best pick","去推荐处"],
+'はやさ':["Speed","速度"],
+'自分の番まで飛ばす':["Skip to my turn","跳到我的回合"],
+'{0}月':["Month {0}","{0}月"],
+'目的地':["Goal","目的地"],
+'{0}年目':["Year {0}","第{0}年"],
+'持ち金':["Cash","现金"],
+'町まるごと！ 決算2倍':["All yours! x2","整镇！结算2倍"],
+'ぜんぶ買うと 決算2倍':["Own all for x2","全买下结算2倍"],
+'もうけ {0}%':["Profit {0}%","收益 {0}%"],
+'最大':["Max","最大"],
+'大きくする':["Upgrade","扩大"],
+'お店を買うと、3月にもうけが入る':["Shops pay you every March","买了店，3月有收益"],
+'カード':["Cards","卡片"],
+'カードをえらぼう':["Pick a card","选一张卡"],
+'とじる':["Close","关闭"],
+'使う':["Use","使用"],
+'売る':["Sell","卖"],
+'カードがない':["No cards","没有卡片"],
+'だれに使う？':["Use it on whom?","对谁使用？"],
+'目的地まで {0}':["{0} to goal","离目的地{0}"],
+'しっかり者':["Careful","稳重派"],
+'いたずら好き':["Prankster","爱捣乱"],
+'一発ねらい':["Big dreamer","赌一把派"],
+'のりかえ広場':["Transfer Plaza","换乘广场"],
+'{0}で、好きな広場へ行ける':["Go to any plaza for {0}","花{0}去任意广场"],
+'乗らない':["Stay here","不乘坐"],
+'押した所へ、地図が動く':["Tap to move the map","点哪里，地图去哪里"],
+'月の終わりに決算！':["Report at month end!","月底结算！"],
+'決算まで あと{0}か月':["{0} months to the report","离结算还有{0}个月"],
+'いっぱいなので売った':["Full, so it was sold","满了，已卖掉"],
+'{0}が使った':["{0} used it","{0}使用了"],
+'小さい もつれっこに戻った':["Tangly is small again","变回小缠缠了"],
+'大もつれに変身！':["It became Big Tangle!","变成大缠缠！"],
+'ほどけて 虹色に変身！':["It became Rainbow Lace!","解开后变成彩虹色！"],
+'ほっと ひと安心':["What a relief","松了一口气"],
+'3か月、いたずらが大きくなる':["Bigger pranks for 3 months","3个月内捣乱更厉害"],
+'3か月、いい事をしてくれる':["Nice things for 3 months","3个月内会做好事"],
+'もつれっこが {0}についた！':["Tangly sticks to {0}!","小缠缠跟上了{0}！"],
+'通りすがりに ほかの人へ移せる':["Pass by a rival to hand it over","路过别人就能转给他"],
+'{0} 町まるごと！':["All of {0}!","买下整个{0}！"],
+'決算のもうけが2倍':["Report profit doubled","结算收益2倍"],
+'名物を積んだ！':["Loaded goods!","装上特产！"],
+'大きくした！':["Upgraded!","扩大了！"],
+'買った！':["Bought!","买了！"],
+'もつれっこが {0}へ移った！':["Tangly moved to {0}!","小缠缠转到{0}了！"],
+'次の目的地は…':["The next goal is...","下一个目的地是…"],
+'ここから {0}マス':["{0} spaces from you","离这里{0}格"],
+'がんばり賞':["Special Awards","努力奖"],
+'{0}回 到着':["{0} arrivals","到达{0}次"],
+'{0}つの町':["{0} town(s)","{0}个城镇"],
+'{0}に到着！':["Arrived: {0}!","到达{0}！"],
+'{0}へ お礼金':["Reward for {0}","给{0}的谢礼"],
+'名物の分 +{0}':["Goods +{0}","特产 +{0}"],
+'みんなの総資産':["Total Assets","大家的总资产"],
+'{0}年目の決算':["Year {0} Report","第{0}年结算"],
+'{0}の優勝！':["{0} wins!","{0}获胜！"],
+'あなたは{0}位':["You are No. {0}","你是第{0}名"],
+'くつ鉄道':["Shoe Railway","鞋子铁路"],
+'名物を積んで、日本を回ろう':["Haul local goods across Japan","装上特产，环游日本"],
+'だれで走る？':["Pick your driver","选谁来开？"],
+'新しく始める（続きは消える）':["New game (erases your save)","重新开始（存档会消失）"],
+'{0}年':["{0} yr","{0}年"],
+'約6分。ランキングにのる':["About 6 min. Ranked","约6分钟，计入排行"],
+'じっくり 約55分':["About 55 min","慢慢玩 约50分钟"],
+'約20分':["About 20 min","约15分钟"],
+'途中でやめても、続きから遊べる':["Quit anytime and continue later","中途退出也能继续"],
+'サイコロで日本一周。名物を届けて、お店を買おう':["Roll around Japan, haul goods, buy shops","掷骰子环游日本，送特产、买店铺"],
 '広告　見るとミニゲーム{0}回':["Ad: watch for {0} more games","广告 看完可玩{0}次小游戏"],
 '何回でも遊べる':["Play as much as you like","可以无限次玩"],
 '今日はあと{0}回 遊べる':["{0} plays left today","今天还能玩{0}次"],
@@ -860,7 +1333,7 @@ const WORDS={
 'トマト':["Tomato","番茄"],'レモン':["Lemon","柠檬"],'ソーダ':["Soda","苏打"],'メロン':["Melon","蜜瓜"],'ブドウ':["Grape","葡萄"],'あなた':["You","你"],
 'サイコロを振る':["Roll the dice","掷骰子"],'{0}回戦':["Round {0}","第{0}回合"],'{0}の番':["{0}'s turn","轮到{0}"],'2マス進む！':["Forward 2!","前进2格！"],'2マス戻る…':["Back 2…","后退2格…"],'入れかわり！':["Swap places!","交换位置！"],
 '次のゲームは…':["Next game…","下一个游戏…"],'ゲームを始める':["Start game","开始游戏"],'45秒で、点の高い順に進む':["45 seconds. Top scores move ahead","45秒内按得分前进"],'ゲームの結果':["Game results","游戏结果"],'+{0}マス':["+{0}","+{0}格"],'道に戻る':["Back to the board","回到路上"],'結果を見る':["See results","查看结果"],
-'{0}の勝ち！':["{0} wins!","{0}获胜！"],'あなたの優勝！':["You win the party!","你是冠军！"],'もう一回遊ぶ':["Play again","再玩一次"],'おわる':["Finish","结束"],'あと{0}秒':["{0}s left","还剩{0}秒"],
+'{0}の勝ち！':["{0} wins!","{0}获胜！"],'あなたの優勝！':["You win!","你是冠军！"],'もう一回遊ぶ':["Play again","再玩一次"],'おわる':["Finish","结束"],'あと{0}秒':["{0}s left","还剩{0}秒"],
 '4人で勝負':["4-player match","4人对战"],'サイコロとミニゲームで、明治通り店を目指す':["Dice and mini games. Race to the Meiji-dori store","掷骰子玩小游戏，冲向明治通店"],'1人で遊ぶ':["Play solo","单人游戏"],'← くつタワー':["← Shoe Tower","← 叠鞋塔"],'ミニゲームもここ':["Mini games here","小游戏也在这里"],
 'ほかのゲーム':["More games","其他游戏"],
 'いまのランキング':["Ranking now","现在的排名"],
@@ -3811,6 +4284,577 @@ function toYubi(c,x,y,u,a=1){c.save();c.globalAlpha=a;if(u){c.strokeStyle='#fff'
 // 上の列：ナイスの数とゲージ
 function toHud2(c){const n=Math.min(TOX,TO.na);if(TO.n<4){c.fillStyle='#17364ab8';c.beginPath();c.roundRect(8,46,96,18,9);c.fill();for(let i=0;i<TOX;i++){c.fillStyle=i<n?'#ffe14a':'#ffffff44';m2Maru(c,20+i*14.400,55,4.600)}}
   const g=TO.ge>=1,u=g&&!calm?.75+Math.sin(MG.T*12)*.25:1;c.fillStyle='#17364ab8';c.beginPath();c.roundRect(MGW-116,46,108,18,9);c.fill();c.fillStyle=g?'#ff5a9d':'#5bc0ea';if(TO.ge>.04){c.globalAlpha=u;c.beginPath();c.roundRect(MGW-112,50,100*TO.ge,10,5);c.fill();c.globalAlpha=1}c.fillStyle='#fff';c.textAlign='center';c.font='12px '+FONT;c.fillText(t(g?'大技！ 押そう':'大技'),MGW-62,59.500,98)}
+// ---- くつ鉄道（1/3）町と店と線路の表 ----  道具/鉄道の表.py が作る。直す時は、そちらを直す
+// 町=[名,横,縦,名物の絵,名物,[[店,種類,値段(万),利回り%]…]]。種類 k=靴 s=食べ物 f=工場 y=宿 n=畑や海 a=遊び場
+const RWM=[['稚内',1607,74,'kai','ほたて',[['北風スープ屋','s',300,60],['ほたて船団','n',1600,22]]],
+['旭川',1680,281,'don','しょうゆラーメン',[['湯気のらーめん館','s',400,55],['氷の動物ひろば','a',2800,16],['雪ぐつ工房','k',1200,28]]],
+['網走',1882,261,'kani','かに',[['かに汁の小屋','s',400,50],['流氷ながめ宿','y',2200,18]]],
+['釧路',1898,382,'sake','さけ',[['炭火やきとと','s',300,60],['つるの湿原ツアー','a',1500,22],['朝市の港','n',3200,15]]],
+['帯広',1764,409,'gyunyu','牛乳',[['ひろびろ牧場','n',1800,24],['バターおかし店','s',500,45]]],
+['札幌',1557,382,'yuki','雪だるま',[['時計台カフェ','s',800,35],['とうきび畑','n',1500,26],['雪まつり広場','a',6000,13],['ふかふかブーツ店','k',3000,18]]],
+['函館',1495,543,'ika','いか',[['いかめし横丁','s',500,48],['坂の上のホテル','y',4200,14],['赤れんが倉庫市','a',2400,18]]],
+['青森',1495,683,'ringo','りんご',[['まっかなりんご園','n',1200,30],['りんごパイ工場','f',2600,18],['祭りばやし館','a',3800,14]]],
+['盛岡',1546,831,'yakan','鉄びん',[['おかわりそば屋','s',300,65],['鉄びん工房','f',1900,22]]],
+['秋田',1422,831,'kome','お米',[['こまち田んぼ','n',1000,34],['いろりの宿','y',2400,17]]],
+['仙台',1518,1018,'tana','七夕かざり',[['ずんだもち茶屋','s',500,48],['杜のくつ市場','k',2800,19],['七夕アーケード','a',5200,13],['みなと水産','n',3000,17]]],
+['山形',1434,1025,'cherry','さくらんぼ',[['さくらんぼ園','n',1100,32],['雪見の温泉宿','y',3000,16]]],
+['福島',1462,1099,'momo','もも',[['もも色果樹園','n',1000,33],['赤いべこ工房','f',1600,22],['湖のボート場','a',2400,17]]],
+['新潟',1305,1079,'onigiri','おにぎり',[['日本海おにぎり','s',400,55],['雪国スキー場','a',4800,14],['せんべい工場','f',2200,20]]],
+['水戸',1467,1273,'ume','梅の花',[['ねばねば納豆屋','s',300,60],['梅の庭園','a',1800,20]]],
+['宇都宮',1394,1246,'gyoza','ぎょうざ',[['パリパリぎょうざ','s',400,58],['いちごハウス','n',1300,28],['石のくら倉庫','f',2600,17]]],
+['高崎',1294,1280,'daruma','だるま',[['だるま市','f',900,34],['湯けむり旅館','y',3600,15],['こんにゃく畑','n',700,38]]],
+['東京',1369,1360,'kutsu','スニーカー',[['OLD ORDER 原宿店','k',6000,20],['OLD ORDER 明治通り店','k',8000,18],['もくもくクレープ','s',1000,35],['空中展望ビル','a',20000,10],['おもちゃ工場','f',9000,13]]],
+['千葉',1456,1387,'mame','落花生',[['落花生ばたけ','n',600,42],['なみうち遊園地','a',7000,13],['菜の花カフェ','s',500,45]]],
+['横浜',1338,1423,'man','肉まん',[['ほかほか肉まん店','s',600,46],['港の観覧車','a',6500,13],['マドロスくつ店','k',3200,18],['汽笛ホテル','y',9000,11]]],
+['長野',1210,1240,'soba','そば',[['高原そば処','s',400,55],['白い高原スキー場','a',5000,14],['時計の工場','f',3400,16]]],
+['甲府',1254,1364,'budo','ぶどう',[['ぶどう棚の丘','n',1300,30],['水晶みがき工房','f',2000,20],['ほうとう鍋屋','s',500,46]]],
+['静岡',1232,1463,'cha','お茶',[['みどり茶畑','n',1200,31],['プラもけい工場','f',4200,16],['富士見テラス宿','y',3800,15]]],
+['浜松',1148,1494,'unagi','うなぎ',[['うなぎの蒲焼亭','s',900,38],['ピアノ工場','f',4600,15]]],
+['名古屋',1064,1434,'ebi','エビフライ',[['OLD ORDER 名古屋店','k',5000,20],['こってりみそ食堂','s',800,40],['くるま部品工場','f',12000,12],['金ぴか城ひろば','a',7000,12]]],
+['高山',1109,1311,'ie','わらぶきの家',[['古い町なみ団子','s',300,62],['合わせ屋根の宿','y',2100,19]]],
+['富山',1114,1226,'tulip','チューリップ',[['チューリップ畑','n',900,33],['ガラス細工館','f',2500,17]]],
+['金沢',1025,1246,'ice','金のアイス',[['金ぱくアイス店','s',700,42],['和紙と器の店','f',1800,21],['庭のきれいな宿','y',5200,13]]],
+['福井',991,1327,'kyoryu','恐竜の化石',[['恐竜ほりほり園','a',3200,17],['めがね工場','f',2200,20]]],
+['京都',935,1447,'sensu','おうぎ',[['まっちゃ甘味処','s',900,38],['ぞうり職人の店','k',2600,20],['石だたみの宿','y',8000,12],['おうぎ工房','f',2000,20]]],
+['大阪',905,1503,'tako','たこ焼き',[['OLD ORDER 大阪店','k',5500,20],['まんまるたこ焼き','s',700,46],['お笑い劇場','a',6000,14],['ネオン看板工場','f',9000,13]]],
+['神戸',840,1490,'pan','パン',[['港のパン屋','s',600,44],['くつの町工場','k',3600,19],['夜景の丘ホテル','y',7500,12]]],
+['奈良',958,1521,'shika','しか',[['しかせんべい屋','s',200,75],['墨と筆の店','f',1300,25]]],
+['和歌山',896,1601,'mikan','みかん',[['みかん山','n',900,35],['パンダ色まんじゅう','s',400,50],['海のどうくつ湯','y',2600,17]]],
+['伊勢',1036,1534,'shinju','真珠',[['真珠のいかだ','n',3400,17],['おかげ横の茶屋','s',500,46]]],
+['鳥取',762,1400,'nashi','なし',[['なしの木園','n',800,36],['砂山らくだ乗り','a',1700,21]]],
+['松江',633,1407,'dango','おだんご',[['しじみ汁の店','s',300,60],['湖の夕日宿','y',2300,18]]],
+['岡山',728,1494,'kibi','きびだんご',[['きびだんご本舗','s',400,54],['ジーンズ工場','f',3600,17],['白ももハウス','n',1400,27]]],
+['広島',566,1534,'okono','お好み焼き',[['鉄板お好み村','s',600,47],['かきの養殖場','n',2400,20],['もみじの島の宿','y',4800,14],['しゃもじ工房','f',800,33]]],
+['下関',403,1595,'fugu','ふぐ',[['海峡の魚市場','n',2600,19],['ふくふく食堂','s',700,42]]],
+['高松',750,1565,'udon','うどん',[['こしつよ製麺所','s',300,68],['オリーブの丘','n',1500,25],['瀬戸内うちわ店','f',900,30]]],
+['徳島',795,1608,'sudachi','すだち',[['踊りのれん街','a',1800,21],['すだち畑','n',600,40]]],
+['松山',605,1615,'onsen','温泉',[['三階だての湯','y',4000,16],['みかんジュース工場','f',1700,23]]],
+['高知',689,1662,'katsuo','かつお',[['わら焼きかつお','s',500,50],['くじら見物船','a',2000,20]]],
+['福岡',336,1648,'ton','とんこつラーメン',[['屋台ならび','s',600,50],['どんたくシューズ','k',3400,19],['海べのドーム','a',10000,12],['いちご農園','n',1400,27]]],
+['長崎',280,1749,'castella','カステラ',[['ふわふわカステラ','s',600,45],['船づくり工場','f',6000,14],['花の町テーマ園','a',5000,14]]],
+['熊本',375,1762,'suika','すいか',[['すいかばたけ','n',900,35],['石がき城公園','a',3600,15],['火の国らーめん','s',500,48]]],
+['大分',470,1695,'tamago','温泉たまご',[['湯めぐり旅館街','y',4400,16],['しいたけの森','n',800,34]]],
+['宮崎',448,1869,'mango','マンゴー',[['マンゴー温室','n',1500,27],['南国ビーチ宿','y',3200,16]]],
+['鹿児島',353,1923,'imo','さつまいも',[['ほくほく芋畑','n',800,37],['火山ながめ湯','y',3600,16],['黒い豚まん店','s',500,48]]],
+['那覇',185,2057,'pine','パイナップル',[['パイナップル園','n',1200,30],['青い海ホテル','y',9000,13],['島ぞうり屋','k',1600,26],['海の生き物館','a',5500,14]]],
+['石垣',84,2084,'sango','さんご',[['島そば食堂','s',300,64],['さんご礁ツアー','a',2600,20]]]];
+// 線路=[町,町,s船/b橋]
+const RWL=[[0,1],[0,2],[2,1],[2,3],[3,4],[4,5],[4,1],[1,5],[5,6],[6,7,'b'],[7,9],[7,8],[8,9],[8,10],[9,11],[9,13],[11,10],[11,12],[10,12],[10,14],[12,15],[12,13],[13,16],[13,26],[15,14],[15,17],[15,16],[14,18],[18,17],[16,17],[16,20],[13,20],[17,19],[17,21],[21,20],[21,22],[19,22],[22,23],[23,24],[20,25],[25,26],[25,24],[26,27],[27,28],[28,29],[28,24],[24,29],[24,34],[34,32],[34,33],[32,29],[32,30],[29,30],[30,31],[30,33],[29,35],[31,37],[31,41,'b'],[35,36],[35,37],[36,38],[36,39],[37,38],[37,40,'b'],[40,41],[40,42],[41,43],[43,42],[42,38,'b'],[42,47,'s'],[38,39],[39,44,'b'],[44,45],[44,46],[44,47],[45,46],[46,49],[46,47],[47,48],[48,49],[49,50,'s'],[50,51,'s'],[18,19,'s'],[33,41,'s']];
+// ---- くつ鉄道（2/3）決まりと、コンピュータの考え ----  4人で日本を回って、名物を積み、目的地へ届け、お店を増やす。名前・相手・カード・絵は全部自前
+// 名前の頭は rw / RW（tt・TT は「くつたたき」が使っているため）。お金の単位は「万」。
+// 進み方は1本の「台本」（function*）。画面はそれを1つずつ見せるだけなので、試験では画面なしで同じ物を回せる。続きから遊ぶための保存は、番の始めにする
+// 種類：b=しごと（入る） r=しゅうり（出る） c=カード s=カード屋 x=のりかえ t=町
+const RWV=1,RWK='kutsu_tetsu',RWN=[],RWP=[],RWT=[],RWE=[],RWH=[],RWDC={},RWI=n=>RWM.findIndex(m=>m[0]===n);
+const RWS_=['新潟-高崎','札幌-函館','仙台-水戸','東京-横浜','富山-金沢','名古屋-伊勢','神戸-岡山','松江-下関','高松-松山','熊本-鹿児島','盛岡-秋田','長野-高山'],RWX_=['帯広-札幌','仙台-福島','高崎-東京','浜松-名古屋','大阪-和歌山','岡山-広島','福岡-熊本'];
+// 町と、間のマスを作る。ゲームごとに変わらない
+function rwTsukuru(){if(RWN.length)return;const R=rnd(77);RWM.forEach((m,i)=>{RWN.push({x:m[1],y:m[2],k:'t',t:i,l:[]});RWT.push(m[5].map(([na,k,pr,ra])=>RWP.push({t:i,k,na,pr,ra})-1))});
+  RWL.forEach(([a,b,f],e)=>{const A=RWN[a],B=RWN[b],d=Math.hypot(A.x-B.x,A.y-B.y),n=Math.max(1,Math.round(d/47)-1),na=RWM[a][0]+'-'+RWM[b][0],h=(R()-.5)*d*.22,mx=(A.x+B.x)/2-(B.y-A.y)/d*h,my=(A.y+B.y)/2+(B.x-A.x)/d*h;let p=a;const l=[a];
+    for(let i=1;i<=n;i++){const u=i/(n+1),r=R(),c=i===(n+1)>>1;const k=c&&RWS_.includes(na)?'s':c&&RWX_.includes(na)?'x':r<.42?'b':r<.68?'r':'c',q=RWN.push({x:(1-u)**2*A.x+2*u*(1-u)*mx+u*u*B.x,y:(1-u)**2*A.y+2*u*(1-u)*my+u*u*B.y,k,f:f||'',l:[]})-1;RWN[p].l.push(q);RWN[q].l.push(p);p=q;l.push(q);if(k==='x')RWH.push(q)}
+    RWN[p].l.push(b);RWN[b].l.push(p);l.push(b);RWE.push({l,f:f||''})})}
+// 町 d から全部のマスへの遠さ（1回だけ数える）
+function rwDist(d){if(RWDC[d])return RWDC[d];const a=new Array(RWN.length).fill(-1),q=[d];a[d]=0;for(let i=0;i<q.length;i++)for(const n of RWN[q[i]].l)if(a[n]<0){a[n]=a[q[i]]+1;q.push(n)}return RWDC[d]=a}
+// n 歩で止まれる所。ちょうどの所と、通りすがりの町（町にはいつでも止まれる）。同じ道をすぐ戻るのは、行き止まりだけ。返り値は {場所:道}
+function rwIkeru(at,n,all){const o={},s=new Set;let q=[[at,-1,[at]]];for(let i=1;i<=n;i++){const w=[];for(const[a,p,l]of q)for(const b of RWN[a].l){if(b===p&&RWN[a].l.length>1)continue;const k=a+'_'+b+'_'+i;if(s.has(k))continue;s.add(k);const m=[...l,b];w.push([b,a,m]);if((i===n||all||RWN[b].k==='t')&&b!==at&&!o[b])o[b]=m}q=w}
+  // ぐるっと回って近くに戻るだけの所は外す（光る所が多すぎて、えらべなくなるため）
+  if(!all){const D=rwDist(at),r={};for(const k in o)if(RWN[k].k==='t'||D[k]>=n-1)r[k]=o[k];if(Object.keys(r).length)return r}return o}
+// カード：[名前, 説明, 値段, 出やすさ]
+const RWC={d3:['三段ダッシュ','サイコロを3つ振る',500,10],d4:['四つ足ダッシュ','サイコロを4つ振る',1100,6],d5:['流れ星スニーカー','サイコロを5つ振る',2000,3],ar:['ぴったり歩数計','6マスまで、好きな所に止まれる',900,7],tn:['となり町の足音','いちばん近い町へひとっとび',400,8],fu:['風船シューズ','目的地の近くへ飛ぶ',1800,4],ho:['原宿ゆき直行便','東京へ一気に行く',500,6],ir:['入れかわりマット','選んだ人と場所を入れかえる',1000,5],fe:['集合のふえ','みんなを自分の所に呼ぶ',1300,3],kj:['行き先くじ','目的地を決めなおす',900,5],ch:['おとりよせ帳','目的地のお店を、今すぐ買える',800,5],
+  do:['どろ水たまり','選んだ人は2回、サイコロ1つ',600,8],mu:['かた結び','選んだ人は1回休み',1200,4],fk:['ちゃっかり手ぶくろ','選んだ人のカードを1枚もらう',900,5],mi:['くつみがき代','選んだ人から持ち金の1割をもらう',1300,4],us:['うしろ歩きの靴','選んだ人を、目的地から遠ざける',900,5],fb:['紙ふぶき','ほかの3人のカードが1枚ずつ飛ぶ',1200,3],
+  ba:['長ぐつバリア','持っているだけで、いじわるを1回防ぐ',700,8],ka:['お日さまのかさ','3か月、出費マスがただになる',500,7],hp:['ほどきピン','もつれっこを、ほかの人に飛ばす',800,6],bt:['バトンくつ下','もつれっこを、選んだ人に渡す',1000,4],hg:['半額シール','今回の買い物が半額',1500,4],wa:['まとめ買いかご','3か月、買い物が2割引き',900,5],no:['のれん分け','自分のお店を1つ、ただで大きくする',1400,4],
+  oi:['大入り袋','800万から2400万もらえる',900,6],fv:['ぴかぴか看板','いちばんのお店の町が、次の決算で1.5倍',1000,5],ck:['貯金くつ下','持ち金が1割ふえる',700,6],me:['名物つめ合わせ','めずらしい名物で荷台がいっぱい',700,6],nk:['なかよし握手','みんなに300万、自分は1200万',500,6],te:['てるてる靴','天気の足止めが消えて、サイコロ3つ',500,6]};
+const RWCK=Object.keys(RWC),RWCE={do:1,mu:1,fk:1,mi:1,us:1,fb:1},RWMAX=8,RWG0=4000,RWCAT={k:'靴',s:'食べ物',f:'工場',y:'宿',n:'畑と海',a:'遊び場'};
+// さいころや運は全部ここから。種も一緒に保存するので、続きから遊んでも同じになる
+function rwR(G){G.r=G.r+0x6D2B79F5|0;let t=Math.imul(G.r^G.r>>>15,1|G.r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const rwInt=(G,n)=>rwR(G)*n|0,rwEra=(G,l)=>l[rwInt(G,l.length)],rwBai=G=>1+(G.m/12|0)*.4,rwTsuki=G=>(G.m+3)%12+1,rwKi=G=>[3,3,0,0,0,1,1,1,2,2,2,3][rwTsuki(G)-1];   // 季節 0春1夏2秋3冬
+const rwKane=(G,i,v,w)=>{v=Math.round(v);const p=G.p[i];p.y+=v;p.lg[w]=(p.lg[w]||0)+v;return v};
+const rwNe=(G,q)=>Math.round(RWP[q].pr*(1+.5*G.l[q])),rwMoti=(G,i)=>RWP.map((_,q)=>q).filter(q=>G.o[q]===i),rwShi=(G,i)=>G.p[i].y+rwMoti(G,i).reduce((a,q)=>a+rwNe(G,q),0);
+const rwDoku=(G,t,i)=>RWT[t].every(q=>G.o[q]===i),rwJun=G=>[0,1,2,3].sort((a,b)=>rwShi(G,b)-rwShi(G,a)||a-b);
+const rwWari=(G,p)=>(p.hg?.5:1)*(p.wa>0?.8:1),rwKau=(G,i,q)=>Math.round(RWP[q].pr*rwWari(G,G.p[i])),rwFuyasu=(G,i,q)=>Math.round(RWP[q].pr*.5*rwWari(G,G.p[i]));
+const rwCardHiku=G=>{let r=rwR(G)*RWCK.reduce((a,k)=>a+RWC[k][3],0);return RWCK.find(k=>(r-=RWC[k][3])<0)||'d3'};
+// カードを渡す。いっぱいの時は、安く引き取ってもらう
+function rwCardE(G,i,k){const p=G.p[i];if(p.cd.length<RWMAX){p.cd.push(k);return true}rwKane(G,i,RWC[k][2]/2,'card');return false}
+function rwHaj(y,me,r=Math.random()*2**31|0){rwTsukuru();const G={v:RWV,y,n:0,m:0,ms:0,r,d:0,dd:0,o:RWP.map(()=>-1),l:RWP.map(()=>0),ya:{h:-1,k:0,a:0},bo:{},ca:{},we:'',hi:[],T:0,te:0,p:[]};
+  const l=[0,1,2,3,4].filter(c=>c!==me);while(l.length>3)l.splice(rwInt(G,l.length),1);[me,...l].forEach((c,i)=>G.p.push({c,s:i?i-1:0,y:RWG0,at:RWI('東京'),cd:i?[]:['d3'],cg:[],sk:0,sl:0,ka:0,wa:0,hg:0,ar:0,lg:{}}));if(l.length)for(let i=1;i<4;i++)G.p[i].cd.push(rwEra(G,['d3','ba','do']));rwMokuteki(G,RWI('東京'));G.hi.push([0,1,2,3].map(i=>rwShi(G,i)));return G}
+// 次の目的地。今の所から、ほどよい遠さの町
+function rwMokuteki(G,at){const D=rwDist(at),hi=G.y>3?34:G.y>1?26:20,l=RWM.map((_,i)=>i).filter(i=>i!==G.d&&D[i]>=8&&D[i]<=hi);G.d=rwEra(G,l.length?l:RWM.map((_,i)=>i).filter(i=>i!==at));G.dd=D[G.d];return l}
+// 保存した物が使えるか。1つでもおかしければ捨てる
+function rwYomeru(s){try{rwTsukuru();const G=JSON.parse(s),n=v=>Number.isFinite(v),I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;if(!G||G.v!==RWV||![1,3,10].includes(G.y)||!I(G.m,0,G.y*12-1)||!I(G.n,0,3)||!I(G.r,-(2**31),2**31)||!I(G.d,0,RWM.length-1)||!n(G.dd)||!n(G.T)||!n(G.te))return null;
+  if(!Array.isArray(G.o)||G.o.length!==RWP.length||!G.o.every(v=>I(v,-1,3))||G.l?.length!==RWP.length||!G.l.every(v=>I(v,0,2))||!I(G.ya?.h,-1,3)||!I(G.ya.k,0,2)||!n(G.ya.a)||!Array.isArray(G.hi)||!G.hi.every(h=>h?.length===4&&h.every(n))||typeof G.bo!=='object'||!G.bo||typeof G.ca!=='object'||!G.ca)return null;
+  if(!['','yuki','kaze'].includes(G.we)||!Object.values(G.bo).every(n)||!Object.values(G.ca).every(n)||G.p?.length!==4)return null;for(const p of G.p){if(!I(p.c,0,4)||!I(p.s,0,2)||!n(p.y)||!I(p.at,0,RWN.length-1)||!Array.isArray(p.cd)||p.cd.length>RWMAX||!p.cd.every(k=>Object.hasOwn(RWC,k))||!Array.isArray(p.cg)||p.cg.length>3||!p.cg.every(c=>I(c,0,RWM.length-1))||!['sk','sl','ka','wa','hg','ar'].every(k=>I(p[k],0,999))||!p.lg||typeof p.lg!=='object')return null}
+  if(!rwKensan(G))return null;return G}catch{return null}}
+// お金の検算：はじめのお金＋出入りの記録＝今のお金
+const rwKensan=G=>G.p.every(p=>p.y===RWG0+Object.values(p.lg).reduce((a,b)=>a+b,0));
+// 出来事。m=起きる月（なければいつでも） i=絵 f=効き目（出す文を返す）
+const rwCa=(G,k,v)=>{G.ca[k]=Math.min(3,(G.ca[k]||1)*v)},rwMina=(G,f)=>G.p.forEach((p,i)=>f(p,i)),rwSuu=(G,i,k)=>rwMoti(G,i).filter(q=>RWP[q].k===k).length;
+const RWEV=[{m:[4],na:'お花見まつり',se:'食べ物のお店に行列！ 決算が1.4倍',i:'hana',f:G=>rwCa(G,'s',1.4)},{m:[4,9],na:'新しい靴の季節',se:'靴のお店が大いそがし！ 決算が1.5倍',i:'kutsu',f:G=>rwCa(G,'k',1.5)},{m:[6],na:'雨ふり月',se:'今月はみんなに、お日さまのかさ',i:'ame',f:G=>rwMina(G,p=>p.ka=Math.max(p.ka,1))},{m:[7,8],na:'夏まつり',se:'遊び場がにぎわう！ 決算が1.4倍',i:'hanabi',f:G=>rwCa(G,'a',1.4)},{m:[8,9],na:'大風の足止め',se:'西の人は今月、サイコロ1つ',i:'kaze',f:G=>{G.we='kaze'}},{m:[9,10],na:'大豊作',se:'畑と海のお店が、決算で1.6倍',i:'inaho',f:G=>rwCa(G,'n',1.6)},{m:[10,11],na:'もみじ旅行',se:'宿が満室！ 決算が1.5倍',i:'momiji',f:G=>rwCa(G,'y',1.5)},{m:[12,1,2],na:'大雪',se:'北の人は今月、サイコロ1つ',i:'yuki',f:G=>{G.we='yuki'}},
+  {m:[1],na:'お年玉',se:'みんなに500万',i:'fukuro',f:G=>rwMina(G,(p,i)=>rwKane(G,i,500*rwBai(G),'ev'))},{m:[2],na:'チョコの日',se:'みんなにカードを1枚',i:'choco',f:G=>rwMina(G,(p,i)=>rwCardE(G,i,rwCardHiku(G)))},{m:[12],na:'大そうじ',se:'カードが多い人ほど、ごほうび',i:'houki',f:G=>rwMina(G,(p,i)=>rwKane(G,i,p.cd.length*120*rwBai(G),'ev'))},{m:[5],na:'みんなで遠足',se:'町に止まっている人に600万',i:'bento',f:G=>rwMina(G,(p,i)=>RWN[p.at].k==='t'&&rwKane(G,i,600*rwBai(G),'ev'))},
+  {na:'ものづくり大会',se:'工場が大かつやく！ 決算が1.4倍',i:'haguruma',f:G=>rwCa(G,'f',1.4)},{na:'流れ星の夜',se:'いちばん後ろの人に、いいカード',i:'hoshi',f:G=>{rwCardE(G,rwJun(G)[3],rwEra(G,['d5','fu','oi']))}},{na:'テレビに出た町',i:'tv',f:G=>{const l=RWM.map((_,m)=>m).filter(m=>RWT[m].some(q=>G.o[q]>=0)),t0=rwEra(G,l.length?l:[G.d]);G.bo[t0]=Math.min(3,(G.bo[t0]||1)*1.5);return t('{0}のお店は、決算が1.5倍',t(RWM[t0][0]))}},{na:'線路のおそうじ',se:'お店を持つ人は、1つにつき60万',i:'houki',f:G=>rwMina(G,(p,i)=>rwKane(G,i,-60*Math.min(12,rwMoti(G,i).length)*rwBai(G),'ev'))},{na:'くつ下くじ',i:'fukuro',f:G=>{const i=rwInt(G,4),v=rwKane(G,i,1000*rwBai(G),'ev');return t('{0}に、{1}の当たり！',rwNa(G,i),rwYen(v))}}];
+const rwYen=v=>{const a=Math.abs(Math.round(v)),o=a/1e4|0,m=a%1e4,s=v<0?'-':'';return lang==='en'?s+(a>=100?(a/100).toFixed(a%100?a>=1e4?1:2:0).replace(/\.0+$/,'')+'M':a*10+'K'):s+(o?o+(lang==='zh'?'亿':'億'):'')+(m||!o?m+(lang==='zh'?'万':'万'):'')};
+const rwNa=(G,i)=>i?t(PTN[G.p[i].c]):t('あなた');
+// ---- 台本 ----  yield した物を画面が見せる。{k:'ask'} の時だけ答えを受け取る
+function*rwDaihon(G,hozon){while(G.m<G.y*12){hozon?.(G);if(!G.n&&!G.ms){yield{k:'mon'};G.we='';if(rwTsuki(G)!==3&&rwR(G)<.55){const e=rwEra(G,RWEV.filter(e=>!e.m||e.m.includes(rwTsuki(G)))),s=e.f(G);yield{k:'ev',e,s:s||t(e.se)}}G.ms=1}
+    yield*rwBan(G,G.n);if(++G.n>3){G.n=0;G.ms=0;for(const p of G.p){p.ka=Math.max(0,p.ka-1);p.wa=Math.max(0,p.wa-1)}if(rwTsuki(G)===3)yield*rwKessan(G);G.hi.push([0,1,2,3].map(i=>rwShi(G,i)));G.m++}}
+  G.m=G.y*12-1;yield*rwOwari(G)}
+function*rwBan(G,i){const p=G.p[i];yield{k:'ban',p:i};let e='',n=0;p.hg=0;
+  if(p.sk>0){p.sk--;yield{k:'say',p:i,s:t('靴ひもが かた結び！'),u:t('今回はお休み'),w:1}}
+  else{const a=yield{k:'ask',w:'dice',p:i};if(a&&p.cd[a.c]&&p.cd[a.c]!=='ba'){e=yield*rwTsukau(G,i,a.c);n=e>0?e:0}
+    if(e!=='owari'){const z=!n&&(p.sl>0||rwTenki(G,i));n=n||(z?1:2);if(p.sl>0)p.sl--;let o;if(e==='ar')o=rwIkeru(p.at,6,1);else{const v=Array.from({length:n},()=>1+rwInt(G,6));yield{k:'dice',p:i,v,z};o=rwIkeru(p.at,v.reduce((a,b)=>a+b,0))}
+      let to=yield{k:'ask',w:'move',p:i,o};if(!o[to])to=rwKangae(G,i,{w:'move',o});yield{k:'go',p:i,l:o[to]};yield*rwToru(G,i,o[to]);p.at=to}
+    yield*rwTomaru(G,i)}
+  if(G.ya.h===i)yield*rwItazura(G,i);yield*rwShakkin(G,i);p.hg=0}
+const rwTenki=(G,i)=>{const q=RWN[G.p[i].at];return G.we==='yuki'?q.y<1180:G.we==='kaze'?q.x<1010:false};
+// 通りすがり：もつれっこが移る。最後にふれた人につく
+function*rwToru(G,i,l){for(const a of l.slice(1))for(let j=0;j<4;j++)if(j!==i&&G.p[j].at===a){if(G.ya.h===i){G.ya.h=j;yield{k:'utsu',a:i,b:j,at:a}}else if(G.ya.h===j){G.ya.h=i;yield{k:'utsu',a:j,b:i,at:a}}}}
+function*rwTomaru(G,i){const p=G.p[i],q=RWN[p.at],f=rwBai(G),T=rwTsuki(G);
+  if(q.k==='b'){const v=rwKane(G,i,(180+rwInt(G,34)*10+(T>5&&T<9?220:0))*f,'shigoto');yield{k:'kane',p:i,v,s:t('荷物のお手伝い')}}
+  else if(q.k==='r'){if(p.ka>0)yield{k:'say',p:i,s:t('お日さまのかさ！'),u:t('出費なしですんだ')};else{const v=rwKane(G,i,-(120+rwInt(G,26)*10+(T>11||T<3?200:0))*f,'shuri');yield{k:'kane',p:i,v,s:t('線路のなおし代')}}}
+  else if(q.k==='c'){const k=rwCardHiku(G),z=rwCardE(G,i,k);yield{k:'card',p:i,c:k,z}}
+  else if(q.k==='s')yield*rwMise(G,i);
+  else if(q.k==='x'){const l=RWH.filter(h=>h!==p.at);const a=yield{k:'ask',w:'hub',p:i,l,v:Math.round(200*f)};if(l.includes(a)&&p.y>=200*f){rwKane(G,i,-200*f,'norikae');yield{k:'tobu',p:i,to:a};p.at=a}}
+  else yield*rwMachi(G,i,q.t)}
+function*rwMachi(G,i,m){const p=G.p[i];
+  if(m===G.d){const f=rwBai(G),D=rwDist(m),v=Math.round((1400+G.dd*70)*f),b=p.cg.map(c=>[c,Math.round((100+D[c]*22)*f)]);rwKane(G,i,v,'toutyaku');for(const[,w]of b)rwKane(G,i,w,'meibutsu');p.cg=[];p.ar++;yield{k:'arr',p:i,m,v,b};
+    const l=[0,1,2,3].filter(j=>j!==i).sort((a,b)=>D[G.p[b].at]-D[G.p[a].at]),h=G.ya.h;G.ya=h<0||rwR(G)<.5?{h:l[0],k:0,a:0}:{...G.ya,h:l[0]};yield{k:'tsuku',p:l[0],d:D[G.p[l[0]].at]};const c=rwMokuteki(G,m);yield{k:'lot',l:c.slice(0,24),d:G.d}}
+  if(!p.cg.includes(m)){p.cg.push(m);if(p.cg.length>3)p.cg.shift();yield{k:'tsumu',p:i,m}}
+  // お店の持ち主には、来たお客さんの分が入る
+  const g=[0,0,0,0];for(const q of RWT[m])if(G.o[q]>=0)g[G.o[q]]+=Math.max(10,rwNe(G,q)*.03);for(let j=0;j<4;j++)if(g[j]){const v=rwKane(G,j,g[j],'raiten');yield{k:'kane',p:j,v,s:t('お客さんが来た'),at:p.at,ko:1}}
+  yield*rwKaimono(G,i,m)}
+const rwKaeru=(G,i,m)=>RWT[m].filter(q=>G.o[q]<0&&rwKau(G,i,q)<=G.p[i].y||G.o[q]===i&&G.l[q]<2&&rwFuyasu(G,i,q)<=G.p[i].y);
+function*rwKaimono(G,i,m){const p=G.p[i];for(let k=0;k<12;k++){if(!rwKaeru(G,i,m).length&&(k||i||!RWT[m].some(q=>G.o[q]<0)))return;const q=yield{k:'ask',w:'town',p:i,m,no:k};if(!rwKaeru(G,i,m).includes(q))return;
+    if(G.o[q]<0){const v=rwKane(G,i,-rwKau(G,i,q),'kau');G.o[q]=i;yield{k:'katta',p:i,q,v};if(rwDoku(G,m,i))yield{k:'doku',p:i,m}}else{const v=rwKane(G,i,-rwFuyasu(G,i,q),'fuyasu');G.l[q]++;yield{k:'katta',p:i,q,v,f:1}}}}
+function*rwMise(G,i){const p=G.p[i],l=[];while(l.length<4){const k=rwCardHiku(G);if(!l.includes(k))l.push(k)}for(let k=0;k<14;k++){const a=yield{k:'ask',w:'shop',p:i,l,no:k};if(!a)return;
+    if(a.b!=null&&l[a.b]){const c=l[a.b],v=Math.round(RWC[c][2]*rwWari(G,p));if(p.y<v||p.cd.length>=RWMAX)continue;rwKane(G,i,-v,'card');p.cd.push(c);l[a.b]='';yield{k:'katta',p:i,c,v:-v}}else if(a.s!=null&&p.cd[a.s]){const c=p.cd.splice(a.s,1)[0],v=rwKane(G,i,RWC[c][2]/2,'card');yield{k:'katta',p:i,c,v,u:1}}}}
+// 狙われた人がバリアを持っていれば、1回だけ防ぐ
+function*rwMamoru(G,j,a){const k=G.p[j].cd.indexOf('ba');if(k<0)return false;G.p[j].cd.splice(k,1);yield{k:'say',p:j,s:t('長ぐつバリア！'),u:t('{0}のいじわるを防いだ',rwNa(G,a)),i:'ba'};return true}
+// 遠さが a〜b の町へ
+const rwTooi=(G,at,a,b)=>{const D=rwDist(at),l=RWM.map((_,i)=>i).filter(i=>D[i]>=a&&D[i]<=b);return l.length?rwEra(G,l):at};
+// カードを使う。返り値：数=その数だけサイコロを振る、'ar'=好きな所、'owari'=番が終わる、''=そのまま2つ振る
+function*rwTsukau(G,i,ci){const p=G.p[i],k=p.cd.splice(ci,1)[0],D=rwDist(G.d);yield{k:'tsukau',p:i,c:k};let j=-1;
+  if(['ir','do','mu','fk','mi','us','bt'].includes(k)){j=yield{k:'ask',w:'who',p:i,c:k};if(!(j>=0&&j<4)||j===i)j=[0,1,2,3].find(q=>q!==i);if(RWCE[k]&&(yield*rwMamoru(G,j,i)))return''}
+  const q=G.p[j],say=(s,u,o)=>({k:'say',p:j<0?i:j,s,u,...o});
+  if(k==='d3'||k==='te')return 3;if(k==='d4')return 4;if(k==='d5')return 5;if(k==='ar')return'ar';
+  if(k==='tn'||k==='fu'||k==='ho'){let a;if(k==='ho')a=RWI('東京');else if(k==='tn'){const d=rwDist(p.at),l=RWM.map((_,m)=>m).filter(m=>d[m]>0).sort((a,b)=>d[a]-d[b]||D[a]-D[b]).filter((m,_,l)=>d[m]===d[l[0]]);a=l[0]}else{const l=RWN.map((_,n)=>n).filter(n=>D[n]>=1&&D[n]<=5&&RWN[n].k!=='x');a=rwEra(G,l)}yield{k:'tobu',p:i,to:a};p.at=a;yield*rwTomaru(G,i);return'owari'}
+  if(k==='ir'){const a=p.at;yield{k:'tobu',p:i,to:q.at,b:j,bo:a};p.at=q.at;q.at=a;return''}
+  if(k==='fe'){for(let o=0;o<4;o++)if(o!==i&&!(yield*rwMamoru(G,o,i))){yield{k:'tobu',p:o,to:p.at};G.p[o].at=p.at}return''}
+  if(k==='kj'){const l=rwMokuteki(G,p.at);yield{k:'lot',l:l.slice(0,24),d:G.d}}
+  else if(k==='ch')yield*rwKaimono(G,i,G.d);
+  else if(k==='do'){q.sl=2;yield say(t('どろどろの道！'),t('2回、サイコロ1つ'),{w:1})}
+  else if(k==='mu'){q.sk=1;yield say(t('靴ひもが かた結び！'),t('次はお休み'),{w:1})}
+  else if(k==='fk'){if(q.cd.length){const c=q.cd.splice(rwInt(G,q.cd.length),1)[0];rwCardE(G,i,c);yield say(t('カードをもらった！'),t(RWC[c][0]),{i:c})}else yield say(t('カードがなかった'),'')}
+  else if(k==='mi'){const v=Math.max(0,Math.round(q.y*.1));rwKane(G,j,-v,'migaki');rwKane(G,i,v,'migaki');yield say(t('靴がピカピカ！'),t('くつみがき代 {0}',rwYen(v)))}
+  else if(k==='us'){const a=rwTooi(G,G.d,Math.min(20,D[q.at]+5),Math.max(24,D[q.at]+12));yield{k:'tobu',p:j,to:a};q.at=a}
+  else if(k==='fb'){for(let o=0;o<4;o++)if(o!==i&&G.p[o].cd.length&&!(yield*rwMamoru(G,o,i)))G.p[o].cd.splice(rwInt(G,G.p[o].cd.length),1);yield say(t('カードが舞った！'),t('みんな1枚ずつ なくした'))}
+  else if(k==='ka'){p.ka=3;yield say(t('お日さまのかさ！'),t(RWC.ka[1]))}
+  else if(k==='hp'||k==='bt'){if(G.ya.h===i){const o=k==='bt'?j:rwEra(G,[0,1,2,3].filter(o=>o!==i));G.ya.h=o;yield{k:'utsu',a:i,b:o,at:p.at}}else yield say(t('もつれっこは、いなかった'),'')}
+  else if(k==='hg'){p.hg=1;yield say(t('半額シール！'),t(RWC.hg[1]))}
+  else if(k==='wa'){p.wa=3;yield say(t('まとめ買いかご！'),t(RWC.wa[1]))}
+  else if(k==='no'){const l=rwMoti(G,i).filter(q=>G.l[q]<2).sort((a,b)=>RWP[b].pr-RWP[a].pr);if(l.length){G.l[l[0]]++;yield say(t('お店が大きくなった！'),t(RWP[l[0]].na))}else{rwCardE(G,i,k);yield say(t('大きくできるお店がない'),t('カードは戻った'))}}
+  else if(k==='oi'){const v=rwKane(G,i,800+rwInt(G,17)*100,'card');yield{k:'kane',p:i,v,s:t('大入り袋')}}
+  else if(k==='fv'){const l=rwMoti(G,i).sort((a,b)=>rwNe(G,b)*RWP[b].ra-rwNe(G,a)*RWP[a].ra);if(l.length){const m=RWP[l[0]].t;G.bo[m]=Math.min(3,(G.bo[m]||1)*1.5);yield say(t('ぴかぴか看板！'),t('{0}のお店は、決算が1.5倍',t(RWM[m][0])))}else{rwCardE(G,i,k);yield say(t('お店がまだない'),t('カードは戻った'))}}
+  else if(k==='ck'){const v=rwKane(G,i,Math.max(200,p.y*.1),'card');yield{k:'kane',p:i,v,s:t('貯金くつ下')}}
+  else if(k==='me'){const l=RWM.map((_,m)=>m).filter(m=>D[m]>12&&!p.cg.includes(m));while(p.cg.length<3&&l.length)p.cg.push(l.splice(rwInt(G,l.length),1)[0]);yield say(t('荷台がいっぱい！'),p.cg.map(m=>t(RWM[m][4])).join('・'))}
+  else if(k==='nk'){rwMina(G,(_,o)=>rwKane(G,o,o===i?1200:300,'card'));yield{k:'kane',p:i,v:1200,s:t('なかよし握手')}}
+  return''}
+// もつれっこ（靴ひもの からまった子）。k 0=小さい 1=大もつれ 2=ほどけて虹色（いい事をする）
+function*rwItazura(G,i){const p=G.p[i],y=G.ya,f=rwBai(G);y.a++;if(y.k&&y.a>2){y.k=0;y.a=0;yield{k:'hen',p:i}}else if(!y.k&&y.a>2){const r=rwR(G);if(r<.34){y.k=r<.24?1:2;y.a=0;yield{k:'hen',p:i}}}
+  const r=rwR(G),it=(s,u,g)=>({k:'ita',p:i,s,u,g});
+  if(y.k===2){if(r<.6){const v=rwKane(G,i,900*f,'motsure');yield it(t('虹のひもで、お宝を釣った！'),'+'+rwYen(v),1)}else{const c=rwEra(G,['d4','fu','hg','oi','d5']);rwCardE(G,i,c);yield it(t('虹のひもで、カードを釣った！'),t(RWC[c][0]),1)}return}
+  if(y.k===1){const l=rwMoti(G,i);if(r<.25&&l.length>1){const q=l.sort((a,b)=>rwNe(G,a)-rwNe(G,b))[0],v=rwKane(G,i,rwNe(G,q)*.6,'uru');G.o[q]=-1;G.l[q]=0;yield it(t('お店をぐるぐる巻き！ 手ばなした'),t(RWP[q].na)+' +'+rwYen(v))}else if(r<.5&&p.cd.length){const n=Math.min(2,p.cd.length);for(let k=0;k<n;k++)p.cd.splice(rwInt(G,p.cd.length),1);yield it(t('カードをぐるぐる巻き！'),t('{0}枚なくした',n))}else if(r<.72){const a=rwTooi(G,G.d,12,26);yield it(t('ひもで引っぱられた！'),t('{0}まで飛ばされる',t(RWM[a][0])));yield{k:'tobu',p:i,to:a};p.at=a}else{const v=rwKane(G,i,-Math.max(300*f,Math.min(3000*f,p.y*.2)),'motsure');yield it(t('お金をぐるぐる巻き！'),rwYen(v))}return}
+  if(r<.2&&p.cd.length){const c=p.cd.splice(rwInt(G,p.cd.length),1)[0];yield it(t('カードをひもで引っぱった！'),t('{0}をなくした',t(RWC[c][0])))}else if(r<.35&&p.cg.length){const m=p.cg.shift();yield it(t('荷台の名物を食べちゃった！'),t(RWM[m][4]))}else if(r<.5){p.sl=Math.max(p.sl,1);yield it(t('車輪にひもがからまった！'),t('次はサイコロ1つ'))}else if(r<.62&&p.cd.length<RWMAX){const c=rwEra(G,['tn','ho','ka','te']),v=rwKane(G,i,-RWC[c][2],'card');p.cd.push(c);yield it(t('かってに買い物してきた！'),t(RWC[c][0])+' '+rwYen(v))}else{const v=rwKane(G,i,-Math.max(100*f,Math.min(900*f,p.y*.06)),'motsure');yield it(t('お金をひもで引っぱった！'),rwYen(v))}}
+// お金が足りない時は、利回りの低い店から7割の値段で手ばなす
+function*rwShakkin(G,i){const p=G.p[i],l=[];if(p.y>=0)return;let v=0;for(const q of rwMoti(G,i).sort((a,b)=>RWP[a].ra-RWP[b].ra)){if(p.y>=0)break;v+=rwKane(G,i,rwNe(G,q)*.7,'uru');G.o[q]=-1;G.l[q]=0;l.push(q)}yield l.length?{k:'say',p:i,s:t('お金が足りない！'),u:t('お店を{0}つ手ばなした',l.length)+' +'+rwYen(v),w:1}:{k:'say',p:i,s:t('お金が足りない！'),u:t('がんばって取り返そう'),w:1}}
+const rwMouke=(G,q)=>Math.round(rwNe(G,q)*RWP[q].ra/100*(rwDoku(G,RWP[q].t,G.o[q])?2:1)*(G.bo[RWP[q].t]||1)*(G.ca[RWP[q].k]||1));
+function*rwKessan(G){const a=[0,1,2,3].map(i=>{const k={};let s=0;for(const q of rwMoti(G,i)){const v=rwMouke(G,q);s+=v;k[RWP[q].k]=(k[RWP[q].k]||0)+v}return{s,k}}),mae=rwJun(G);a.forEach((o,i)=>rwKane(G,i,o.s,'kessan'));G.bo={};G.ca={};yield{k:'ket',a,mae,ato:rwJun(G),h:[...G.hi,[0,1,2,3].map(i=>rwShi(G,i))]}}
+// 最後：2つの賞を足してから、順位
+function*rwOwari(G){const f=rwBai(G),n=[0,1,2,3],a=n.map(i=>G.p[i].ar),b=n.map(i=>RWM.filter((_,m)=>rwDoku(G,m,i)).length),l=[];for(const[k,o,v]of[['到着王',a,1500],['町まるごと王',b,2000]]){const x=Math.max(...o);if(x)n.filter(i=>o[i]===x).forEach(i=>l.push({i,k,n:x,v:rwKane(G,i,v*f,'sho')}))}yield{k:'sho',l};G.hi.push(n.map(i=>rwShi(G,i)));yield{k:'fin',j:rwJun(G)}}
+// ---- 考え方 ----  s: 0=しっかり者 1=いたずら好き 2=一発ねらい。あなたの「おすすめ」と、おまかせは 0
+function rwNeuchi(G,i,at,l){const p=G.p[i],q=RWN[at],D=rwDist(G.d),s=p.s;let v=-D[at]*[1,.9,1.5][s];if(q.k==='t'){if(q.t===G.d)v+=40;else{const b=rwKaeru(G,i,q.t).filter(o=>p.y-rwKau(G,i,o)>[600,900,0][s]);if(b.length)v+=[5.5,4,2.5][s]+Math.max(...b.map(o=>RWP[o].ra))/18;if(RWT[q.t].some(o=>G.o[o]===i)&&b.length)v+=2.5;if(!p.cg.includes(q.t))v+=1}}else v+={b:2.4,r:p.ka?0:-3.4,c:p.cd.length<RWMAX?2.6:0,s:p.y>1500&&p.cd.length<6?1.6:0,x:-.5}[q.k];
+  if(G.ya.h>=0&&l)for(const a of l.slice(1))for(let j=0;j<4;j++)if(j!==i&&G.p[j].at===a){if(G.ya.h===i)v+=G.ya.k===2?-3:6;else if(G.ya.h===j)v-=G.ya.k===2?-3:7}return v}
+const rwOsusume=(G,i,o)=>{let b=-1,m=-1e9;for(const k in o){const v=rwNeuchi(G,i,+k,o[k])+(+k%7)*.001;if(v>m){m=v;b=+k}}return b};
+const RWMISS=.24;
+function rwKangae(G,i,a){const p=G.p[i],s=p.s,D=rwDist(G.d),d=D[p.at],J=rwJun(G);
+  // 相手はときどき寄り道する（いつも最善だと、普通の人がほとんど1位になれない）
+  if(a.w==='move'){if(i&&rwR(G)<RWMISS){const k=Object.keys(a.o);return +k[rwInt(G,k.length)]}return rwOsusume(G,i,a.o)}
+  if(a.w==='who'){const l=J.filter(j=>j!==i);return a.c==='ir'?l.sort((x,y)=>D[G.p[x].at]-D[G.p[y].at])[0]:l[0]}
+  if(a.w==='hub'){if(p.y<a.v*4)return -1;const b=a.l.slice().sort((x,y)=>D[x]-D[y])[0];return D[b]+6<d?b:-1}
+  if(a.w==='town'){const r=[500,900,0][s],l=rwKaeru(G,i,a.m).filter(q=>p.y-(G.o[q]<0?rwKau(G,i,q):rwFuyasu(G,i,q))>=r);if(!l.length)return -1;const v=q=>s===2?RWP[q].pr:RWP[q].ra*(G.o[q]<0?1:.95)+(RWT[a.m].filter(o=>G.o[o]!==i).length===1?30:0);return l.sort((x,y)=>v(y)-v(x))[0]}
+  if(a.w==='shop'){if(a.no>2||p.cd.length>5||p.y<1400)return null;const w={d3:5,d4:7,d5:7,fu:7,ar:5,ba:4,hg:p.y>5000?6:0,no:rwMoti(G,i).length?5:0,do:s===1?5:1,mu:s===1?6:1,us:s===1?5:1,mi:s===1?6:2,fv:rwMoti(G,i).length>2?4:0,hp:G.ya.h===i?8:1,bt:G.ya.h===i?8:1},b=a.l.map((k,n)=>[w[k]||0,n]).filter(([v,n])=>a.l[n]&&v>=4&&RWC[a.l[n]][2]*2.2<p.y).sort((x,y)=>y[0]-x[0])[0];return b?{b:b[1]}:null}
+  // サイコロの前に、使いたいカードがあれば1枚
+  const h=k=>p.cd.indexOf(k),u=k=>({c:h(k)}),r=((G.r>>>3)%100)/100;if(G.ya.h===i&&G.ya.k<2){if(h('bt')>=0)return u('bt');if(h('hp')>=0)return u('hp')}if(d>14&&h('fu')>=0)return u('fu');if(d>0&&d<=6&&h('ar')>=0)return u('ar');if(d>16&&h('d5')>=0)return u('d5');if(d>12&&h('d4')>=0)return u('d4');if((rwTenki(G,i)||p.sl)&&h('te')>=0)return u('te');if(d>8)for(const k of['d3','d4'])if(h(k)>=0)return u(k);
+  for(const k of['oi','ck','nk'])if(h(k)>=0&&(k!=='ck'||p.y>3000))return u(k);if(rwMoti(G,i).length>1)for(const k of['no','fv'])if(h(k)>=0&&rwMoti(G,i).some(q=>G.l[q]<2))return u(k);if(h('hg')>=0&&d<=8&&p.y>2500)return u('hg');if(h('wa')>=0&&p.y>3000)return u('wa');if(h('ka')>=0&&!p.ka)return u('ka');if(h('me')>=0&&!p.cg.length)return u('me');if(h('ch')>=0&&p.y>3500&&rwKaeru(G,i,G.d).length)return u('ch');
+  if(r<[.2,.85,.35][s])for(const k of['mi','mu','us','do','fk','fb'])if(h(k)>=0)return u(k);if(p.cd.length>6){const c=p.cd.findIndex(k=>k!=='ba'&&!['hp','bt','kj','fe'].includes(k));if(c>=0)return{c}}return null}
+// 点：1年は、最後の総資産（10万で1点）。3年・10年は、1年と同じ重さにならして、上限をつける（長く遊ぶほど得、にしない）
+const RWME={1:15000,3:60000,10:420000},RWUE=2400;
+function rwTen(G){const v=Math.max(0,rwShi(G,0));if(G.y===1)return Math.round(v/10);return Math.round(Math.min(RWUE,RWME[1]/10*Math.pow(v/RWME[G.y],.6)))}
+// ---- くつ鉄道（3/3の前半）絵 ----  地図は 320×320 の板に分けて、見えた所だけ1回描いて貼る（季節が変わると描き直し）。汽車はスニーカーの形の機関車。全部 canvas の描き下ろし
+const RWI_='#33272b',RWC4=['#ff6f5e','#ffc21f','#35b6ef','#58c76f','#a987f0'],RWCD=['#c23d30','#c98a00','#1579b0','#2c8a45','#7049c4'];
+const RWMC={b:['#3f9ff5','#1f66ad'],r:['#f2644f','#a8321f'],c:['#ffcf33','#b98500'],s:['#a077f2','#6440b5'],x:['#27b9a2','#107565']};
+// 海岸線 [経度,緯度,…]。地図の形だけ、まるめて描く
+const RWO=[[140,41.5,140.4,41.35,141.2,41.75,140.95,42.25,140.4,42.35,140.55,42.6,141,42.3,141.7,42.55,143.25,41.9,143.5,42.45,144.4,42.85,145.8,43.3,145.1,43.7,145.4,44.35,144.3,44.1,143.3,44.55,142,45.6,141.5,45.45,141.6,44.3,141.3,43.45,140.35,43.4,140.2,42.8,139.75,42.3,140.05,41.9],
+ [140.9,41.6,141.5,41.45,141.5,40.7,142.1,39.7,141.65,38.75,141.4,38.1,141.1,37.6,141.05,36.9,140.75,36.3,140.95,35.75,140.6,35.25,139.95,34.85,139.98,35.5,139.78,35.55,139.7,35.05,139.1,35,139.05,34.6,138.7,34.6,138.75,35,138.45,34.75,138.1,34.5,137.3,34.5,136.95,34.75,136.85,34.95,136.65,34.75,137,34.2,136.2,33.85,135.8,33.35,135.1,33.75,135,34.2,135.35,34.45,134.95,34.6,134.2,34.55,133.7,34.4,133.1,34.25,132.4,34.2,132.1,33.8,130.85,33.82,130.8,34.35,131.4,34.55,132.4,35.15,132.6,35.6,133.3,35.65,134.3,35.7,135.3,35.85,135.85,35.7,135.95,36.15,136.5,36.95,136.65,37.45,137.45,37.6,137.05,37.05,137.5,36.95,138.4,37.35,138.8,38,139.45,38.4,139.8,39.05,139.95,39.55,139.6,39.95,139.95,40.5,140.25,41.3,140.65,41.1,140.95,41,141.2,41.25,140.75,41.25],
+ [132.9,34.12,133.6,34.12,134.1,34.4,134.7,34.3,134.85,33.8,134.25,33.15,133.6,33.3,133,32.65,132.45,32.8,132.3,33.4,132.55,33.7,132.6,34],
+ [130.9,33.85,131.1,33.6,131.75,33.7,131.85,33.2,132.15,32.85,131.65,32.1,131.45,31.4,130.75,30.9,130.8,31.45,130.65,31.3,130.15,31.15,130.2,32,130.55,32.45,130.2,32.45,129.65,32.45,129.45,33.1,129.95,33.55,130.35,33.85],
+ [138.2,37.95,138.5,38.35,138.6,38.05,138.4,37.8],[134.75,34.45,135,34.5,134.85,34.15],[129.2,34.75,129.45,34.6,129.25,34.15],[128.75,30.85,129.25,30.9,129.45,30.55,129.2,30.25,128.8,30.3],[127.85,30.6,128.4,30.6,128.5,30.25,128.1,30.1,127.8,30.3],[131.05,30.75,131.2,30.45,130.95,30.3],[129.55,30,129.75,29.9,129.6,29.78],[139.35,34.35,139.5,34.2,139.3,34.1]].map(l=>{const o=[];for(let i=0;i<l.length;i+=2)o.push([(l[i]-127.4)*112,(45.9-l[i+1])*134]);return o});
+const RWW=2140,RWHH=2200,RWTL=320;
+function rwRiku(c,l,dy=0){const n=l.length,m=i=>[(l[i%n][0]+l[(i+1)%n][0])/2,(l[i%n][1]+l[(i+1)%n][1])/2+dy];c.moveTo(...m(0));for(let i=1;i<=n;i++)c.quadraticCurveTo(l[i%n][0],l[i%n][1]+dy,...m(i))}
+const rwRikuAll=(c,dy)=>{c.beginPath();for(const l of RWO){rwRiku(c,l,dy);c.closePath()}};
+const rwNaka=(x,y)=>RWO.some(l=>{let r=false;for(let i=0,j=l.length-1;i<l.length;j=i++)if(l[i][1]>y!==l[j][1]>y&&x<(l[j][0]-l[i][0])*(y-l[i][1])/(l[j][1]-l[i][1])+l[i][0])r=!r;return r});
+// 絵の小道具：だ円・四角・線（どれも、ふち取りつき）
+const rwO=(c,x,y,a,b,f,s=RWI_,w=2,r=0)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,7);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}},rwQ=(c,x,y,w,h,r,f,s=RWI_,l=2)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=l;c.stroke()}};
+const rwP=(c,l,f,s=RWI_,w=2,z=1)=>{c.beginPath();l.forEach((q,i)=>i?q.length>3?c.quadraticCurveTo(q[0],q[1],q[2],q[3]):c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));if(z)c.closePath();if(f){c.fillStyle=f;c.fill()}if(s){c.lineJoin=c.lineCap='round';c.strokeStyle=s;c.lineWidth=w;c.stroke()}};
+const rwKira=(c,x,y,r,f='#fff')=>{c.fillStyle=f;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.3:r;c.lineTo(x+Math.sin(a)*q,y-Math.cos(a)*q)}c.fill()};
+// ---- 名物の絵 ----  だいたい ±24 の大きさ
+const RWMO={don:c=>rwDon(c,'#f0b04a','#d8432f'),ton:c=>rwDon(c,'#f7e6bf','#2b3440'),udon:c=>rwDon(c,'#e8b45a','#3b74b8',1),
+ kai(c){rwP(c,[[-5,19],[-22,8,-22,-6],[-17,-20,0,-21],[17,-20,22,-6],[22,8,5,19]],'#ffb59a');c.strokeStyle='#d9694f';c.lineWidth=2;c.beginPath();for(const x of[-15,-8,0,8,15]){c.moveTo(x*.25,17);c.lineTo(x,-13+Math.abs(x)*.35)}c.stroke();rwQ(c,-8,15,16,7,3,'#ffd9c4')},
+ kani(c){c.strokeStyle='#c2331f';c.lineWidth=4;c.lineCap='round';c.beginPath();for(const s of[-1,1])for(let i=0;i<3;i++){c.moveTo(s*12,4+i*3);c.lineTo(s*22,2+i*6);c.lineTo(s*24,8+i*6)}c.stroke();for(const s of[-1,1]){rwO(c,s*17,-12,7,8,'#f0533a');rwP(c,[[s*17,-22],[s*13,-13],[s*21,-15]],'#fff',null)}rwO(c,0,4,16,12,'#f0533a');for(const s of[-1,1]){rwO(c,s*5,-8,3.6,4,'#fff',RWI_,1.5);rwO(c,s*5,-8,1.6,2,RWI_,null)}rwP(c,[[-5,6],[0,11,5,6]],null,RWI_,2,0)},
+ sake:c=>rwSaka(c,'#ff9a76','#e06a4a'),katsuo:c=>rwSaka(c,'#5c86b8','#dfeaf2'),unagi(c){c.lineCap='round';for(const[w,f]of[[13,RWI_],[9,'#7a5a3a']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(-18,12);c.bezierCurveTo(-26,-22,6,-18,0,0);c.bezierCurveTo(-4,20,20,20,17,-10);c.stroke()}rwO(c,17,-13,6.5,7,'#7a5a3a');rwO(c,19,-15,1.8,2.2,'#fff',null)},
+ gyunyu(c){rwP(c,[[-8,-20],[8,-20],[8,-9],[14,-2],[14,22],[-14,22],[-14,-2],[-8,-9]],'#fff');rwQ(c,-9,-24,18,7,2,'#4aa3e8');c.fillStyle='#3a3a3a';for(const[x,y,a,b]of[[-6,6,5,4],[7,12,4,5],[3,0,3,2.5]]){c.beginPath();c.ellipse(x,y,a,b,.4,0,7);c.fill()}},
+ yuki(c){rwO(c,0,10,15,13,'#fff');rwO(c,0,-9,11,10.5,'#fff');rwQ(c,-9,-25,18,8,2,'#d8432f');for(const s of[-1,1])rwO(c,s*4,-10,1.6,2,RWI_,null);rwP(c,[[0,-7],[10,-5],[0,-4]],'#ff9a3c',RWI_,1.5);rwP(c,[[-10,-2],[0,3,10,-2],[10,2],[0,7,-10,2]],'#35b6ef',RWI_,1.5);for(const y of[8,14])rwO(c,0,y,1.6,1.6,RWI_,null)},
+ ika(c){c.lineCap='round';for(const[w,f]of[[6,RWI_],[3,'#ffd9d0']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();for(let i=-2;i<3;i++){c.moveTo(i*4,8);c.quadraticCurveTo(i*8,15,i*6,22)}c.stroke()}rwP(c,[[0,-24],[-20,-8],[-10,-9],[-10,10],[10,10],[10,-9],[20,-8]],'#ffe6df');for(const s of[-1,1])rwO(c,s*4.5,4,2.4,3,RWI_,null)},
+ ringo:c=>rwKudamono(c,'#ee3b35','#ff8a75'),momo:c=>rwKudamono(c,'#ff9fb0','#ffd5da',1),mikan:c=>rwKudamono(c,'#ff9a26','#ffc56b',2),sudachi:c=>rwKudamono(c,'#6cbb3c','#b4e07a',2),nashi:c=>rwKudamono(c,'#dcc65a','#f4e9a0'),mango:c=>{c.save();c.rotate(.5);c.scale(1.1,.86);rwKudamono(c,'#ff8a3a','#ffd05a',1);c.restore()},
+ cherry(c){rwP(c,[[-9,6],[-6,-12,6,-21],[12,-8,11,8]],null,'#4d8a35',3,0);for(const[x,y]of[[-10,11],[11,13]]){rwO(c,x,y,10,9.5,'#e8294a');rwO(c,x-3,y-3,3,2,'#ffb3c0',null)}rwP(c,[[6,-21],[18,-26,22,-15],[12,-12,6,-21]],'#6cbb3c')},
+ yakan(c){c.strokeStyle=RWI_;c.lineWidth=4;c.beginPath();c.arc(0,-6,15,Math.PI,0);c.stroke();rwP(c,[[14,2],[25,-8],[22,8],[14,12]],'#4c5563');rwO(c,0,7,18,14,'#4c5563');c.fillStyle='#7c8796';for(let i=0;i<9;i++){c.beginPath();c.arc(-11+i%5*5.5,2+(i/5|0)*7,1.5,0,7);c.fill()}rwQ(c,-7,-10,14,5,2,'#6b7584');rwO(c,0,-12,3,3,'#d8432f')},
+ kome(c){rwP(c,[[-15,-10],[-22,8,-14,21],[14,21],[22,8,15,-10]],'#f5e3b5');rwP(c,[[-15,-10],[-10,-22],[10,-22],[15,-10]],'#ead09a');rwQ(c,-16,-13,32,5,2,'#d8432f');c.fillStyle='#fff';for(const[x,y]of[[-4,3],[5,2],[0,9],[-7,11],[7,11]]){c.beginPath();c.ellipse(x,y,4,2.5,.7,0,7);c.fill();c.strokeStyle='#c7a660';c.lineWidth=1;c.stroke()}},
+ tana(c){[['#ff6f8e',-14,0],['#ffd23f',0,5],['#4ab8f0',14,0]].forEach(([f,x,y])=>{c.fillStyle=f;c.strokeStyle=RWI_;c.lineWidth=1.5;for(let i=-1;i<2;i++){c.beginPath();c.rect(x+i*4-1.8,y-6,3.6,24-Math.abs(i)*3);c.fill();c.stroke()}rwO(c,x,y-11,8,8,f);rwO(c,x,y-11,3,3,'#fff',null)});rwP(c,[[-22,-23],[22,-23]],null,'#4d8a35',4,0)},
+ onigiri(c){rwP(c,[[-4,-18],[0,-23,4,-18],[21,12],[23,19,16,20],[-16,20],[-23,19,-21,12]],'#fff');rwQ(c,-8,5,16,15,1,'#2c3b35');c.fillStyle='#e9e4da';c.beginPath();c.arc(-6,-3,1.5,0,7);c.arc(6,-5,1.5,0,7);c.fill()},
+ ume(c){for(let i=0;i<5;i++){const a=i*1.2566-1.57;rwO(c,Math.cos(a)*11,Math.sin(a)*11,9.5,9.5,'#ff8fb5')}rwO(c,0,0,7,7,'#ffd6e2',null);c.strokeStyle='#e0447a';c.lineWidth=1.5;c.beginPath();for(let i=0;i<8;i++){const a=i*.785;c.moveTo(0,0);c.lineTo(Math.cos(a)*9,Math.sin(a)*9)}c.stroke();rwO(c,0,0,3,3,'#ffe14a',null)},
+ gyoza(c){for(const[x,y]of[[-6,9],[6,0],[-4,-9]]){rwP(c,[[x-17,y+6],[x,y-16,x+17,y+6],[x,y+13,x-17,y+6]],'#ffe9bd');c.strokeStyle='#c98f45';c.lineWidth=2;c.beginPath();for(let i=-2;i<3;i++){c.moveTo(x+i*5,y-5+Math.abs(i)*2);c.lineTo(x+i*4,y)}c.stroke();rwP(c,[[x-12,y+7],[x,y+11,x+12,y+7]],null,'#d8893a',3,0)}},
+ daruma(c){rwP(c,[[0,-23],[21,-20,20,3],[20,21,0,21],[-20,21,-20,3],[-21,-20,0,-23]],'#e23a2e');rwO(c,0,-5,13,10,'#ffe9d0');for(const s of[-1,1]){rwO(c,s*5.5,-5,3.6,3.8,'#fff',RWI_,1.5);rwO(c,s*5.5,-5,1.6,1.8,RWI_,null);rwP(c,[[s*2,-11],[s*10,-13]],null,RWI_,2.5,0)}c.strokeStyle='#ffd23f';c.lineWidth=2.5;c.beginPath();c.arc(0,20,9,3.5,5.9);c.stroke()},
+ kutsu(c){mgKutsu(c,azS('gt'),0,2,.36)},mame(c){rwP(c,[[-14,-14],[-2,-26,6,-10],[8,-4,14,0],[26,10,14,20],[2,26,-4,10],[-6,4,-12,0],[-22,-6,-14,-14]],'#e5b970');c.strokeStyle='#b17f38';c.lineWidth=1.5;c.beginPath();for(const[x,y]of[[-10,-10],[-5,-5],[8,8],[13,13],[2,-12],[8,17]]){c.moveTo(x-3,y+2);c.lineTo(x+3,y-2)}c.stroke()},
+ man(c){rwP(c,[[-21,10],[-21,-14,0,-17],[21,-14,21,10],[0,20,-21,10]],'#fff6e6');c.strokeStyle='#d5bd92';c.lineWidth=2;c.beginPath();for(const a of[-9,-3,3,9]){c.moveTo(a*.4,-15);c.quadraticCurveTo(a,-10,a*1.3,-4)}c.stroke();c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();for(const x of[-9,9]){c.moveTo(x,-18);c.quadraticCurveTo(x+4,-22,x,-26)}c.stroke();rwQ(c,-16,14,32,5,2,'#e6c98f')},
+ soba(c){rwQ(c,-23,0,46,18,4,'#8a4a2a');rwQ(c,-19,-3,38,12,3,'#e8cf8a');c.lineCap='round';for(const[w,f]of[[5,RWI_],[3,'#a88c70']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();for(let i=0;i<4;i++){c.moveTo(-15+i*3,2);c.bezierCurveTo(-14+i*8,-22+i*3,4+i*4,-20+i*3,14-i,2)}c.stroke()}c.fillStyle='#2c3b35';for(let i=0;i<6;i++)c.fillRect(-7+i*3,-11+i%2*4,5,1.8)},
+ budo(c){for(const[x,y]of[[-12,-6],[0,-7],[12,-6],[-7,3],[6,3],[0,12],[-1,20]])rwO(c,x,y,7.5,7.5,'#8a55d0');for(const[x,y]of[[-14,-8],[-2,-9],[10,-8],[-9,1],[4,1]])rwO(c,x,y,2,1.6,'#d5bcff',null);rwP(c,[[0,-14],[0,-24]],null,'#6a4a2a',3,0);rwP(c,[[0,-16],[14,-26,20,-13],[8,-10,0,-16]],'#6cbb3c')},
+ cha(c){rwP(c,[[-15,-8],[-13,20],[13,20],[15,-8]],'#e9f1ea');rwO(c,0,-8,15,5,'#9ccc4a');c.fillStyle='#3d8a4a';c.fillRect(-13.5,4,27,6);rwP(c,[[0,-14],[-4,-26,10,-25],[8,-16,0,-14]],'#4da63f')},
+ ebi(c){rwP(c,[[-19,14],[-22,0,-8,-4],[10,-10,16,-16],[24,-10,16,-2],[4,14,-8,18],[-16,20,-19,14]],'#f0a63c');c.fillStyle='#ffd98a';for(const[x,y]of[[-12,9],[-3,5],[6,-1],[12,-8],[-7,13],[1,10]]){c.beginPath();c.arc(x,y,2,0,7);c.fill()}rwP(c,[[14,-14],[14,-26],[20,-19],[27,-20],[21,-9]],'#f0533a')},
+ ie(c){rwQ(c,-15,0,30,20,1,'#fff1d4');rwP(c,[[0,-24],[22,4],[-22,4]],'#a5793f');c.strokeStyle='#7d5828';c.lineWidth=1.5;c.beginPath();for(let i=-2;i<3;i++){c.moveTo(i*2,-18+Math.abs(i)*3);c.lineTo(i*7,3)}c.stroke();rwQ(c,-5,9,10,11,1,'#8a4a2a')},
+ tulip(c){[['#ff5d6e',-12,-4],['#ffd23f',12,-3],['#ff8fd0',0,-11]].forEach(([f,x,y])=>{rwP(c,[[x,y+6],[x*.5,22]],null,'#3f9a45',4,0);rwP(c,[[x-8,y-9],[x-4,y-4],[x,y-12],[x+4,y-4],[x+8,y-9],[x+9,y+8,x,y+8],[x-9,y+8,x-8,y-9]],f)});rwP(c,[[-2,22],[-14,18,-14,8],[-4,12,-2,22]],'#5cbf5a')},
+ ice(c){rwP(c,[[-11,2],[0,25],[11,2]],'#e2a552');c.strokeStyle='#a96e28';c.lineWidth=1.3;c.beginPath();c.moveTo(-7,4);c.lineTo(3,18);c.moveTo(7,4);c.lineTo(-3,18);c.stroke();rwO(c,0,-1,13,7,'#ffe27a');rwO(c,0,-9,10,7,'#ffd23f');rwP(c,[[-6,-14],[0,-27,3,-24],[2,-18,6,-14]],'#ffe27a');rwKira(c,9,-15,6);rwKira(c,-9,-5,4)},
+ kyoryu(c){rwP(c,[[-22,8],[-24,-14,-4,-17],[8,-22,20,-12],[24,-6,22,-1],[2,1],[20,6],[14,14,2,12],[-8,18,-22,8]],'#f0e2c0');rwO(c,-4,-8,4.5,5,'#5a4a3a');rwO(c,16,-9,1.6,1.6,RWI_,null);c.fillStyle='#fff';c.strokeStyle=RWI_;c.lineWidth=1;for(let i=0;i<4;i++)rwP(c,[[4+i*4,-1],[6+i*4,4],[8+i*4,-1]],'#fff',RWI_,1)},
+ sensu(c){c.strokeStyle='#6a4a2a';c.lineWidth=2;for(let i=0;i<6;i++){const a=-2.75+i*.45;c.beginPath();c.moveTo(0,18);c.arc(0,18,36,a,a+.45);c.closePath();c.fillStyle=i%2?'#ffdf6b':'#e2503f';c.fill();c.stroke()}rwO(c,0,18,11,11,null,'#6a4a2a',2);rwO(c,-10,-3,5,5,'#fff',null);rwO(c,0,18,3,3,'#ffe14a')},
+ tako(c){rwP(c,[[-25,8],[25,8],[18,19],[-18,19]],'#e8cf8a');for(const x of[-14,0,14]){rwO(c,x,1,9.5,9.5,'#c9803a');rwP(c,[[x-8,-3],[x,-11,x+8,-3],[x+5,3,x,-1],[x-5,3,x-8,-3]],'#6d2f1a',null);c.fillStyle='#5cbf5a';c.fillRect(x-4,-6,3,2);c.fillRect(x+2,-4,3,2)}rwP(c,[[14,-5],[22,-24]],null,'#8a5a2a',2.5,0)},
+ pan(c){rwP(c,[[-19,-4],[-22,-20,0,-19],[22,-20,19,-4],[17,0],[17,19],[-17,19],[-17,0]],'#d98f45');rwP(c,[[-14,-4],[-16,-14,0,-14],[16,-14,14,-4],[12,0],[12,14],[-12,14],[-12,0]],'#ffe3ad',null)},
+ shika(c){c.lineCap='round';c.strokeStyle='#7d5828';c.lineWidth=3.5;c.beginPath();for(const s of[-1,1]){c.moveTo(s*5,-10);c.lineTo(s*11,-24);c.moveTo(s*9,-18);c.lineTo(s*17,-20)}c.stroke();for(const s of[-1,1])rwO(c,s*14,-5,7,4,'#c98a4a',RWI_,2,s*.4);rwP(c,[[-11,-8],[0,-16,11,-8],[10,10,5,17],[0,21,-5,17],[-10,10,-11,-8]],'#d69a58');for(const s of[-1,1])rwO(c,s*5,0,2,2.8,RWI_,null);rwO(c,0,14,4,3,RWI_,null);for(const s of[-1,1])rwO(c,s*3,-8,1.5,1.5,'#fff',null)},
+ shinju(c){rwP(c,[[-22,-4],[0,-28,22,-4],[0,2,-22,-4]],'#b9a4dc');rwP(c,[[-22,4],[0,24,22,4],[0,0,-22,4]],'#d6c8ee');rwO(c,0,0,9,9,'#fff');rwO(c,-3,-3,3,2.5,'#ffd9ec',null);rwKira(c,14,-12,6)},
+ dango:c=>rwDangoE(c,['#ff9fb8','#fff7e0','#8dc95a']),kibi:c=>rwDangoE(c,['#f6d98a','#f6d98a','#f6d98a']),
+ okono(c){rwO(c,0,5,23,15,'#4c5563');rwO(c,0,1,19,12,'#c9803a');rwO(c,0,-1,16,9,'#6d2f1a',null);c.strokeStyle='#fff3c4';c.lineWidth=2;c.beginPath();for(let i=-2;i<3;i++){c.moveTo(-12,i*3.5);c.lineTo(12,i*3.5-2)}c.stroke();c.fillStyle='#5cbf5a';for(const[x,y]of[[-7,-4],[5,-2],[0,3],[9,2],[-9,3]])c.fillRect(x,y,4,2.5)},
+ fugu(c){rwP(c,[[16,0],[26,-9],[26,9]],'#e2a552');rwO(c,0,0,19,17,'#fff');rwP(c,[[-19,-2],[-14,-19,0,-17],[14,-19,19,-2],[0,4,-19,-2]],'#8c9a6a');c.strokeStyle=RWI_;c.lineWidth=2;c.beginPath();for(let i=0;i<9;i++){const a=.2+i*.33;c.moveTo(Math.cos(a)*19,Math.sin(a)*17);c.lineTo(Math.cos(a)*24,Math.sin(a)*22)}c.stroke();for(const s of[-1,1])rwO(c,s*7-3,-4,3.5,4,'#fff',RWI_,1.5),rwO(c,s*7-3,-4,1.5,2,RWI_,null);rwO(c,-3,5,3.5,2.5,'#ff8f8f')},
+ onsen(c){rwO(c,0,12,23,11,'#8b7a66');rwO(c,0,10,18,7.5,'#6fd0e8');c.lineCap='round';for(const[w,f]of[[6,RWI_],[3.5,'#fff']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();for(const x of[-10,0,10]){c.moveTo(x,5);c.bezierCurveTo(x-8,-4,x+8,-10,x,-21)}c.stroke()}},
+ castella(c){rwP(c,[[-20,-6],[8,-14],[22,-6],[22,12],[-6,20],[-20,10]],'#ffdf6b');rwP(c,[[-20,-6],[8,-14],[22,-6],[-6,3]],'#a5602f');rwP(c,[[-6,3],[-6,20]],null,RWI_,2,0);c.fillStyle='#a5602f';c.fillRect(-19,8,12,3)},
+ suika(c){rwP(c,[[-24,-8],[0,-12,24,-8],[20,20,0,21],[-20,20,-24,-8]],'#3f9a45');rwP(c,[[-19,-6],[0,-9,19,-6],[15,14,0,15],[-15,14,-19,-6]],'#ff5a5a',null);c.fillStyle=RWI_;for(const[x,y]of[[-9,0],[0,-2],[9,0],[-5,7],[5,7]]){c.beginPath();c.ellipse(x,y,1.6,2.6,0,0,7);c.fill()}},
+ tamago(c){rwO(c,0,14,20,8,'#6fd0e8');rwP(c,[[0,-22],[15,-14,15,4],[14,17,0,17],[-14,17,-15,4],[-15,-14,0,-22]],'#fff4e0');rwO(c,0,3,8,7,'#ffb52e',null);rwO(c,-5,-10,3,4,'#fff',null)},
+ imo(c){c.save();c.rotate(-.5);rwP(c,[[-25,0],[-12,-15,6,-12],[20,-9,25,1],[14,13,-4,13],[-16,12,-25,0]],'#a8407a');rwP(c,[[4,-12],[14,-11,25,1],[14,12,2,13],[9,0,4,-12]],'#ffd95e');c.restore()},
+ pine(c){for(const[x,y]of[[-11,-20],[11,-20],[-5,-27],[5,-27],[0,-23]])rwP(c,[[x*.3,-6],[x-3,-14,x,y],[x+5,-12,x*.3+3,-6]],'#4da63f');rwO(c,0,7,13,15,'#ffc02e');c.save();c.beginPath();c.ellipse(0,7,12,14,0,0,7);c.clip();c.strokeStyle='#c98a00';c.lineWidth=1.5;c.beginPath();for(let i=-5;i<6;i++){c.moveTo(i*6-14,-8);c.lineTo(i*6+14,22);c.moveTo(i*6+14,-8);c.lineTo(i*6-14,22)}c.stroke();c.restore()},
+ sango(c){c.lineCap='round';for(const[w,f]of[[9,RWI_],[5.5,'#ff7a8a']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(0,20);c.lineTo(0,-16);c.moveTo(0,8);c.quadraticCurveTo(-14,4,-14,-12);c.moveTo(0,2);c.quadraticCurveTo(14,-2,14,-18);c.moveTo(-13,-2);c.lineTo(-21,-8);c.moveTo(13,-7);c.lineTo(21,-10);c.stroke()}rwP(c,[[-16,22],[0,14,16,22]],'#e8cf8a')}};
+function rwDon(c,su,wa,u){rwP(c,[[-23,-2],[-20,20,-9,20],[9,20],[20,20,23,-2]],wa);rwO(c,0,-2,23,8,'#fff');rwO(c,0,-2,19,6,su,null);c.strokeStyle=u?'#fffdf5':'#ffe9a8';c.lineWidth=2.5;c.beginPath();for(let i=0;i<4;i++){c.moveTo(-14+i*4,-3);c.quadraticCurveTo(-6+i*4,3,2+i*4,-2)}c.stroke();if(u){rwO(c,7,-5,8,4,'#d98f45')}else{rwO(c,-7,-6,6,4,'#d99a78');rwO(c,8,-5,5,4.5,'#fff');rwO(c,8,-5,2.2,2,'#ffb52e',null)}c.fillStyle='#4da63f';for(const[x,y]of[[0,-6],[2,-1],[-12,-1]])c.fillRect(x,y,3.5,2);c.strokeStyle='#ffffffcc';c.lineWidth=2.5;c.lineCap='round';c.beginPath();for(const x of[-8,6]){c.moveTo(x,-12);c.quadraticCurveTo(x+6,-17,x,-23)}c.stroke();c.strokeStyle='#ffffff66';c.lineWidth=2;c.beginPath();c.moveTo(-17,6);c.quadraticCurveTo(-14,14,-9,17);c.stroke()}
+function rwSaka(c,f,h){rwP(c,[[14,0],[25,-12],[23,0],[25,12]],f);rwP(c,[[-23,0],[-10,-17,16,-2],[16,2],[-10,17,-23,0]],f);rwP(c,[[-19,3],[-6,13,12,3],[-4,6,-19,3]],h,null);rwO(c,-14,-3,3,3,'#fff',RWI_,1.5);rwO(c,-14,-3,1.3,1.3,RWI_,null);rwP(c,[[-8,-7],[-5,0,-8,6]],null,RWI_,2,0);rwP(c,[[-2,-10],[4,-19],[8,-7]],f)}
+function rwKudamono(c,f,h,m=0){rwP(c,m===1?[[0,-14],[22,-18,20,4],[16,20,0,21],[-16,20,-20,4],[-22,-18,0,-14]]:[[0,-12],[16,-20,20,-2],[20,18,5,20],[0,18,-5,20],[-20,18,-20,-2],[-16,-20,0,-12]],f);rwO(c,-9,-4,4.5,6.5,h,null,1,.4);if(m===1)rwP(c,[[1,-13],[-6,2,2,18]],null,'#0003',2.5,0);if(m===2){c.fillStyle='#0002';for(const[x,y]of[[4,2],[10,8],[-3,11],[8,-5]]){c.beginPath();c.arc(x,y,1.4,0,7);c.fill()}}rwP(c,[[0,-12],[1,-22]],null,'#6a4a2a',3.5,0);rwP(c,[[1,-16],[10,-28,19,-19],[11,-12,1,-16]],'#6cbb3c')}
+function rwDangoE(c,l){rwP(c,[[-20,22],[18,-22]],null,'#b98a4a',3.5,0);l.forEach((f,i)=>{const x=-9+i*9,y=10-i*11;rwO(c,x,y,9,9,f);rwO(c,x-3,y-3,2.5,2,'#ffffffaa',null)})}
+const RWMB={};function rwMono(c,k,x,y,s=1){const q=k==='kutsu'?null:RWMB[k]||=m2Kami(60,60,c=>{c.translate(30,30);RWMO[k](c)},3);c.save();c.translate(x,y);c.scale(s,s);if(q)c.drawImage(q,-30,-30,60,60);else RWMO.kutsu(c);c.restore()}
+// ---- 地図 ----
+const RWKZ={l:null,t:new Map,z:{}},RWIR=[{l:['#b9e59a','#9ad870'],s:'#7fb458',w:'#53c3e6',f:'#dff6c8'},{l:['#86cf62','#63bd55'],s:'#4c9a43',w:'#2fa9e6',f:'#c9efaa'},{l:['#cdc866','#b4cc62'],s:'#8f9a3c',w:'#4aa6cf',f:'#f7e3a3'},{l:['#f3f8fc','#c3cfa2'],s:'#a4b4b8',w:'#4f9cc8',f:'#ffffff'}];
+// 山・木・家・畑の場所。線路と町をよけて、1回だけ決める
+function rwKazari(){if(RWKZ.l)return RWKZ.l;rwTsukuru();const R=rnd(31),l=[],G={},key=(x,y)=>(x/60|0)+'_'+(y/60|0),put=(x,y,r)=>{const k=key(x,y);(G[k]||=[]).push([x,y,r])},aki=(x,y,r)=>{const a=x/60|0,b=y/60|0;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const q of G[(a+i)+'_'+(b+j)]||[])if(Math.hypot(q[0]-x,(q[1]-y)*1.2)<q[2]+r)return false;return true};
+  for(const n of RWN)put(n.x,n.y,n.k==='t'?46:17);for(const e of RWE)for(let i=1;i<e.l.length;i++){const a=RWN[e.l[i-1]],b=RWN[e.l[i]];put((a.x+b.x)/2,(a.y+b.y)/2,13)}
+  const umi=(x,y,r)=>rwNaka(x-r,y)&&rwNaka(x+r,y)&&rwNaka(x,y-r)&&rwNaka(x,y+r*.6);const add=(k,x,y,r,s)=>{put(x,y,r);l.push({k,x,y,s,r:R()})};add('fuji',(138.73-127.4)*112,(45.9-35.3)*134,40,1);
+  for(let i=0;i<5200;i++){const x=R()*RWW,y=R()*RWHH,q=R(),y2=y<1180?.5:.4;if(umi(x,y,36)&&q<y2){if(aki(x,y,25))add('yama',x,y,25,.8+R()*.5)}else if(umi(x,y,16)){if(aki(x,y,11))add(q<.62?'ki':q<.8?'sugi':q<.9?'hata':'ie',x,y,q>.8?14:11,.8+R()*.45)}else if(i%9===0&&!rwNaka(x,y)&&!rwNaka(x-60,y)&&!rwNaka(x+60,y)&&!rwNaka(x,y-60)&&!rwNaka(x,y+60)&&aki(x,y,58))add(['nami','nami','nami','hune','kujira','kamome'][R()*6|0],x,y,58,1)}
+  return RWKZ.l=l.sort((a,b)=>a.y-b.y)}
+const rwKita=y=>y<1180;
+function rwKiE(c,q,S){const s=q.s,x=q.x,y=q.y,r=q.r,K=rwKita(y);c.fillStyle='#0002';c.beginPath();c.ellipse(x+2,y+1,11*s,4*s,0,0,7);c.fill();
+  if(q.k==='sugi'){c.fillStyle='#7a5535';c.fillRect(x-1.5,y-5*s,3,6*s);for(let i=0;i<3;i++){const w=(10-i*2.3)*s,b=y-4*s-i*7*s;rwP(c,[[x-w,b],[x,b-12*s],[x+w,b]],S===3&&K?(i?'#fff':'#e4eef4'):['#4da860','#2f8f4c','#4f8a48','#3f7a50'][S],'#2a4a3a88',1.2)}return}
+  c.fillStyle='#7a5535';c.fillRect(x-1.5,y-8*s,3,9*s);const f=S===0?(r<.62?['#ffb3cf','#ffd3e2']:['#7fcf6a','#b5e88f']):S===1?['#46ab52','#86d873']:S===2?[['#e8622f','#ff9a55'],['#f0a62a','#ffd062'],['#c93f34','#f0705c']][r*3|0]:K?['#e2ecf2','#fff']:['#7f9a5e','#a5bd80'];rwO(c,x,y-14*s,10*s,9.5*s,f[0],'#2a3a3a66',1.2);c.fillStyle=f[1];c.beginPath();c.arc(x-3*s,y-17*s,4.5*s,0,7);c.fill()}
+function rwYama(c,q,S){const s=q.s*(q.k==='fuji'?2.1:1),x=q.x,y=q.y+10,w=25*s,h=36*s,K=rwKita(y),F=q.k==='fuji',f=F?['#6f93c9','#5a7dba']:S===3&&K?['#cfdce6','#aebfcd']:[['#8fc07a','#6fa463'],['#5fae5a','#458f49'],['#cf8a45','#a9682f'],['#9aa487','#7d8a70']][S];c.fillStyle='#0002';c.beginPath();c.ellipse(x+4,y,w*1.1,6*s,0,0,7);c.fill();
+  rwP(c,[[x-w,y],[x-w*.4,y-h*.55,x-4*s,y-h],[x+3*s,y-h-2],[x+w*.5,y-h*.5,x+w,y],[x,y+4,x-w,y]],f[0],'#2a3a4a88',1.5);rwP(c,[[x+3*s,y-h],[x+w*.5,y-h*.5,x+w,y],[x+w*.4,y+2,x+4*s,y+1],[x+8*s,y-h*.45,x+3*s,y-h]],f[1],null);
+  if(F||q.s>1.05||S===3&&K){const u=F?.36:.3;rwP(c,[[x-w*.25,y-h*(1-u)],[x-4*s,y-h],[x+3*s,y-h-2],[x+w*.27,y-h*(1-u)],[x+w*.12,y-h*(1-u*.7)],[x+1,y-h*(1-u*1.250)],[x-w*.1,y-h*(1-u*.75)]],'#fff',null)}}
+// 町の建物。大きい町ほど高い
+function rwMachiE(c,n,S){const m=RWM[n.t],R=rnd(n.t*7+3),x=n.x,y=n.y,b=m[5].reduce((a,p)=>a+p[2],0),K=rwKita(y)&&S===3,N=b>17000?6:b>9000?5:b>5000?4:3;
+  c.fillStyle='#0003';c.beginPath();c.ellipse(x+2,y+9,38,19,0,0,7);c.fill();rwO(c,x,y+6,35,17,'#b98f5a','#5a4030',2);rwO(c,x,y+1,35,17,'#fff3d2','#5a4030',2);rwO(c,x,y+1,29,13,'#ffe2a6',null);
+  const ro=['#e8604c','#3f8fd0','#f0a52e','#4fae6a','#9a72d8','#e07aa0'],l=[];for(let i=0;i<N;i++)l.push([x-24+i*(48/(N-1)),y-3-(i%2?5:0)+R()*2,i]);l.sort((a,b)=>a[1]-b[1]);
+  for(const[X,Y,i]of l){const h=(N>4&&i%2?30+R()*(b/900):12+R()*7),w=11+R()*2,f=ro[(i+n.t)%6];if(h>26){rwQ(c,X-w/2,Y-h,w,h+3,1,['#dfe9f2','#cfdcea','#f3e6d4'][i%3],'#3f4a5a',1.3);c.fillStyle='#5b86ad';for(let q=0;q<h/7-1;q++)for(const a of[-3.5,.5])c.fillRect(X+a,Y-h+4+q*6.5,3,3.5);if(K){c.fillStyle='#fff';c.fillRect(X-w/2,Y-h-2,w,3)}}
+    else{rwQ(c,X-w/2,Y-h*.7,w,h*.7+3,1,'#fff8ea','#4a3a34',1.3);rwP(c,[[X-w*.72,Y-h*.65],[X,Y-h*1.250],[X+w*.72,Y-h*.65]],K?'#fff':f,'#4a3a34',1.3);c.fillStyle='#8a5a3a';c.fillRect(X-2,Y-3,4,6)}}
+  // 名物の丸い看板
+  c.strokeStyle='#5a4030';c.lineWidth=3;c.beginPath();c.moveTo(x,y+2);c.lineTo(x,y-18);c.stroke();rwO(c,x,y-32,17.5,17.5,'#fff','#5a4030',2.2);rwMono(c,m[3],x,y-32,.6)}
+function rwMasuE(c,k,x,y,r=14){const[f,g]=RWMC[k];rwO(c,x,y+3.5,r,r,g,'#2c2630',1.8);rwO(c,x,y,r,r,f,'#2c2630',1.8);c.save();c.translate(x,y);c.scale(r/14,r/14);c.strokeStyle='#ffffff77';c.lineWidth=2;c.beginPath();c.arc(0,0,11,3.5,5.2);c.stroke();c.lineCap=c.lineJoin='round';
+  if(k==='b'){rwO(c,0,0,8,8,'#ffd23f','#8a5a00',1.3);c.fillStyle='#8a5a00';c.fillRect(-4.5,-1.3,9,2.6);c.fillRect(-1.3,-4.5,2.6,9)}
+  else if(k==='r'){c.strokeStyle='#fff';c.lineWidth=3.5;c.beginPath();c.moveTo(-5,6);c.lineTo(3,-2);c.stroke();c.lineWidth=2.8;c.beginPath();c.arc(4,-4,4,.4,5);c.stroke()}
+  else if(k==='c'){c.rotate(-.2);rwQ(c,-5,-7,10,14,2,'#fff','#8a6200',1.2);rwKira(c,0,0,5,'#f09a1a')}
+  else if(k==='s'){rwP(c,[[-7,-2],[7,-2],[5,7],[-5,7]],'#fff',null);c.fillStyle='#ffe14a';c.fillRect(-8,-6,16,4)}
+  else{c.strokeStyle='#fff';c.lineWidth=2.6;c.beginPath();c.moveTo(-7,-3);c.lineTo(6,-3);c.moveTo(2,-7);c.lineTo(6,-3);c.moveTo(7,4);c.lineTo(-6,4);c.moveTo(-2,8);c.lineTo(-6,4);c.stroke()}c.restore()}
+const rwMichi=(c,l)=>{c.beginPath();l.forEach((n,i)=>{const q=RWN[n];i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y)})};
+// x0,y0 から w×h の広さの地図を描く（S=季節）
+function rwChizu(c,S,x0,y0,w,h,mi){const I=RWIR[S],mi2=(x,y,r)=>x>x0-r&&x<x0+w+r&&y>y0-r&&y<y0+h+r;c.fillStyle=I.w;c.fillRect(x0,y0,w,h);c.lineJoin='round';
+  for(const[l,f]of[[62,'#ffffff1c'],[40,'#ffffff2a'],[20,'#ffffff55']]){rwRikuAll(c,8);c.strokeStyle=f;c.lineWidth=l;c.stroke()}
+  rwRikuAll(c,13);c.fillStyle='#8a6a48';c.fill();c.strokeStyle='#5a4030';c.lineWidth=3;c.stroke();rwRikuAll(c,8);c.fillStyle='#c79c66';c.fill();rwRikuAll(c,0);const g=c.createLinearGradient(0,0,0,RWHH);if(S===3){g.addColorStop(0,'#fafdff');g.addColorStop(.5,'#e8f0f2');g.addColorStop(.62,I.l[1]);g.addColorStop(1,'#a9cf80')}else if(S===2){g.addColorStop(0,'#dcc25e');g.addColorStop(.55,I.l[1]);g.addColorStop(1,'#9fca62')}else{g.addColorStop(0,I.l[0]);g.addColorStop(1,I.l[1])}c.fillStyle=g;c.fill();c.strokeStyle='#4a3a30';c.lineWidth=2;c.stroke();
+  c.save();rwRikuAll(c,0);c.clip();c.strokeStyle='#ffffff66';c.lineWidth=7;rwRikuAll(c,3);c.stroke();const R=rnd(9);for(let i=0;i<420;i++){const x=R()*RWW,y=R()*RWHH,r=20+R()*40;if(mi2(x,y,r)){c.fillStyle=i%2?'#ffffff1e':'#00000010';c.beginPath();c.ellipse(x,y,r,r*.5,0,0,7);c.fill()}else R}c.restore();
+  // 線路
+  for(const e of RWE){if(!e.l.some(n=>mi2(RWN[n].x,RWN[n].y,70)))continue;if(e.f==='s'){c.setLineDash?.([3,11]);c.lineCap='round';c.strokeStyle='#ffffffdd';c.lineWidth=5;rwMichi(c,e.l);c.stroke();c.setLineDash?.([]);continue}c.lineCap='round';if(e.f==='b'){c.strokeStyle='#5a3a3a';c.lineWidth=22;rwMichi(c,e.l);c.stroke();c.strokeStyle='#e8745a';c.lineWidth=18;c.stroke()}else{c.strokeStyle='#00000026';c.lineWidth=17;rwMichi(c,e.l);c.stroke()}
+    c.strokeStyle='#d9c6a4';c.lineWidth=13;c.stroke();c.lineCap='butt';c.setLineDash?.([3,6]);c.strokeStyle='#8d6844';c.lineWidth=11;c.stroke();c.setLineDash?.([]);c.lineCap='round';c.strokeStyle='#55606c';c.lineWidth=7;c.stroke();c.strokeStyle='#d9c6a4';c.lineWidth=4;c.stroke()}
+  if(!mi)for(const q of rwKazari()){if(!mi2(q.x,q.y,90))continue;if(q.k==='yama'||q.k==='fuji')rwYama(c,q,S);else if(q.k==='ki'||q.k==='sugi')rwKiE(c,q,S);
+    else if(q.k==='hata'){const f=S===3&&rwKita(q.y)?['#fff','#e6eef2']:[['#cfe98f','#a9d46a'],['#8fd860','#6cc24e'],['#f0d060','#dcb440'],['#c9b98a','#b5a474']][S];c.save();c.translate(q.x,q.y);c.rotate((q.r-.5)*.4);rwQ(c,-14,-9,28,18,3,f[0],'#5a6a3a88',1.2);c.fillStyle=f[1];for(let i=0;i<4;i++)c.fillRect(-12,-7+i*4.5,24,2);c.restore()}
+    else if(q.k==='ie'){const x=q.x,y=q.y,k=S===3&&rwKita(y);rwQ(c,x-6,y-6,12,9,1,'#fff8ea','#4a3a34',1.2);rwP(c,[[x-9,y-5],[x,y-14],[x+9,y-5]],k?'#fff':['#d9604c','#4f86b8','#8a6a4a'][q.r*3|0],'#4a3a34',1.2)}
+    else if(q.k==='nami'){c.strokeStyle='#ffffff66';c.lineWidth=2.5;c.lineCap='round';c.beginPath();for(let i=0;i<3;i++){c.moveTo(q.x-14+i*4,q.y+i*9);c.quadraticCurveTo(q.x-7+i*4,q.y-6+i*9,q.x+i*4,q.y+i*9);c.quadraticCurveTo(q.x+7+i*4,q.y-6+i*9,q.x+14+i*4,q.y+i*9)}c.stroke()}
+    else if(q.k==='hune'){rwP(c,[[q.x-17,q.y],[q.x+19,q.y],[q.x+12,q.y+10],[q.x-12,q.y+10]],'#e8604c');rwP(c,[[q.x-1,q.y-3],[q.x-1,q.y-27],[q.x-16,q.y-3]],'#fff');rwP(c,[[q.x+2,q.y-3],[q.x+2,q.y-22],[q.x+13,q.y-3]],'#ffe14a');c.strokeStyle='#ffffffaa';c.lineWidth=2;c.beginPath();c.moveTo(q.x-22,q.y+13);c.lineTo(q.x+22,q.y+13);c.stroke()}
+    else if(q.k==='kujira'){rwP(c,[[q.x-24,q.y+6],[q.x-22,q.y-14,q.x,q.y-13],[q.x+16,q.y-10,q.x+20,q.y-1],[q.x+28,q.y-12],[q.x+32,q.y-2],[q.x+24,q.y+7]],'#4a6fa5');rwO(c,q.x-13,q.y-2,1.8,2,'#fff',null);c.strokeStyle='#e8f8ff';c.lineWidth=3;c.beginPath();c.moveTo(q.x-6,q.y-15);c.quadraticCurveTo(q.x-7,q.y-26,q.x-15,q.y-24);c.moveTo(q.x-6,q.y-15);c.quadraticCurveTo(q.x-5,q.y-26,q.x+3,q.y-24);c.stroke()}
+    else{c.strokeStyle='#fff';c.lineWidth=3;c.lineCap='round';c.beginPath();for(const[a,b]of[[0,0],[22,9]]){c.moveTo(q.x+a-9,q.y+b-4);c.quadraticCurveTo(q.x+a-4,q.y+b-8,q.x+a,q.y+b);c.quadraticCurveTo(q.x+a+4,q.y+b-8,q.x+a+9,q.y+b-4)}c.stroke()}}
+  for(const n of RWN)if(n.k!=='t'&&mi2(n.x,n.y,20))rwMasuE(c,n.k,n.x,n.y,mi?19:14);
+  if(!mi)for(const n of RWN)if(n.k==='t'&&mi2(n.x,n.y,70))rwMachiE(c,n,S)}
+// 見えている板だけ描く。1こまに新しく描くのは2枚まで（最初だけ全部）
+function rwChizuE(c,S,x0,y0,x1,y1,zen){const M=RWKZ.t;let n=0;for(let y=Math.floor(y0/RWTL);y*RWTL<y1;y++)for(let x=Math.floor(x0/RWTL);x*RWTL<x1;x++){const k=S+'_'+x+'_'+y;let q=M.get(k);if(q){M.delete(k);M.set(k,q)}else{if(!zen&&n>1){c.fillStyle=RWIR[S].w;c.fillRect(x*RWTL,y*RWTL,RWTL,RWTL);continue}n++;q=m2Kami(RWTL,RWTL,b=>{b.translate(-x*RWTL,-y*RWTL);rwChizu(b,S,x*RWTL,y*RWTL,RWTL,RWTL)});M.set(k,q);while(M.size>18){const o=M.keys().next().value,z=M.get(o);z.width=z.height=0;M.delete(o)}}c.drawImage(q,x*RWTL,y*RWTL,RWTL+.6,RWTL+.6)}}
+// 全体図（小さいので、山や木は描かない）
+const RWZK=.196,rwZenE=S=>RWKZ.z[S]||(RWKZ.z={[S]:m2Kami(420,432,c=>{c.scale(RWZK,RWZK);rwChizu(c,S,0,0,RWW,RWHH,1)})})[S];
+// ---- 汽車 ----  スニーカーの形の機関車。ci=キャラの番号 mu=向き run=走っている uk=海の上
+function rwKisha(c,x,y,ci,mu,T,o={}){const f=RWC4[ci],g=RWCD[ci],s=o.s||1,b=calm?0:Math.sin(T*(o.run?26:3))*(o.run?1.2:.7);c.save();c.translate(x,y);c.scale(s*mu,s);c.fillStyle='#0004';c.beginPath();c.ellipse(0,3,31,6,0,0,7);c.fill();
+  if(o.uk){rwP(c,[[-33,-6],[35,-6],[25,5],[-24,5]],'#fff');c.fillStyle='#3f9ff5';c.fillRect(-28,-3,58,3)}
+  c.save();c.translate(0,b);
+  // 靴箱の荷車
+  if(o.ni){c.fillStyle='#4a3a34';c.fillRect(-42,-7,14,3);rwQ(c,-66,-20,28,15,2,'#df6a2a');rwQ(c,-68,-24,32,6,2,'#ff8f45');o.ni.slice(0,3).forEach((m,i)=>rwMono(c,RWM[m][3],-60+i*9,-29,.32))}
+  // 本体：かかとが運転席、つま先が前
+  rwP(c,[[-27,-9],[-29,-34],[-24,-37,-15,-36],[-9,-33],[-3,-27,6,-23],[20,-20,27,-15],[31,-11,29,-7],[-26,-7]],f);rwP(c,[[-27,-14],[-28,-24],[-12,-20,-4,-10],[-26,-9]],g,null);rwP(c,[[14,-20],[29,-18,30,-8],[17,-8],[19,-15,14,-20]],'#fff');
+  c.strokeStyle='#fff';c.lineWidth=2.8;c.lineCap='round';c.beginPath();for(let i=0;i<3;i++){c.moveTo(-6+i*6,-28+i*3.3);c.lineTo(-3+i*6,-20+i*2.5)}c.stroke();
+  rwP(c,[[-29,-10],[30,-10],[34,-9,32,-3],[-29,-3],[-32,-6,-29,-10]],'#fff');c.fillStyle=f;c.fillRect(-27,-7,56,1.8);
+  // えんとつ
+  rwP(c,[[8,-23],[7,-35],[17,-35],[16,-21]],'#4c5563');rwQ(c,5,-39,14,5,2,'#ffd23f');rwO(c,31,-14,3.2,3.2,'#fff6b0');c.restore();
+  c.save();c.translate(-17,-42+b);c.scale(mu,1);c.drawImage(tuKaoE(ci,o.kao||0),-14,-14,28,28);c.restore();
+  if(!o.uk)for(const X of o.ni?[-60,-45,-19,0,19]:[-19,0,19]){const r=X<-30?4.5:6.5;c.save();c.translate(X,-1);rwO(c,0,0,r,r,'#4c5563',RWI_,2);c.rotate(calm?0:o.run?T*14:0);c.strokeStyle='#ffd23f';c.lineWidth=1.8;c.beginPath();c.moveTo(-r+1.5,0);c.lineTo(r-1.5,0);c.moveTo(0,-r+1.5);c.lineTo(0,r-1.5);c.stroke();c.restore()}c.restore();
+  if(!calm)for(let i=0;i<3;i++){const u=(T*(o.run?1.9:.5)+i/3)%1;c.globalAlpha=(1-u)*(o.run?.85:.5);rwO(c,x+mu*(12-(o.run?u*34:u*5))*s,y-(40+u*24)*s,(3+u*7)*s,(3+u*6)*s,'#fff',null);c.globalAlpha=1}}
+// ---- もつれっこ ----  からまった靴ひもの子。k 0=小 1=大 2=虹
+function rwMotsure(c,x,y,k,T,s=1){const f=[['#f08a3c','#b8561a'],['#8d5fd0','#51308c'],['#ff6f8e','#c23a60']][k],z=s*(k===1?1.5:1),w=calm?0:T;c.save();c.translate(x,y+(calm?0:Math.sin(T*4)*2.5));c.scale(z,z);c.lineCap='round';
+  for(const[l,g]of[[6.5,RWI_],[4,f[0]]]){c.strokeStyle=g;c.lineWidth=l;c.beginPath();for(const d of[-1,1]){c.moveTo(d*11,2);c.quadraticCurveTo(d*24,-2+Math.sin(w*5+d)*5,d*23,-15+Math.sin(w*5+d)*4);c.moveTo(d*5,11);c.quadraticCurveTo(d*8,18,d*6+Math.sin(w*6+d)*3,20)}c.stroke()}
+  for(const d of[-1,1]){rwQ(c,d*23-2.5,-21+Math.sin(w*5+d)*4,5,8,1.5,'#eef3f7',RWI_,1.5)}
+  rwO(c,0,0,15,14,f[1]);const N=k===2?REN:[f[0],f[0],f[0],f[0],f[0],f[0]];c.save();c.beginPath();c.arc(0,0,14.5,0,7);c.clip();for(let i=0;i<6;i++){c.save();c.rotate(i*.95+.3);for(const[l,g]of[[6,f[1]],[4,N[i]]]){c.strokeStyle=g;c.lineWidth=l;c.beginPath();c.ellipse(0,(i-2.5)*4.5,17,6,0,0,7);c.stroke()}c.restore()}c.restore();rwO(c,0,0,15,14,null);
+  // りぼん
+  for(const d of[-1,1])rwP(c,[[0,-13],[d*12,-25,d*14,-15],[d*10,-9,0,-13]],N[d>0?1:0]);rwO(c,0,-13,3.5,3.5,'#fff');
+  for(const d of[-1,1]){rwO(c,d*5.5,-1,4.6,5,'#fff',RWI_,1.6);rwO(c,d*5.5+Math.sin(w*1.5)*1.4,0,2.2,2.6,RWI_,null);if(k===1)rwP(c,[[d*1.5,-5],[d*10,-9]],null,RWI_,2.6,0)}
+  if(k===2)rwP(c,[[-4,6],[0,11,4,6]],'#fff',RWI_,1.6);else{rwP(c,[[-6,7],[0,k?4:11,6,7]],null,RWI_,2,0);rwP(c,[[2,7.5],[4,11],[6,7]],'#fff',RWI_,1.2)}c.restore()}
+// ---- 立体のサイコロ ----  6つの面を本当に回して、見える面だけ描く。v=出た目 u=0〜1（1で止まる）
+const RWSD=[[[0,0]],[[-1,-1],[1,1]],[[-1,-1],[0,0],[1,1]],[[-1,-1],[1,1],[1,-1],[-1,1]],[[-1,-1],[1,1],[0,0],[1,-1],[-1,1]],[[-1,-1],[1,1],[1,-1],[-1,1],[-1,0],[1,0]]],RWMN=[[0,0,1,1],[1,0,0,2],[0,1,0,3],[0,-1,0,4],[-1,0,0,5],[0,0,-1,6]];
+function rwSaikoro(c,x,y,r,v,u,n=0,col='#fff'){const e=1-(1-Math.min(1,u))**3,k=1-e,B={1:[0,0],2:[0,-Math.PI/2],3:[Math.PI/2,0],4:[-Math.PI/2,0],5:[0,Math.PI/2],6:[Math.PI,0]}[v],rz=k*3;
+  const R=p=>{let[a,b,d]=p;const by=Math.cos(B[1]+k*(7+n)),sy=Math.sin(B[1]+k*(7+n));[a,d]=[a*by+d*sy,-a*sy+d*by];const bx=Math.cos(B[0]+k*(9+n*2)),q=Math.sin(B[0]+k*(9+n*2));[b,d]=[b*bx-d*q,b*q+d*bx];const g=.5,h=.42;[a,d]=[a*Math.cos(h)+d*Math.sin(h),-a*Math.sin(h)+d*Math.cos(h)];[b,d]=[b*Math.cos(g)+d*Math.sin(g),-b*Math.sin(g)+d*Math.cos(g)];const z=Math.cos(rz),w=Math.sin(rz);return[a*z-b*w,a*w+b*z,d]};
+  c.save();c.translate(x,y);c.fillStyle='#0004';c.beginPath();c.ellipse(4,r*1.350,r*1.2,r*.34,0,0,7);c.fill();c.translate(0,-Math.abs(Math.sin(k*9))*k*60);
+  for(const[a,b,d,m]of RWMN){const N=R([a,b,d]);if(N[2]<=.02)continue;const U=R(a?[0,1,0]:[1,0,0]),V=R(a?[0,0,1]:b?[0,0,1]:[0,1,0]);c.save();c.transform(U[0]*r,U[1]*r,V[0]*r,V[1]*r,N[0]*r,N[1]*r);const L=.62+N[2]*.38-(N[1]>.3?.12:0);c.beginPath();c.roundRect(-1,-1,2,2,.2);c.fillStyle=col;c.fill();c.fillStyle='rgba(40,30,60,'+(1-L)*.75+')';c.fill();c.strokeStyle=RWI_;c.lineWidth=.09;c.stroke();for(const[p,q]of RWSD[m-1]){c.beginPath();c.arc(p*.52,q*.52,m===1?.32:.19,0,7);c.fillStyle=m===1?'#e8402f':RWI_;c.fill()}c.restore()}c.restore()}
+// ---- カードの絵 ----
+const RWCI={d3:c=>[[-9,6],[9,6],[0,-9]].forEach(([x,y],i)=>rwMiniS(c,x,y,3-i)),d4:c=>[[-9,8],[9,8],[-9,-9],[9,-9]].forEach(([x,y],i)=>rwMiniS(c,x,y,i+1)),d5:c=>{rwKira(c,0,-2,24,'#ffe14a');[[-13,9],[0,9],[13,9],[-7,-6],[7,-6]].forEach(([x,y],i)=>rwMiniS(c,x,y,i+1,6))},ar(c){rwQ(c,-17,-14,34,28,8,'#4c5563');rwQ(c,-12,-9,24,13,3,'#c8f0a8');c.fillStyle=RWI_;c.font='13px '+FONT;c.textAlign='center';c.fillText('1-6',0,2);rwO(c,-7,9,2.5,2.5,'#ff6f5e',null);rwO(c,7,9,2.5,2.5,'#ffe14a',null)},
+ tn(c){[[-12,12,.4],[-2,-1,.4],[9,-13,.4]].forEach(([x,y,r],i)=>{c.save();c.translate(x,y);c.rotate(r);rwO(c,0,-3,5,7,['#ff9f45','#ff8f45','#ff6f35'][i]);rwO(c,0,7,3.5,3.5,'#ff8f45');c.restore()})},fu(c){for(const[x,y,f]of[[-9,-12,'#ff6f8e'],[9,-12,'#4ab8f0'],[0,-17,'#ffd23f']]){c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y+7);c.lineTo(0,10);c.stroke();rwO(c,x,y,8,9,f)}mgKutsu(c,azS('gt'),0,13,.2)},ho(c){rwQ(c,-15,-6,30,24,2,'#ffe9bd');rwP(c,[[-20,-5],[0,-21],[20,-5]],'#ff6b2c');c.fillStyle='#df4a14';c.fillRect(-15,-2,30,6);c.fillStyle='#fff';c.font='7px '+FONT;c.textAlign='center';c.fillText('OLD ORDER',0,3.5,28);rwQ(c,-5,7,10,11,1,'#5b86ad')},
+ ir(c){rwYaji(c,-1,-7,'#35b6ef');c.save();c.scale(-1,-1);rwYaji(c,-1,-7,'#ff6f5e');c.restore()},fe(c){rwO(c,4,5,13,11,'#ffd23f');rwP(c,[[-4,-6],[-22,-9],[-22,1],[-6,2]],'#ffd23f');rwO(c,5,4,4,4,RWI_,null);c.strokeStyle='#ff6f5e';c.lineWidth=2.5;c.beginPath();for(const a of[-1.9,-1.4,-.9]){c.moveTo(4+Math.cos(a)*15,5+Math.sin(a)*15);c.lineTo(4+Math.cos(a)*22,5+Math.sin(a)*22)}c.stroke()},kj(c){rwP(c,[[-11,22],[-11,-22]],null,RWI_,4,0);rwP(c,[[-10,-21],[17,-15],[-10,-2]],'#ff5a5a');c.fillStyle='#fff';c.font='15px '+FONT;c.textAlign='center';c.fillText('?',-3,-7);rwO(c,-11,22,8,3,'#8a6a48')},
+ ch(c){rwQ(c,-18,-16,36,32,3,'#c96a35');rwQ(c,-15,-14,14,28,1,'#fff');rwQ(c,1,-14,14,28,1,'#fff');rwMono(c,'ringo',-8,-5,.25);c.fillStyle='#9ab';for(const y of[6,10])c.fillRect(-13,y,10,1.8);rwQ(c,4,-9,8,8,1,'#ffd23f',RWI_,1.2);c.fillRect(3,4,10,2);c.fillRect(3,8,8,2)},do(c){rwO(c,0,9,23,10,'#8a5a35');rwO(c,-4,6,9,3,'#b98055',null);for(const[x,y]of[[-14,-5],[0,-13],[14,-6]])rwP(c,[[x,y-8],[x+7,y+4,x,y+5],[x-7,y+4,x,y-8]],'#8a5a35')},mu(c){c.lineCap='round';for(const[w,f]of[[9,RWI_],[5.5,'#ff9f45']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.ellipse(-10,-4,9,7,.5,0,7);c.stroke();c.beginPath();c.ellipse(10,-4,9,7,-.5,0,7);c.stroke();c.beginPath();c.moveTo(-3,2);c.lineTo(-11,19);c.moveTo(3,2);c.lineTo(11,19);c.stroke()}rwO(c,0,-1,6,6,'#ff9f45')},
+ fk(c){rwP(c,[[-10,20],[-14,2],[-19,-7],[-14,-9],[-9,-2],[-9,-18],[-4,-18],[-3,-5],[-1,-21],[4,-21],[4,-5],[8,-18],[12,-17],[11,0],[14,-7],[18,-5],[11,20]],'#fff');c.fillStyle='#e8604c';c.fillRect(-10.5,14,21.5,6)},mi(c){mgKutsu(c,azS('gt'),0,6,.24);rwQ(c,-6,-20,24,8,3,'#a5713a');c.fillStyle='#ffe9bd';c.fillRect(-4,-12,20,5);rwKira(c,-14,-10,9,'#ffe14a');rwKira(c,17,15,6)},us(c){c.save();c.scale(-1,1);mgKutsu(c,azS('gt'),0,8,.24);c.restore();c.strokeStyle='#ff5a5a';c.lineWidth=5;c.lineCap='round';c.beginPath();c.arc(0,-6,12,-.3,Math.PI,true);c.stroke();rwP(c,[[-19,-8],[-5,-8],[-12,3]],'#ff5a5a',null)},fb(c){const R=rnd(4);for(let i=0;i<13;i++){c.save();c.translate(R()*42-21,R()*42-21);c.rotate(R()*6);rwQ(c,-4,-3,8,6,1,['#ff6f8e','#ffd23f','#4ab8f0','#58c76f','#fff'][i%5],RWI_,1.2);c.restore()}},
+ ba(c){rwP(c,[[-18,-18],[0,-24],[18,-18],[17,10,0,23],[-17,10,-18,-18]],'#58c76f');rwP(c,[[-6,-12],[4,-12],[4,2],[12,6],[12,12],[-6,12]],'#ffd23f')},ka(c){rwP(c,[[-22,2],[-20,-20,0,-20],[20,-20,22,2],[15,-3,11,2],[5,-3,0,2],[-5,-3,-11,2],[-16,-3,-22,2]],'#ff9f45');rwP(c,[[0,2],[0,17],[1,23,7,20]],null,RWI_,3.5,0);rwO(c,0,-10,5,5,'#ffe14a',null)},hp(c){c.save();c.rotate(.7);rwP(c,[[-2.5,-4],[2.5,-4],[0,24]],'#cfd8e0');rwO(c,0,-10,9,9,'#ff6f8e');rwO(c,-3,-13,2.5,2.5,'#fff',null);c.restore()},bt(c){rwP(c,[[-8,-22],[8,-22],[7,2],[16,8],[21,15,12,19],[2,19],[-9,12,-8,2]],'#4ab8f0');c.fillStyle='#fff';c.fillRect(-7,-17,14,4);c.fillRect(-7,-9,14,4);rwP(c,[[14,-10],[22,-10]],null,'#ff6f5e',3,0);rwP(c,[[18,-15],[24,-10],[18,-5]],null,'#ff6f5e',3,0)},
+ hg(c){c.save();c.rotate(-.2);rwKira(c,0,0,1,'#fff');rwP(c,Array.from({length:20},(_,i)=>{const a=i*.314,r=i%2?17:23;return[Math.cos(a)*r,Math.sin(a)*r]}),'#ff5a5a');c.fillStyle='#fff';c.textAlign='center';c.font='22px '+FONT;c.fillText('1/2',0,8);c.restore()},wa(c){c.strokeStyle=RWI_;c.lineWidth=3.5;c.beginPath();c.arc(0,-3,15,Math.PI,0);c.stroke();rwP(c,[[-22,-3],[22,-3],[16,19],[-16,19]],'#e2a552');c.strokeStyle='#a96e28';c.lineWidth=2;c.beginPath();for(const x of[-10,0,10]){c.moveTo(x,-2);c.lineTo(x*.8,18)}c.moveTo(-19,8);c.lineTo(19,8);c.stroke()},no(c){rwP(c,[[-23,-17],[23,-17]],null,'#8a5a2a',5,0);for(const x of[-20,-6,8])rwQ(c,x,-15,13,29,1,'#3b6fb8');c.fillStyle='#fff';c.font='15px '+FONT;c.textAlign='center';c.fillText('OO',0,5)},
+ oi(c){rwP(c,[[-8,-12],[-24,4,-17,20],[17,20],[24,4,8,-12]],'#ffcf33');rwP(c,[[-11,-22],[0,-17],[11,-22],[8,-12],[-8,-12]],'#ffcf33');rwQ(c,-10,-14,20,5,2,'#e8402f');c.fillStyle='#b3261a';c.font='19px '+FONT;c.textAlign='center';c.fillText('大',0,13)},fv(c){rwP(c,[[-9,20],[-9,4]],null,RWI_,4,0);rwP(c,[[9,20],[9,4]],null,RWI_,4,0);rwQ(c,-22,-18,44,25,4,'#e8402f');for(let i=0;i<8;i++)rwO(c,-18+i%4*12,i<4?-15:4,2,2,'#ffe14a',null);rwKira(c,0,-6,10,'#ffe14a')},ck(c){rwP(c,[[-9,-22],[7,-22],[6,3],[15,8],[20,15,11,19],[1,19],[-10,12,-9,3]],'#ff8fb0');c.fillStyle='#fff';c.fillRect(-8,-18,15,5);rwO(c,-13,10,9,9,'#ffd23f');rwKira(c,-13,10,5)},me(c){rwQ(c,-20,0,40,20,2,'#c98a4a');rwMono(c,'ringo',-10,-6,.4);rwMono(c,'mikan',8,-6,.4);rwMono(c,'budo',0,-13,.36);rwQ(c,-20,3,40,6,1,'#e2a552')},
+ nk(c){c.drawImage(tuKaoE(0,2),-24,-4,24,24);c.drawImage(tuKaoE(2,2),0,-4,24,24);c.fillStyle='#ff5a7d';c.font='20px '+FONT;c.textAlign='center';c.fillText('♥',0,-7)},te(c){c.strokeStyle='#ffb52e';c.lineWidth=4;c.lineCap='round';c.beginPath();for(let i=0;i<8;i++){const a=i*.785;c.moveTo(Math.cos(a)*15,Math.sin(a)*15-6);c.lineTo(Math.cos(a)*20,Math.sin(a)*20-6)}c.stroke();rwO(c,0,-6,12,12,'#ffe14a');for(const s of[-1,1])rwO(c,s*4,-8,1.5,2,RWI_,null);rwP(c,[[-4,-3],[0,1,4,-3]],null,RWI_,2,0);mgKutsu(c,azS('gt'),0,17,.17)}};
+const rwMiniS=(c,x,y,v,r=8)=>{rwQ(c,x-r,y-r,r*2,r*2,r*.3,'#fff',RWI_,1.8);for(const[a,b]of RWSD[v-1])rwO(c,x+a*r*.5,y+b*r*.5,v===1?r*.28:r*.18,v===1?r*.28:r*.18,v===1?'#e8402f':RWI_,null)},rwYaji=(c,x,y,f)=>rwP(c,[[-19,y-4],[5,y-4],[5,y-10],[20,y+1],[5,y+12],[5,y+5],[-19,y+5]],f);
+// カード名の切れ目：字の種類が変わる所で、まんなかに近い所
+const rwKire=s=>{const y=q=>/[ぁ-ん]/.test(q)?1:/[ァ-ヶー]/.test(q)?2:3;let b=Math.ceil(s.length/2),m=9;for(let i=2;i<s.length-1;i++)if(y(s[i])!==y(s[i-1])&&!(y(s[i])===1&&y(s[i-1])===3)||s[i-1]==='の'){const d=Math.abs(i-s.length/2);if(d<m&&i<8&&s.length-i<8){m=d;b=i}}return b};
+const RWCB={},RWCT=k=>RWCE[k]?['#ff8a78','#c23d30']:['ba','ka','hp','bt','te'].includes(k)?['#8fe0a0','#2c8a45']:['hg','wa','no','oi','fv','ck','me','nk','ch'].includes(k)?['#ffe07a','#b98500']:['#9ad4ff','#1f66ad'];
+// カード1枚。w=横の大きさ（縦は1.3倍）
+function rwFuda(c,k,x,y,w,sel){const h=w*1.3,q=RWCB[k]||=m2Kami(80,104,c=>{const[a,b]=RWCT(k);rwQ(c,2,2,76,100,9,b,RWI_,2.5);rwQ(c,6,6,68,92,6,'#fffaf0',null);const g=c.createLinearGradient(0,8,0,70);g.addColorStop(0,a);g.addColorStop(1,'#fff');c.fillStyle=g;c.beginPath();c.roundRect(9,9,62,60,5);c.fill();c.save();c.translate(40,39);c.scale(1.080,1.080);RWCI[k](c);c.restore();c.fillStyle=RWI_;c.textAlign='center';const s=t(RWC[k][0]);if(s.length>6&&lang!=='en'){c.font='14.5px '+FONT;const m=rwKire(s);c.fillText(s.slice(0,m),40,82,64);c.fillText(s.slice(m),40,96,64)}else if(s.length>11&&s.includes(' ')){const l=s.split(' '),m=Math.ceil(l.length/2);c.font='14.5px '+FONT;c.fillText(l.slice(0,m).join(' '),40,82,65);c.fillText(l.slice(m).join(' '),40,96,65)}else{c.font='16px '+FONT;c.fillText(s,40,89,65)}},3);c.drawImage(q,x-w/2,y-h/2,w,h);if(sel){c.strokeStyle='#ff6b2c';c.lineWidth=4;c.beginPath();c.roundRect(x-w/2-1,y-h/2-1,w+2,h+2,9);c.stroke()}}
+// ---- 出来事の絵 ----  横300×縦150
+const RWEC={hana:['#bfe8ff','#ffe0ec'],kutsu:['#ffe9a8','#ffb36b'],ame:['#7f9fc0','#c5d8e6'],hanabi:['#141a4a','#4a3a8a'],kaze:['#6f8f9a','#c4d6d2'],inaho:['#bfe3ff','#ffe08a'],momiji:['#ffd9a0','#f08a4a'],yuki:['#8fb4d8','#eef6fc'],fukuro:['#ffd0c0','#ff7a6a'],choco:['#ffd6e6','#e89ab8'],houki:['#d6f0e0','#9ad0b0'],bento:['#bfe8ff','#a8dc80'],haguruma:['#cfd8e2','#8fa2b5'],hoshi:['#10143c','#33408a'],tv:['#d9ccff','#8f7ae0']};
+function rwEvE(c,i,x,y,T){const W=300,H=150;c.save();c.beginPath();c.roundRect(x,y,W,H,12);c.clip();c.translate(x,y);const g=c.createLinearGradient(0,0,0,H);RWEC[i].forEach((f,k)=>g.addColorStop(k,f));c.fillStyle=g;c.fillRect(0,0,W,H);const R=rnd(5),P=(n,f)=>{for(let k=0;k<n;k++)f(R()*W,R(),R(),k)},yo=(y0,v)=>((y0+T*v)%(H+20)+H+20)%(H+20)-10,oka=f=>{c.fillStyle=f;c.beginPath();c.ellipse(150,H+20,210,56,0,0,7);c.fill()},B=(s,X,Y,z=1)=>rwKisha(c,X,Y,s,1,T,{s:z,kao:2});
+  if(i==='hana'){oka('#8fd070');for(const[X,s]of[[52,2.6],[250,2.9]])rwKiE(c,{k:'ki',x:X,y:128,s,r:.1},0);B(0,150,128,1.2);P(22,(a,b,d)=>{c.fillStyle='#ffb0ca';c.beginPath();c.ellipse((a+Math.sin(T+b*6)*14),yo(b*H,24+d*20),4.5,3,T+b*6,0,7);c.fill()})}
+  else if(i==='kutsu'){for(let k=0;k<3;k++){c.fillStyle='#ffffff66';c.fillRect(0,44+k*44,W,6)}['gt','leo','navy','monet','dino'].forEach((s,k)=>mgKutsu(c,azS(s),40+k*56,(k%2?100:62)+(calm?0:Math.sin(T*3+k)*3),.36));P(6,(a,b)=>rwKira(c,a,b*H,6+Math.abs(Math.sin(T*3+a))*5))}
+  else if(i==='ame'){oka('#6fa070');B(2,150,126,1.2);c.save();c.translate(125,62);c.scale(1.5,1.5);RWCI.ka(c);c.restore();c.strokeStyle='#e8f6ff';c.lineWidth=2.5;c.beginPath();P(34,(a,b)=>{const q=yo(b*H,190);c.moveTo(a,q);c.lineTo(a-3,q+12)});c.stroke()}
+  else if(i==='hanabi'){P(7,(a,b,d,k)=>{const u=((T*.45+b)%1),r=u*42;c.strokeStyle=REN[k%6];c.globalAlpha=1-u*.8;c.lineWidth=3;c.lineCap='round';c.beginPath();for(let j=0;j<12;j++){const q=j*.5236;c.moveTo(a+Math.cos(q)*r*.6,24+d*50+Math.sin(q)*r*.6);c.lineTo(a+Math.cos(q)*r,24+d*50+Math.sin(q)*r)}c.stroke();c.globalAlpha=1});c.fillStyle='#0b1030';c.fillRect(0,122,W,30);[0,1,2,3,4].forEach(k=>c.drawImage(tuKaoE(k,2),40+k*46,98-(calm?0:Math.abs(Math.sin(T*4+k))*7),36,36))}
+  else if(i==='kaze'){c.strokeStyle='#ffffffbb';c.lineWidth=4;c.lineCap='round';c.beginPath();for(let k=0;k<6;k++){const X=((k*83+T*170)%400)-60,Y=20+k*21;c.moveTo(X-50,Y);c.lineTo(X,Y);c.arc(X,Y-7,7,1.570,-2.5,true)}c.stroke();oka('#7a9a78');B(3,150,126,1.2)}
+  else if(i==='yuki'){oka('#fff');B(4,170,128,1.2);rwMono(c,'yuki',62,106,1.5);c.fillStyle='#fff';P(34,(a,b,d)=>{c.beginPath();c.arc(a+Math.sin(T+b*9)*8,yo(b*H,26+d*24),2+d*3,0,7);c.fill()})}
+  else if(i==='inaho'){oka('#e8c04a');c.strokeStyle='#c98a1a';c.lineWidth=3;for(let k=0;k<22;k++){const X=k*14+4,s=calm?0:Math.sin(T*2+k*.5)*5;c.beginPath();c.moveTo(X,H);c.quadraticCurveTo(X,110,X+7+s,98);c.stroke();rwO(c,X+8+s,97,3,7,'#ffdf6b','#c98a1a',1,.7)}['kome','budo','imo','ringo'].forEach((m,k)=>rwMono(c,m,48+k*68,52+(calm?0:Math.sin(T*3+k)*4),1.050))}
+  else if(i==='momiji'){oka('#c9703a');rwKiE(c,{k:'ki',x:50,y:128,s:2.7,r:.1},2);rwKiE(c,{k:'ki',x:258,y:128,s:2.5,r:.5},2);rwMono(c,'onsen',150,96,1.7);P(18,(a,b,d)=>{c.save();c.translate(a+Math.sin(T+b*6)*12,yo(b*H,22+d*18));c.rotate(T+b*6);c.fillStyle=d>.5?'#d8402a':'#f5a02a';c.beginPath();for(let k=0;k<10;k++){const q=k*.628,r=k%2?2.5:6;c.lineTo(Math.cos(q)*r,Math.sin(q)*r)}c.fill();c.restore()})}
+  else if(i==='hoshi'){P(40,(a,b)=>{c.fillStyle='#fff';c.fillRect(a,b*H,2,2)});P(5,(a,b,d)=>{const u=(T*.5+b)%1,X=a+80-u*170,Y=u*150-10;c.strokeStyle='#ffe14a';c.lineWidth=3;c.beginPath();c.moveTo(X,Y);c.lineTo(X+30,Y-26);c.stroke();rwKira(c,X,Y,9,'#ffe14a')});oka('#1c2458');c.drawImage(tuKaoE(4,3),126,80,48,48)}
+  else if(i==='fukuro'){for(const[X,k]of[[80,0],[150,1],[220,2]]){c.save();c.translate(X,80+(calm?0:Math.sin(T*4+k)*6));c.scale(1.7,1.7);RWCI.oi(c);c.restore()}P(10,(a,b)=>rwKira(c,a,yo(b*H,30),6,'#ffe14a'))}
+  else if(i==='choco'){for(let k=0;k<3;k++){const X=80+k*70,Y=78+(calm?0:Math.sin(T*3+k)*5);rwQ(c,X-24,Y-24,48,48,6,'#7a4326');for(let q=0;q<4;q++)rwQ(c,X-20+q%2*21,Y-20+(q>>1)*21,18,18,3,'#94572f',null);c.fillStyle='#ff5a7d';c.font='26px '+FONT;c.textAlign='center';c.fillText('♥',X,Y+9)}}
+  else if(i==='houki'){c.save();c.translate(150,80);c.rotate(calm?.2:Math.sin(T*6)*.35);rwP(c,[[0,-64],[0,14]],null,'#8a5a2a',6,0);rwP(c,[[-10,12],[10,12],[24,54],[-24,54]],'#ffd06b');c.restore();P(9,(a,b,d,k)=>rwO(c,a,105+b*34,5+d*6,4+d*4,'#ffffffaa',null));c.drawImage(tuKaoE(1,2),54,70,48,48);c.drawImage(tuKaoE(3,4),200,70,48,48)}
+  else if(i==='bento'){oka('#6cb85c');rwQ(c,86,92,128,40,6,'#d8432f');rwQ(c,92,96,116,30,4,'#fff',null);['onigiri','ebi','tamago'].forEach((m,k)=>rwMono(c,m,112+k*38,108,.72));[0,2,3].forEach((k,j)=>c.drawImage(tuKaoE(k,2),70+j*62,36-(calm?0:Math.abs(Math.sin(T*4+j))*6),42,42))}
+  else if(i==='haguruma'){for(const[X,Y,r,s,f]of[[96,86,40,1,'#f0a62a'],[160,60,28,-1.430,'#4ab8f0'],[214,96,34,1.180,'#ff6f5e']]){c.save();c.translate(X,Y);c.rotate(calm?0:T*s);rwP(c,Array.from({length:40},(_,k)=>{const a=k*.157,q=k%4<2?r:r*.8;return[Math.cos(a)*q,Math.sin(a)*q]}),f);rwO(c,0,0,r*.34,r*.34,'#fff');c.restore()}}
+  else{rwQ(c,80,34,140,92,10,'#5a4a6a');rwQ(c,92,44,100,72,6,'#bff0ff');rwP(c,[[130,34],[112,12]],null,RWI_,4,0);rwP(c,[[150,34],[170,12]],null,RWI_,4,0);rwO(c,206,60,6,6,'#ffe14a');rwO(c,206,82,6,6,'#ff6f5e');B(2,146,106,1)}
+  c.restore();c.strokeStyle=RWI_;c.lineWidth=3;c.beginPath();c.roundRect(x,y,W,H,12);c.stroke()}
+// ---- くつ鉄道（3/3の後半）画面と指 ----  RW.a=いま見せている場面（台本から1つずつ） RW.t=その場面の時間
+// ボタンは rwB で描くと同時に RW.bt に入る。指を離した所のボタンが押される。地図は指でずらせる（2本で大きさ）
+const RW={st:'menu',G:null,g:null,a:null,t:0,cx:1300,cy:1300,cz:1,sp:1,bt:[],vy:[0,0,0,0],tr:[]},RWNL=new Proxy({},{get:(q,k)=>k in q?q[k]:()=>({addColorStop(){}}),set:(q,k,v)=>(q[k]=v,true)});
+const rwLs=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}return null};
+const rwAru=()=>{const s=rwLs(RWK);if(!s)return null;const G=rwYomeru(s);if(!G)rwLs(RWK,null);return G};
+const rwOne=()=>RW.a?.k==='ask'&&!RW.a.p&&!RW.au;   // あなたが決める所
+function rwHajimeru(G){Object.assign(RW,{st:'on',G,g:rwDaihon(G,G=>{G.T=RW.T;rwLs(RWK,JSON.stringify(G))}),T:G.T,a:null,t:0,au:0,tb:0,zen:0,pn:null,mv:null,sel:-1,hk:0,urt:0,tt:0,sw:0,ut:0,fx:[],pop:[],owa:0,vy:G.p.map(p=>p.y),tr:G.p.map(p=>({x:RWN[p.at].x,y:RWN[p.at].y,m:1})),dn:RWN[G.d].x});const q=RWN[G.p[0].at];RW.cx=RW.wx=q.x;RW.cy=RW.wy=q.y;RW.cz=RW.wz=1;rwTsugi()}
+// 台本を1つ進める。「とばす」の間は、自分に関係ない場面をその場で終わらせる
+function rwTsugi(v){for(let i=0;i<400;i++){const r=RW.g.next(v);v=undefined;if(r.done){RW.a=null;return rwOshimai()}const a=RW.a=r.value;RW.t=0;RW.sel=-1;RW.tap=0;if(a.k==='ban'){RW.tt=0;RW.sw=0;if(!a.p)RW.tb=0}rwHairu(a);if(RW.tb&&a.p&&!['arr','ket','fin','mon','ev','sho'].includes(a.k)&&!(a.k==='tobu'&&!a.p)&&!(a.k==='utsu'&&!a.b)&&!(a.k==='tsuku'&&!a.p)){rwDeru(a);if(a.k==='ask')v=rwKangae(RW.G,a.p,a);continue}return}}
+const rwMuke=(x,y,z)=>{RW.wx=x;RW.wy=y;if(z)RW.wz=z;RW.pn=null};
+// 場面に入った時：カメラと音
+function rwHairu(a){const G=RW.G,q=a.p!=null&&G.p[a.p]?RWN[G.p[a.p].at]:null,k=a.k;if(q&&['ban','say','kane','card','tsuku','ita','hen','tsumu','tsukau'].includes(k))rwMuke(q.x,q.y,k==='ban'?1:0);
+  if(k==='mon'){mgsNaru([7,12],90)}else if(k==='ban'&&!a.p){mgsNaru([0,7],80);buzz(12)}else if(k==='dice')mgOto(220,.5,'triangle',.07);
+  else if(k==='ask'){if(a.w==='move'&&!a.p){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const n of[...Object.keys(a.o),G.p[0].at]){const m=RWN[n];x0=Math.min(x0,m.x);x1=Math.max(x1,m.x);y0=Math.min(y0,m.y);y1=Math.max(y1,m.y)}rwMuke((x0+x1)/2,(y0+y1)/2,mgsC(Math.min(320/(x1-x0+70),290/(y1-y0+90)),.72,1.15));RW.os=rwOsusume(G,0,a.o);const o=RWN[RW.os],p=RWN[G.p[0].at],X=135/RW.wz,Y=115/RW.wz;for(const m of[p,o]){RW.wx=mgsC(RW.wx,m.x-X,m.x+X);RW.wy=mgsC(RW.wy,m.y-Y,m.y+Y)}RW.mv=null}else if(a.w==='move')RW.os=-1;if(a.w==='town'&&!a.p&&!a.no)mgsNaru([4,9],70)}
+  else if(k==='go'){const l=a.l,n=l.length-1;a.d=n*(a.p||RW.au?.085:.15)+.12;mgOto(330,.1,'triangle',.09);RW.wz=Math.max(.8,Math.min(1.1,RW.wz))}
+  else if(k==='kane'){const o=RWN[a.at??G.p[a.p].at];RW.pop.push({x:o.x,y:o.y-34,s:(a.v<0?'':'+')+rwYen(a.v),u:a.s,c:a.v<0?'#ff8a78':'#ffe14a',l:1.3,p:a.p});if(a.v<0)mgsNaru([3,-2],90);else mgsNaru([7,12],60);if(a.v>0)rwMaku(o.x,o.y-20,a.ko?3:7)}
+  else if(k==='card')mgsNaru([12,16],60);else if(k==='tsumu')mgOto(620,.08,'triangle',.1);
+  else if(k==='katta'){if(a.q!=null){const m=RWN[RWP[a.q].t];rwMaku(m.x,m.y-20,5);mgsNaru(a.f?[7,11,14]:[4,7,12],55)}else mgsNaru([9,14],60);if(!a.p)buzz(18)}
+  else if(k==='doku'){mgsNaru([0,4,7,12,16],80);rwFubuki(a.p?14:36);if(!calm&&!a.p)MG.sh=.2}
+  else if(k==='arr'){const m=RWN[a.m];rwMuke(m.x,m.y,1);mgsNaru(a.p?[0,4,7,12]:[0,4,7,12,7,12,16],95);rwFubuki(a.p?20:60);if(!a.p){buzz([40,30,90]);if(!calm)MG.sh=.35}}
+  else if(k==='lot')mgOto(500,.06,'square',.06);else if(k==='tsuku'||k==='utsu'){mgOto(150,.3,'sawtooth',.08);if(k==='utsu'){const m=RWN[a.at];rwMuke(m.x,m.y)}}
+  else if(k==='ita')a.g?mgsNaru([12,16,19],70):mgsNaru([3,2,1,0],90);else if(k==='hen')mgsNaru([0,1,2,3,4,5,6],50);
+  else if(k==='tsukau')mgsNaru([7,14],60);else if(k==='say')a.w?mgsNaru([3,0],110):mgsNaru([7,11],80);
+  else if(k==='tobu'){const o=RWN[G.p[a.p].at];a.x=o.x;a.y=o.y;mgOto(300,.6,'triangle',.1)}else if(k==='ev')mgsNaru([0,5,9],90);
+  else if(k==='ket')mgsNaru([0,4,7,4,7,12],110);else if(k==='sho')mgsNaru([7,12],100);else if(k==='fin'){mgsNaru(a.j[0]===0?[0,4,7,12,16,19,24]:[0,3,7,12],130);rwFubuki(80);buzz([60,40,60,40,160])}}
+// 場面を出る時：汽車の場所を合わせる
+function rwDeru(a){const G=RW.G,s=(p,n)=>{RW.tr[p].x=RWN[n].x;RW.tr[p].y=RWN[n].y};if(a.k==='go')s(a.p,a.l[a.l.length-1]);if(a.k==='tobu'){s(a.p,a.to);if(a.b!=null)s(a.b,a.bo)}RW.a&&void G}
+const rwMaku=(x,y,n)=>{if(calm)n=Math.min(n,3);for(let i=0;i<n&&RW.fx.length<90;i++)RW.fx.push({w:1,k:i%2?'sat':'coi',x,y,vx:mgR(-90,90),vy:mgR(-190,-70),r:mgR(0,6),l:1.1})},rwFubuki=n=>{if(calm)n=Math.min(n,8);for(let i=0;i<n&&RW.fx.length<130;i++)RW.fx.push({k:'kami',x:mgR(0,360),y:mgR(-160,-5),vx:mgR(-20,20),vy:mgR(110,210),r:mgR(0,6),c:REN[i%6],l:4})};
+// 場面の長さ（秒）。相手の番は短く、「はやさ」で割る。ask は別
+function rwNagasa(a){const me=!a.p&&a.p!=null&&!RW.au,z=RW.sp;const L=(x,y)=>me?x:y/z;switch(a.k){case'mon':return RW.au||RW.tb?.7:1.1;case'ev':return RW.au?1.5:3.2;case'ban':return L(.55,.3);case'dice':return L(1.050,.5);case'go':return a.d/(me?1:z);case'kane':return a.ko?L(.35,.15):L(.9,.5);case'card':return L(1.3,.45);case'tsumu':return L(.55,.2);case'katta':return L(.45,.24);case'doku':return L(1.7,.9);case'arr':return me?4.2:RW.tb?1.3:2.3;case'lot':return RW.au?1.4:me?2.2:1.9;case'tsuku':return RW.au?.8:a.p?1:1.9;case'utsu':return a.a&&a.b?.6/z:1.3;case'ita':return L(1.9,.7);case'hen':return L(1.7,.8);case'say':return L(1.5,.75);case'tsukau':return L(1,.6);case'tobu':return L(1.2,.7);case'ket':return RW.au?4:9;case'sho':return a.l.length?RW.au?1.5:3:.1;case'fin':return RW.au?3.5:7}return .5}
+// 1回の番で考えていい秒。1年の時は、残りの月に合わせて短くする（必ず8分以内に終わる）
+const rwGen=()=>{const G=RW.G;return G.y>1?45:mgsC((410-RW.T)/(12-G.m)-13,5,26)};
+function rwErabi(v){const a=RW.a;if(a?.k!=='ask')return;RW.hk=0;RW.mv=null;RW.zen=0;rwTsugi(v)}
+function rwOshimai(){if(RW.owa)return;RW.owa=1;rwLs(RWK,null);MG.s=rwTen(RW.G);mgOwari()}
+function rwStep(d){mgsD.l-=d;RW.wa=(RW.wa||0)+d;const S=RW;if(S.st==='menu'){if((S.mt-=d)<=0)rwEraNen(1);return}const G=S.G;S.T+=d;S.t+=d;rwYubiStep(d);
+  // こま送り：止まってしまわないための最後の守り
+  if(G.y===1&&S.T>455)S.tb=S.au=1;
+  const e=1-Math.exp(-d*(S.a?.k==='go'?9:6));if(!S.pn){S.cx+=(S.wx-S.cx)*e;S.cy+=(S.wy-S.cy)*e;S.cz+=(S.wz-S.cz)*e}
+  for(let i=0;i<4;i++){const v=G.p[i].y,o=S.vy[i];S.vy[i]=Math.abs(v-o)<4?v:o+(v-o)*Math.min(1,d*7)}for(const o of S.fx){o.l-=d;o.x+=o.vx*d;o.y+=o.vy*d;o.r+=d*5;if(o.w)o.vy+=420*d}S.fx=S.fx.filter(o=>o.l>0&&(o.w||o.y<520));for(const o of S.pop)o.l-=d;S.pop=S.pop.filter(o=>o.l>0);
+  const a=S.a;if(!a)return;
+  if(a.k==='ask'){if(a.p||S.au){if(S.t>(a.p?.12/S.sp:.35))rwErabi(rwKangae(G,a.p,a));return}
+    if(S.mv){if(S.pt||S.zen)return;if((S.mv.t-=d)<=0)rwErabi(S.mv.n);return}S.tt+=d;S.nk=rwGen()-S.tt;if(S.t>1&&S.nk<=0||S.t>60){if(!S.sw){S.au=1;S.hk=S.zen=0}rwErabi(a.w==='shop'||a.w==='hub'?null:rwKangae(G,0,a))}return}
+  const n=rwNagasa(a);if(a.k==='go'){const l=a.l,u=Math.min(1,S.t/n)*(l.length-1),i=Math.min(l.length-2,u|0),f=u-i,A=RWN[l[i]],B=RWN[l[i+1]],q=S.tr[a.p];q.x=A.x+(B.x-A.x)*f;q.y=A.y+(B.y-A.y)*f;if(Math.abs(B.x-A.x)>3)q.m=B.x>A.x?1:-1;q.uk=RWN[l[i]].f==='s'||RWN[l[i+1]].f==='s';if(!S.pn){S.wx=q.x;S.wy=q.y}if(i!==a.i){a.i=i;mgOto(200+i*22,.045,'triangle',.07)}}
+  else if(a.k==='tobu'){const u=Math.min(1,S.t/n),e=u*u*(3-2*u),B=RWN[a.to],q=S.tr[a.p];q.x=a.x+(B.x-a.x)*e;q.y=a.y+(B.y-a.y)*e;q.h=Math.sin(Math.PI*u)*70;q.m=B.x>a.x?1:-1;if(!S.pn){S.wx=q.x;S.wy=q.y-q.h*.4}if(a.b!=null){const o=S.tr[a.b],Z=RWN[a.bo];o.x=B.x+(Z.x-B.x)*e;o.y=B.y+(Z.y-B.y)*e;o.h=Math.sin(Math.PI*u)*40}if(u>=1){q.h=0;if(a.b!=null)S.tr[a.b].h=0}}
+  else if(a.k==='lot'){const i=S.t/n*14|0;if(i!==a.i&&i<11){a.i=i;mgOto(460+i%2*80,.04,'square',.05)}if(i>=11&&!a.ok){a.ok=1;mgsNaru([7,12,16],70);rwMuke(RWN[a.d].x,RWN[a.d].y,.9)}}
+  if(S.t>=n||S.tap&&S.t>.25){rwDeru(a);for(const q of S.tr)q.h=0;rwTsugi()}}
+// 指：動かしたら地図、動かさなければ押した事に
+function rwYubiStep(){const S=RW,P=[...MG.pt.values()];if(!P.length||S.zen){if(!P.length)S.pt=null;return}if(rwPane())return;const x=P.reduce((a,p)=>a+p[0],0)/P.length,y=P.reduce((a,p)=>a+p[1],0)/P.length,r=P.length>1?Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1]):0,o=S.pt;if(!Number.isFinite(x+y))return;
+  if(o&&o.n===P.length){const m=Math.hypot(x-o.sx,y-o.sy);if(m>9||r||o.mo){o.mo=1;S.pn=1;S.cx=mgsC(S.cx-(x-o.x)/S.cz,40,RWW-40);S.cy=mgsC(S.cy-(y-o.y)/S.cz,40,RWHH-40);if(r&&o.r)S.cz=mgsC(S.cz*r/o.r,.5,1.5)}o.x=x;o.y=y;o.r=r}else S.pt={x,y,sx:o?.sx??x,sy:o?.sy??y,n:P.length,r,mo:o?.mo||P.length>1?1:0}}
+// 手前に大きな紙が出ているか（その間は地図を動かさない）
+const rwPane=()=>RW.st==='menu'||RW.hk||rwOne()&&['town','shop','who','hub'].includes(RW.a.w)||['arr','ket','fin','ev','sho','lot'].includes(RW.a?.k);
+const rwSx=x=>180+(x-RW.cx)*RW.cz,rwSy=y=>262+(y-RW.cy)*RW.cz;
+function rwOsu(x,y){const S=RW;rwUi(RWNL);const b=S.bt.slice().reverse().find(b=>x>=b.x-3&&x<=b.x+b.w+3&&y>=b.y-3&&y<=b.y+b.h+3);S.sw=1;
+  if(S.au&&S.st==='on'){S.au=0;S.tt=0;mgOto(700,.06,'triangle',.1);return}
+  if(b){if(b.f){mgOto(560,.05,'triangle',.1);b.f()}return}if(S.st==='menu')return;
+  if(S.zen){S.cx=mgsC((x-14)/(332/RWW),40,RWW-40);S.cy=mgsC((y-88)/(332/RWW),40,RWHH-40);S.zen=0;S.pn=1;return}
+  if(rwOne()&&S.a.w==='move'){let m=38,n=-1;for(const k in S.a.o){const r=Math.hypot(rwSx(RWN[k].x)-x,rwSy(RWN[k].y)-(RWN[k].k==='t'?14*S.cz:0)-y);if(r<m){m=r;n=+k}}if(n>=0){if(S.mv?.n===n)return rwErabi(n);rwSaki(n)}else if(S.mv){S.mv=null;mgOto(300,.05,'triangle',.08)}return}
+  if(S.a&&S.a.k!=='ask')S.tap=1}
+const rwSaki=n=>{RW.mv={n,t:1.5};mgOto(660,.06,'triangle',.12);mgOto(880,.08,'triangle',.08);buzz(10)};
+// 回数は「新しく始めた時」だけ使う。続きからは使わない
+function rwEraNen(y){if(RW.st!=='menu')return;if(!omKesu()){if(!mnNo()){MNK.k='tt';view('mk');return}mnHi().nn++;omK()}rwLs(RWK,null);rwHajimeru(rwHaj(y,RW.me))}
+{const a0=mnAsobu;mnAsobu=k=>{if(k!=='tt'||!omKesu()&&!mnNo()&&!rwAru())return a0(k);mgHajime(k);return true}}
+// ---- 部品 ----
+const rwMo=(c,s,x,y,z,f='#33272b',a='center',w=330)=>{c.font=z+'px '+FONT;c.textAlign=a;c.fillStyle=f;c.fillText(s,x,y,w)};
+function rwB(c,x,y,w,h,s,f,o={}){RW.bt.push({x,y,w,h,f:o.no?null:f});const P=RW.osi,p=P&&!o.no&&x<=P[0]&&P[0]<=x+w&&y<=P[1]&&P[1]<=y+h?3:0;c.globalAlpha=o.no?.5:1;c.fillStyle=o.g||'#a8480f';c.beginPath();c.roundRect(x,y+4,w,h,o.r||12);c.fill();c.fillStyle=o.c||'#ff8a3c';c.beginPath();c.roundRect(x,y+p,w,h,o.r||12);c.fill();c.fillStyle='#ffffff3a';c.beginPath();c.roundRect(x+3,y+p+3,w-6,h*.38,(o.r||12)-3);c.fill();c.strokeStyle=RWI_;c.lineWidth=2.2;c.beginPath();c.roundRect(x,y+p,w,h,o.r||12);c.stroke();if(s)rwMo(c,s,x+w/2+(o.dx||0),y+p+h/2+(o.z||19)*.36,o.z||19,o.f||'#fff','center',w-10-Math.abs(o.dx||0)*2);c.globalAlpha=1}
+const rwKami=(c,x,y,w,h,f='#fffaf0',s='#7a4a2c')=>{c.fillStyle='#0005';c.beginPath();c.roundRect(x+3,y+5,w,h,14);c.fill();c.fillStyle=s;c.beginPath();c.roundRect(x,y,w,h,14);c.fill();c.fillStyle=f;c.beginPath();c.roundRect(x+5,y+5,w-10,h-10,10);c.fill()};
+const rwKaoE=(c,i,x,y,r,k=0)=>c.drawImage(tuKaoE(RW.G.p[i].c,k),x-r,y-r,r*2,r*2),rwKurai=(c,a='#0b1a2cb8')=>{c.fillStyle=a;c.fillRect(-6,-6,372,512)};
+const RWLB={};function rwNaFuda(c,m,x,y,d){const k=m+(d?'d':''),q=RWLB[k]||=(()=>{const s=t(RWM[m][0]),w=Math.max(38,Math.min(108,[...s].reduce((a,q)=>a+(q.charCodeAt(0)>255?15.5:8.4),14)));return m2Kami(w,23,c=>{rwQ(c,1.5,1.5,w-3,20,7,d?'#ff5a3c':'#fffaf0',RWI_,1.8);rwMo(c,s,w/2,17,15,d?'#fff':RWI_,'center',w-8)},3)})();c.drawImage(q,x-q.w/2,y,q.w,q.h)}
+// ---- 地図の画面 ----
+function rwChizuGa(c){const S=RW,G=S.G,z=S.cz,K=rwKi(G),T=S.wa,a=S.a;const x0=S.cx-184/z,y0=S.cy-266/z;c.save();c.translate(180,262);c.scale(z,z);c.translate(-S.cx,-S.cy);rwChizuE(c,K,x0,y0,S.cx+184/z,S.cy+244/z,S.t<.05&&S.T<.2);
+  const vis=(q,r=60)=>Math.abs(q.x-S.cx)<184/z+r&&Math.abs(q.y-S.cy)<262/z+r;
+  // 海のきらめき・湯気
+  if(!calm){c.strokeStyle='#ffffff70';c.lineWidth=2;c.lineCap='round';c.beginPath();for(const q of rwKazari())if(q.k==='nami'&&vis(q)){const s=Math.sin(T*1.8+q.r*9)*7;c.moveTo(q.x-26+s,q.y+24);c.lineTo(q.x-10+s,q.y+24)}c.stroke()}
+  // 目的地の光
+  const D=RWN[G.d];if(vis(D,120)){const u=calm?.5:(T*.8)%1;for(const v of[u,(u+.5)%1]){c.globalAlpha=1-v;c.strokeStyle='#ff4d2e';c.lineWidth=5;c.beginPath();c.ellipse(D.x,D.y+4,34+v*34,20+v*20,0,0,7);c.stroke()}c.globalAlpha=1}
+  // 行ける所
+  if(rwOne()&&a.w==='move'){const p=calm?.5:.5+Math.sin(T*6)*.5;for(const n in a.o){const q=RWN[n],t0=q.k==='t';const e=+n===S.os,r=t0?43:19+p*3;for(const[f,l]of[['#fff',9],[e?'#ff3b1f':'#ff9a1f',5]]){c.strokeStyle=f;c.lineWidth=l;c.beginPath();c.ellipse(q.x,q.y+(t0?4:1),r,t0?25:r,0,0,7);c.stroke()}if(!t0)rwMasuE(c,q.k,q.x,q.y,15)}
+    if(S.mv){const l=a.o[S.mv.n];c.lineCap=c.lineJoin='round';c.strokeStyle='#33272b';c.lineWidth=11;rwMichi(c,l);c.stroke();c.strokeStyle='#ffe14a';c.lineWidth=6.5;c.stroke();const e=RWN[S.mv.n];rwO(c,e.x,e.y,19,19,null,'#ff3b1f',5)}}
+  c.restore();
+  // 町の名前と持ち主の旗（字の大きさは変えない）
+  for(const q of RWN){if(q.k!=='t'||!vis(q,50))continue;const x=rwSx(q.x),y=rwSy(q.y+(z<.8?18:21));rwNaFuda(c,q.t,x,y,q.t===G.d);const l=RWT[q.t];let n=0;for(const o of l)if(G.o[o]>=0)n++;if(n){const w=l.length*11;l.forEach((o,i)=>{const X=x-w/2+i*11+5.5;rwQ(c,X-4.5,y+22,9,8,2,G.o[o]<0?'#fff':RWC4[G.p[G.o[o]].c],RWI_,1.3)});const k=[0,1,2,3].find(i=>rwDoku(G,q.t,i));if(k!=null){rwKan(c,x-w/2-11,y+27,.55)}}}
+  if(vis(D,40)){const x=rwSx(D.x),y=rwSy(D.y)-(54+(calm?0:Math.abs(Math.sin(T*3.5))*7))*Math.max(.8,z);rwP(c,[[x-1,y+22],[x-1,y-12]],null,RWI_,3.5,0);rwP(c,[[x,y-13],[x+30,y-5],[x,y+4]],'#ff3b1f');rwKira(c,x+9,y-4,5,'#ffe14a')}
+  // 汽車。同じ所の人は、ずらして並べる
+  const B={},l=[0,1,2,3].map(i=>({i,q:S.tr[i]})).sort((A,Z)=>A.q.y-Z.q.y||A.i-Z.i),tan=a&&a.p!=null?a.p:-1;for(const o of l){const k=(o.q.x|0)+'_'+(o.q.y|0);(B[k]||=[]).push(o)}
+  for(const o of l.sort((A,Z)=>(A.i===tan)-(Z.i===tan))){const q=o.q,g=B[(q.x|0)+'_'+(q.y|0)],n=g.indexOf(o),run=a?.k==='go'&&a.p===o.i,x=rwSx(q.x)+(run?0:(n-(g.length-1)/2)*21),y=rwSy(q.y)-(q.h||0)+(g.length>1?n%2*5:0)+3;if(x<-60||x>420||y<20||y>540)continue;const s=.86*Math.max(.8,Math.min(1.1,z));if(q.h>4){c.fillStyle='#0003';c.beginPath();c.ellipse(x,rwSy(q.y)+6,20,6,0,0,7);c.fill();for(const[X,Y,f]of[[-14,-78,'#ff6f8e'],[14,-78,'#4ab8f0'],[0,-88,'#ffd23f']]){c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(x+X,y+Y+13);c.lineTo(x,y-38);c.stroke();rwO(c,x+X,y+Y,12,14,f)}}
+    rwKisha(c,x,y,G.p[o.i].c,q.m,T+o.i,{s,run,uk:run&&q.uk,ni:G.p[o.i].cg.length&&(o.i===tan||!o.i&&g.length<2)?G.p[o.i].cg:null,kao:run||a?.k==='arr'&&a.p===o.i?2:0});
+    if(G.ya.h===o.i&&!(a?.k==='utsu'))rwMotsure(c,x-q.m*(G.ya.k===1?46:40)*s,y-62*s,G.ya.k,T,G.ya.k===1?.66:.8);if(!o.i&&!run){rwP(c,[[x-17*q.m*s-6,y-66],[x-17*q.m*s+6,y-66],[x-17*q.m*s,y-58]],'#ff3b30',RWI_,1.5)}}
+  if(a?.k==='utsu'){const n=RWN[a.at],u=Math.min(1,S.t/.6);rwMotsure(c,rwSx(n.x)+(u-.5)*60,rwSy(n.y)-60-Math.sin(u*Math.PI)*40,G.ya.k,T,1)}
+  if(rwOne()&&a.w==='move')if(!S.mv){const DD=rwDist(G.d),O=[],u=calm?0:Math.abs(Math.sin(T*4))*4;for(const n of Object.keys(a.o).sort((A,B)=>(+B===S.os)-(+A===S.os)||DD[A]-DD[B])){const q=RWN[n],x=rwSx(q.x),d=DD[n],e=+n===S.os,w=e?58:d>9?27:21,Y=rwSy(q.y)-(q.k==='t'?-6:27*Math.max(.75,z))-(e?6+u:0);if(!d||O.length>13||O.some(([X,Z,W])=>Math.abs(X-x)<(W+w)/2+3&&Math.abs(Z-Y)<21))continue;O.push([x,Y,w]);if(e)rwP(c,[[x-6,Y+8],[x+6,Y+8],[x,Y+16]],'#ff3b1f','#fff',1.5);rwQ(c,x-w/2,Y-10,w,20,8,e?'#ff3b1f':'#33272bdd',e?'#fff':null,2);rwMo(c,e?t('あと{0}',d):d+'',x,Y+5.5,15,'#fff','center',w-4)}}
+  for(const o of S.pop){const u=1.3-o.l,x=mgsC(rwSx(o.x),76,284),y=mgsC(rwSy(o.y)-u*30,104,400);c.globalAlpha=Math.min(1,o.l*3);azTxt(c,o.s,x,y,27,o.c,170);if(o.u)azTxt(c,o.u,x,y+20,15,'#fff',200);c.globalAlpha=1}
+  if(!calm)rwKisetsu(c,rwTsuki(G),T);
+  // 目的地が画面の外なら、向きの矢じるし
+  const dx=rwSx(D.x),dy=rwSy(D.y);if((dx<16||dx>344||dy<96||dy>420)&&!rwPane()){const an=Math.atan2(dy-255,dx-180),k=Math.min(146/Math.abs(Math.cos(an)||1e-6),138/Math.abs(Math.sin(an)||1e-6)),X=180+Math.cos(an)*k,Y=258+Math.sin(an)*k;c.save();c.translate(X,Y);rwO(c,0,0,17,17,'#ff5a3c','#fff',2.5);rwMono(c,RWM[G.d][3],0,0,.5);c.rotate(an);rwP(c,[[20,-8],[32,0],[20,8]],'#ff5a3c','#fff',2);c.restore()}}
+function rwKisetsu(c,m,T){const n=m===4||m===3?16:m>9&&m<12?14:m===12||m<3?26:m===6?20:m===7||m===8?7:0,k=m===6?'ame':m===7||m===8?'hikari':m===12||m<3?'yuki':m>9?'ha':'hana';for(let i=0;i<n;i++){const x=(i*83+Math.sin(T*.7+i)*26+T*(k==='ame'?-30:12))%380,X=x<0?x+380:x,y=70+(i*61+T*(k==='ame'?330:k==='hikari'?-8:22+i%4*8))%440;const Y=y<70?y+440:y;if(k==='ame'){c.strokeStyle='#e6f5ffaa';c.lineWidth=1.8;c.beginPath();c.moveTo(X,Y);c.lineTo(X-3,Y+12);c.stroke()}else if(k==='hikari'){c.globalAlpha=.3+.3*Math.sin(T*3+i);rwKira(c,X,Y,7,'#fffbe0');c.globalAlpha=1}else{c.save();c.translate(X,Y);c.rotate(T+i);c.fillStyle=k==='yuki'?'#ffffffdd':k==='ha'?['#d8402a','#f5a02a','#e8702a'][i%3]:['#ffb0ca','#ffd3e2'][i%2];c.beginPath();k==='yuki'?c.arc(0,0,2+i%3,0,7):c.ellipse(0,0,5,3,0,0,7);c.fill();c.restore()}}}
+function rwKan(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);rwP(c,[[-13,8],[-15,-9],[-6,-1],[0,-13],[6,-1],[15,-9],[13,8]],'#ffd23f');c.restore()}
+// ---- 上の帯・下のボタン・紙 ----
+function rwUi(c){const S=RW,G=S.G,a=S.a,T=S.wa;S.bt=[];if(S.st==='menu')return rwMenu(c);if(!G)return;const one=rwOne();rwObi(c);
+  if(S.zen){rwZen(c);return}
+  if(S.au){rwKami(c,40,436,280,50,'#33272b','#ffe14a');rwMo(c,t('おまかせ中。さわると戻る'),180,468,18,'#ffe14a','center',262);if(!['arr','ket','fin','ev','mon','lot'].includes(a?.k))return}
+  if(S.hk&&one&&a.w==='dice'){rwTefuda(c);return}
+  if(one&&a.w==='dice'){const p=G.p[0],n=p.cd.length,w=rwTenki(G,0)||p.sl>0;rwB(c,8,432,86,56,'',()=>{S.hk=1;S.sel=-1},{c:'#3f9ff5',g:'#1f5f9c',no:!n});c.globalAlpha=n?1:.5;c.save();c.translate(34,460);c.rotate(-.15);rwQ(c,-9,-14,18,26,3,'#fff');c.rotate(.35);rwQ(c,-5,-13,18,26,3,'#ffe14a');c.restore();rwMo(c,'×'+n,71,467,20,'#fff');c.globalAlpha=1;
+    const u=calm?0:Math.abs(Math.sin(T*4))*2.5;rwB(c,100,426-u,160,62,t('サイコロ'),()=>rwErabi(null),{z:24,dx:22,no:0});rwSaikoro(c,130,452-u,13,w?1:5,1);if(!w)rwSaikoro(c,146,463-u,9,3,1);rwB(c,266,432,86,56,t('全体図'),()=>{S.zen=1},{c:'#4fae6a',g:'#26703c',z:18});rwFukidashi(c,w?t(p.sl>0?'車輪が重い。サイコロ1つ':'天気が悪い。サイコロ1つ'):t('目的地まで あと{0}マス',rwDist(G.d)[p.at]),180,404);if(G.m<1)rwYubi(c,232,462)}
+  else if(one&&a.w==='move'){if(S.mv){rwB(c,20,434,118,54,t('えらび直す'),()=>{S.mv=null},{c:'#8794a3',g:'#4f5b68',z:18});rwB(c,146,430,194,58,t('出発！'),()=>rwErabi(S.mv.n),{z:26});c.strokeStyle='#ffe14a';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(160,480);c.lineTo(160+166*Math.max(0,S.mv.t/1.5),480);c.stroke()}
+    else{rwFukidashi(c,t('光る所を押してね'),180,404);rwB(c,20,434,204,54,t('おすすめへ'),()=>rwSaki(S.os),{c:'#ff8a3c',z:21});rwB(c,234,434,106,54,t('全体図'),()=>{S.zen=1},{c:'#4fae6a',g:'#26703c',z:18});if(G.m<1&&S.os>=0){const q=RWN[S.os];rwYubi(c,mgsC(rwSx(q.x)+18,30,320),rwSy(q.y)+16)}}}
+  else if(one&&a.w==='town')rwMachiGa(c);else if(one&&a.w==='shop')rwMiseGa(c);else if(one&&a.w==='who')rwDare(c);else if(one&&a.w==='hub')rwNorikae(c);
+  else if(a&&a.p>0&&!['arr','lot','ev','mon','ket','fin','sho'].includes(a.k)||a?.k==='mon'){rwB(c,20,440,130,46,t('はやさ')+' ×'+S.sp,()=>{S.sp=S.sp>3?1:S.sp*2},{c:'#3f9ff5',g:'#1f5f9c',z:18});rwB(c,160,440,180,46,t('自分の番まで飛ばす'),()=>{S.tb=1;S.tap=1},{c:'#8794a3',g:'#4f5b68',z:17})}
+  rwBamen(c);
+  if(one&&!S.mv&&S.nk<7&&S.tt>1){const n=Math.max(0,Math.ceil(S.nk));rwO(c,336,110,17,17,'#ff5a3c','#fff',2.5);rwMo(c,n+'',336,117,20,'#fff')}}
+function rwObi(c){const S=RW,G=S.G,m=rwTsuki(G),J=rwJun(G),a=S.a;c.fillStyle='#2b2034';c.fillRect(-6,-6,372,58);c.fillStyle='#ffb13c';c.fillRect(-6,52,372,3);rwQ(c,6,5,54,42,7,'#fffaf0');c.fillStyle=['#ff9ec0','#53c04f','#e8842f','#7fb6e0'][rwKi(G)];c.beginPath();c.roundRect(7,6,52,13,[6,6,0,0]);c.fill();rwMo(c,lang==='en'?['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]:t('{0}月',m),33,40,20,RWI_,'center',50);
+  rwMono(c,RWM[G.d][3],82,27,.62);rwMo(c,t('目的地'),102,20,14.5,'#ffd9a0','left',60);rwMo(c,t(RWM[G.d][0]),102,42,20,'#fff','left',74);const d=rwDist(G.d)[G.p[0].at];rwMo(c,t('あと{0}',d),232,42,16,'#ffe14a','right',52);rwMo(c,G.y>1?t('{0}年目',(G.m/12|0)+1)+' / '+G.y:t('持ち金'),352,20,14.5,'#ffd9a0','right',92);rwMo(c,rwYen(S.vy[0]),352,43,21,G.p[0].y<0?'#ff9a8a':'#ffe14a','right',112);
+  J.forEach((i,k)=>{const x=4+k*89,p=a&&a.p===i;rwQ(c,x,58,85,24,8,p?'#ffe14a':'#fffaf0ee',p?'#ff6b2c':RWI_,p?2.5:1.5);rwKaoE(c,i,x+14,70,12.5,p?2:0);rwMo(c,rwYen(rwShi(G,i)),x+80,75.5,15,i?RWI_:'#b3261a','right',52);if(!k)rwKan(c,x+14,59,.5)})}
+const rwFukidashi=(c,s,x,y)=>{const w=Math.min(330,[...s].reduce((a,q)=>a+(q.charCodeAt(0)>255?17:9),30));c.fillStyle='#33272be0';c.beginPath();c.roundRect(x-w/2,y-19,w,30,15);c.fill();rwMo(c,s,x,y+2,17,'#fff','center',w-16)};
+function rwYubi(c,x,y){const u=calm?.6:(RW.wa*1.5)%1;toYubi(c,x+4,y+8+(u<.5?(1-u*2)*16:0),u>=.5&&u<.8)}
+// あみかけの本文を2行まで
+function rwGyo(c,s,x,y,z,f,w,a='center'){const n=Math.floor(w/z);if([...s].every(q=>q.charCodeAt(0)<256)){const l=s.split(' '),o=[''];for(const q of l){if((o[o.length-1]+q).length*z*.5>w)o.push('');o[o.length-1]+=(o[o.length-1]?' ':'')+q}o.slice(0,3).forEach((q,i)=>rwMo(c,q,x,y+i*z*1.3,z,f,a,w));return}if(s.length<=n+1)return rwMo(c,s,x,y,z,f,a,w);let m=Math.min(n,Math.ceil(s.length/2)+1);const p=s.lastIndexOf('、',n-1);if(p>2)m=p+1;rwMo(c,s.slice(0,m),x,y,z,f,a,w);rwMo(c,s.slice(m),x,y+z*1.3,z,f,a,w)}
+// 町のお店。行を押すと、その場で買える
+function rwMachiGa(c){const S=RW,G=S.G,m=S.a.m,l=RWT[m],p=G.p[0],K=rwKaeru(G,0,m),H=l.length*51+118,y=494-H;rwKurai(c,'#0b1a2c77');rwKami(c,8,y,344,H);c.fillStyle='#ffe2a6';c.beginPath();c.roundRect(13,y+5,334,46,10);c.fill();rwMono(c,RWM[m][3],42,y+28,.8);rwMo(c,t(RWM[m][0]),68,y+37,25,RWI_,'left',130);const all=rwDoku(G,m,0);rwMo(c,all?t('町まるごと！ 決算2倍'):t('ぜんぶ買うと 決算2倍'),338,y+24,14.5,'#a8321f','right',150);rwMo(c,t('持ち金')+' '+rwYen(p.y),338,y+43,16,RWI_,'right',150);
+  l.forEach((q,i)=>{const Y=y+56+i*51,P=RWP[q],o=G.o[q],ok=K.includes(q),v=o===0?rwFuyasu(G,0,q):rwKau(G,0,q);S.bt.push({x:14,y:Y,w:332,h:46,f:ok?()=>rwErabi(q):null});rwQ(c,14,Y,332,46,9,o===0?'#fff0b8':o>0?'#e6e2dc':'#fff','#c9b295',1.5);rwShuE(c,P.k,35,Y+23);rwMo(c,t(P.na),56,Y+20,16,RWI_,'left',172);
+    rwMo(c,t('もうけ {0}%',P.ra)+(G.l[q]?'  '+'★'.repeat(G.l[q]):''),56,Y+39,14.5,'#8a5a1a','left',110);rwMo(c,rwYen(o===0?rwNe(G,q):P.pr),226,Y+39,15,'#33272b','right',72);
+    if(o>0){rwKaoE(c,o,290,Y+23,17)}else if(o===0&&G.l[q]>1){rwKan(c,290,Y+22,1);rwMo(c,t('最大'),290,Y+42,14.5,'#a8321f')}else{const b=S.osi&&ok&&S.osi[1]>Y&&S.osi[1]<Y+46?2:0;c.globalAlpha=ok?1:.45;rwQ(c,234,Y+5+b,106,36,9,o===0?'#58b86a':'#ff8a3c');rwMo(c,o===0?t('大きくする'):t('買う'),287,Y+20+b,o===0?14:16,'#fff','center',98);rwMo(c,rwYen(v),287,Y+36+b,14.5,'#fff','center',98);c.globalAlpha=1}});
+  rwB(c,90,y+H-56,180,42,t('次へ'),()=>rwErabi(-1),{c:'#3f9ff5',g:'#1f5f9c',z:20});if(G.m<2&&!S.a.no&&K.length){const i=l.indexOf(K[0]);rwYubi(c,326,y+56+i*51+30);rwFukidashi(c,t('お店を買うと、3月にもうけが入る'),180,y-16)}}
+function rwShuE(c,k,x,y){const f={k:'#ff8a3c',s:'#f25f5c',f:'#7f92a8',y:'#9a72d8',n:'#5cb85c',a:'#35a8e0'}[k];rwO(c,x,y,16,16,f);c.save();c.translate(x,y);c.fillStyle='#fff';c.strokeStyle='#fff';c.lineWidth=2.5;c.lineCap=c.lineJoin='round';if(k==='k')rwP(c,[[-10,5],[-10,-6],[-4,-7],[1,-1],[8,1],[11,3,10,6],[-10,6]],'#fff',null);else if(k==='s'){rwP(c,[[-10,-1],[10,-1],[7,8],[-7,8]],'#fff',null);c.beginPath();c.moveTo(-3,-5);c.lineTo(-3,-9);c.moveTo(3,-5);c.lineTo(3,-9);c.stroke()}else if(k==='f')rwP(c,[[-10,8],[-10,-2],[-4,2],[-4,-2],[2,2],[2,-9],[7,-9],[8,8]],'#fff',null);else if(k==='y'){rwP(c,[[-11,-1],[0,-10],[11,-1]],'#fff',null);c.fillRect(-7,-1,14,9);c.fillStyle=f;c.fillRect(-2.5,2,5,6)}else if(k==='n'){rwP(c,[[0,9],[0,-3]],null,'#fff',2.5,0);rwP(c,[[0,0],[-12,-2,-9,-9],[-1,-8,0,0]],'#fff',null);rwP(c,[[0,3],[12,2,9,-6],[1,-5,0,3]],'#fff',null)}else{c.beginPath();c.arc(0,0,8,0,7);c.stroke();c.beginPath();for(let i=0;i<3;i++){const a=i*1.047;c.moveTo(-Math.cos(a)*8,-Math.sin(a)*8);c.lineTo(Math.cos(a)*8,Math.sin(a)*8)}c.stroke()}c.restore()}
+// カードの手札
+function rwTefuda(c){const S=RW,G=S.G,p=G.p[0],l=p.cd;rwKurai(c,'#0b1a2c88');rwKami(c,8,92,344,400);rwMo(c,t('カード')+'  '+l.length+' / '+RWMAX,180,124,21);l.forEach((k,i)=>{const x=51+i%4*86,y=183+(i>>2)*110;S.bt.push({x:x-39,y:y-51,w:78,h:102,f:()=>{S.sel=i}});rwFuda(c,k,x,y,76,S.sel===i)});const k=l[S.sel];if(k){rwMo(c,t(RWC[k][0]),180,371,20,'#a8321f','center',310);rwGyo(c,t(RWC[k][1]),180,394,16,RWI_,312)}else rwMo(c,t('カードをえらぼう'),180,384,18,'#7a5a4a');rwB(c,20,430,120,48,t('とじる'),()=>{S.hk=0},{c:'#8794a3',g:'#4f5b68',z:19});rwB(c,150,430,190,48,t('使う'),()=>rwErabi({c:S.sel}),{no:!k||k==='ba',z:23})}
+// カード屋
+function rwMiseGa(c){const S=RW,G=S.G,p=G.p[0],u=S.ut,l=u?p.cd:S.a.l,k=l[S.sel];rwKurai(c,'#0b1a2c77');rwKami(c,8,92,344,400,'#fff6e2','#6440b5');for(let i=0;i<8;i++){c.fillStyle=i%2?'#fff':'#a077f2';c.beginPath();c.roundRect(8+i*43,84,43,26,[0,0,12,12]);c.fill()}rwB(c,18,116,104,34,t('買う'),()=>{S.ut=0;S.sel=-1},{c:u?'#c9bfd8':'#a077f2',g:'#6440b5',z:18});rwB(c,128,116,104,34,t('売る'),()=>{S.ut=1;S.sel=-1},{c:u?'#a077f2':'#c9bfd8',g:'#6440b5',z:18});rwMo(c,rwYen(p.y),342,130,17,RWI_,'right',100);rwMo(c,t('カード')+' '+p.cd.length+'/'+RWMAX,342,148,14.5,'#7a5a4a','right',100);
+  l.forEach((q,i)=>{if(!q)return;const x=51+i%4*86,y=(u?205:208)+(i>>2)*103;S.bt.push({x:x-39,y:y-49,w:78,h:u?98:122,f:()=>{S.sel=i}});rwFuda(c,q,x,y,u?70:78,S.sel===i);if(!u){rwMo(c,rwYen(Math.round(RWC[q][2]*rwWari(G,p))),x,y+70,16,p.y<RWC[q][2]*rwWari(G,p)?'#c23d30':RWI_)}});
+  const by=u?362:312,bh=u?62:98;c.drawImage(tuKaoE(4,k?2:0),20,by+(u?6:22),58,58);rwP(c,[[92,by+bh/2-8],[78,by+bh/2+4],[92,by+bh/2+8]],'#fff','#b99a78',2);rwQ(c,90,by,248,bh,12,'#fff','#b99a78',2);c.fillStyle='#fff';c.fillRect(89,by+bh/2-7,4,14);if(k){rwMo(c,t(RWC[k][0]),214,by+(u?24:36),18,'#a8321f','center',232);rwGyo(c,t(RWC[k][1]),214,by+(u?43:62),u?14.5:16,RWI_,236)}else rwMo(c,u&&!l.length?t('カードがない'):t('カードをえらぼう'),214,by+bh/2+6,18,'#7a5a4a','center',232);const v=k?u?RWC[k][2]/2:Math.round(RWC[k][2]*rwWari(G,p)):0;rwB(c,20,432,120,46,t('次へ'),()=>{S.ut=0;rwErabi(null)},{c:'#3f9ff5',g:'#1f5f9c',z:20});rwB(c,150,432,190,46,k?(u?t('売る'):t('買う'))+' '+rwYen(v):t(u?'売る':'買う'),()=>rwErabi(u?{s:S.sel}:{b:S.sel}),{no:!k||!u&&(p.y<v||p.cd.length>=RWMAX),z:20})}
+function rwDare(c){const S=RW,G=S.G,D=rwDist(G.d);rwKurai(c,'#0b1a2c77');rwKami(c,20,150,320,300);rwMo(c,t('だれに使う？'),180,186,23);[1,2,3].forEach((i,k)=>{const y=202+k*78;rwB(c,34,y,292,64,'',()=>rwErabi(i),{c:'#fff',g:'#b99a78'});rwKaoE(c,i,68,y+32,24);rwMo(c,rwNa(G,i),102,y+28,20,RWI_,'left',110);rwMo(c,t(RWSE[G.p[i].s]),102,y+50,14.5,'#7a5a4a','left',120);rwMo(c,rwYen(rwShi(G,i)),316,y+28,18,'#a8321f','right',100);rwMo(c,t('目的地まで {0}',D[G.p[i].at]),316,y+50,14.5,'#33272b','right',110)})}
+const RWSE=['しっかり者','いたずら好き','一発ねらい'];
+function rwNorikae(c){const S=RW,G=S.G,D=rwDist(G.d),a=S.a,no=G.p[0].y<a.v;rwKurai(c,'#0b1a2c77');rwKami(c,14,112,332,380,'#effffb','#107565');rwMo(c,t('のりかえ広場'),180,146,23);rwMo(c,t('{0}で、好きな広場へ行ける',rwYen(a.v)),180,168,15,'#4a6a64','center',300);a.l.forEach((h,k)=>{const m=RWM.map((_,i)=>i).sort((x,y)=>rwDist(x)[h]-rwDist(y)[h])[0],x=24+k%2*160,y=182+(k>>1)*78;rwB(c,x,y,150,64,'',()=>rwErabi(h),{c:'#fff',g:'#7abdb0',no});rwMono(c,RWM[m][3],x+24,y+32,.7);rwMo(c,t(RWM[m][0]),x+46,y+28,18,RWI_,'left',98);rwMo(c,t('あと{0}',D[h]),x+46,y+50,16,D[h]<D[G.p[0].at]?'#c23d30':'#7a5a4a','left',98)});rwB(c,90,432,180,44,t('乗らない'),()=>rwErabi(null),{c:'#3f9ff5',g:'#1f5f9c',z:20})}
+function rwZen(c){const S=RW,G=S.G,k=332/RWW,X=x=>14+x*k,Y=y=>88+y*k,T=S.wa;rwKurai(c);rwKami(c,6,82,348,362);c.save();c.beginPath();c.roundRect(12,88,336,350,8);c.clip();c.fillStyle=RWIR[rwKi(G)].w;c.fillRect(12,88,336,350);c.drawImage(rwZenE(rwKi(G)),14,88,420*k/RWZK,432*k/RWZK);for(const q of RWN)if(q.k==='t'){const l=RWT[q.t],o=[0,1,2,3].find(i=>rwDoku(G,q.t,i)),h=l.find(p=>G.o[p]>=0);rwO(c,X(q.x),Y(q.y),5.5,5.5,o!=null?RWC4[G.p[o].c]:h!=null?RWC4[G.p[G.o[h]].c]:'#fff',RWI_,1.5);if(o!=null)rwKan(c,X(q.x),Y(q.y)-7,.35)}
+  const D=RWN[G.d],w=calm?0:Math.sin(T*5)*3;c.strokeStyle='#ff3b1f';c.lineWidth=3.5;c.beginPath();c.arc(X(D.x),Y(D.y),13+w,0,7);c.stroke();for(const i of[3,2,1,0]){const q=S.tr[i];rwKaoE(c,i,X(q.x)+[0,8,-8,0][i],Y(q.y)-[14,6,6,-4][i],i?10:14,i?0:2)}rwNaFuda(c,G.d,mgsC(X(D.x),60,300),Y(D.y)+16,1);c.restore();
+  if(G.ya.h>=0){rwMotsure(c,44,G.ya.k===1?124:116,G.ya.k,T,G.ya.k===1?.6:.7);rwMo(c,rwNa(G,G.ya.h),74,122,15,RWI_,'left',90)}azTxt(c,t('押した所へ、地図が動く'),238,424,15,'#fff',210);rwB(c,110,450,140,42,t('とじる'),()=>{S.zen=0},{c:'#8794a3',g:'#4f5b68',z:19})}
+// 光のすじ
+function rwHikari(c,x,y,T,f){c.save();c.translate(x,y);c.rotate(calm?0:T*.35);c.fillStyle=f;c.beginPath();for(let i=0;i<14;i++){c.moveTo(0,0);c.arc(0,0,460,i*.4488,i*.4488+.22)}c.fill();c.restore()}
+// ---- 場面 ----
+function rwBamen(c){const S=RW,G=S.G,a=S.a,T=S.wa,u=S.t;if(!a)return;const k=a.k,me=a.p===0,pi=calm?1:Math.min(1,.4+u*5)*(u<.22?1.080:1);
+  if(k==='mon'){const v=Math.min(1,u*4),x=(1-v)*-380;c.save();c.translate(x,0);const m=rwTsuki(G);c.fillStyle=['#ff7fae','#35a853','#e07a24','#4f8fc8'][rwKi(G)];c.fillRect(-10,196,400,104);c.fillStyle='#ffffff33';c.fillRect(-10,200,400,5);c.fillRect(-10,291,400,5);azTxt(c,lang==='en'?['','January','February','March','April','May','June','July','August','September','October','November','December'][m]:t('{0}月',m),180,256,50,'#fff');rwMo(c,m===3?t('月の終わりに決算！'):t('決算まで あと{0}か月',(15-m)%12),180,284,18,'#fff');c.restore()}
+  else if(k==='ban'){const s=t('{0}の番',rwNa(G,a.p));c.save();c.translate(180,132);c.scale(pi,pi);rwKami(c,-110,-24,220,48,me?'#ffe14a':'#fff',RWCD[G.p[a.p].c]);rwKaoE(c,a.p,-82,0,19,2);rwMo(c,s,18,8,22,RWI_,'center',156);c.restore()}
+  else if(k==='dice'){const n=a.v.length,r=n>3?22:28,v=u/(rwNagasa(a)*.72),w=n>3?62:80;c.fillStyle='#0b1a2c55';c.fillRect(-6,176,372,150);a.v.forEach((q,i)=>rwSaikoro(c,180+(i-(n-1)/2)*w,238,r,q,v-i*.03,i));if(v>1){azTxt(c,a.v.reduce((x,y)=>x+y,0)+'',180,316,40,'#ffe14a')}}
+  else if(k==='card'){rwKadoE(c,a.c,u,a.z?t('カードをもらった！'):t('いっぱいなので売った'))}
+  else if(k==='tsukau'){rwKadoE(c,a.c,u,t('{0}が使った',rwNa(G,a.p)))}
+  else if(k==='say'||k==='ita'||k==='hen'||k==='tsuku'||k==='doku'){const Y=k==='doku'?170:122,b=a.w||k==='ita'&&!a.g;c.save();c.translate(180,Y+34);c.scale(pi,pi);rwKami(c,-166,-40,332,82,k==='doku'?'#ffe14a':b?'#ffe3dc':'#fff',b?'#a8321f':'#7a4a2c');if(k==='ita'||k==='hen'||k==='tsuku')rwMotsure(c,-128,4,G.ya.k,T,1.050);else if(k==='doku')rwKan(c,-128,2,1.5);else if(a.i)rwFuda(c,a.i,-130,0,48);else rwKaoE(c,a.p,-128,0,25,b?3:2);
+    const[s,w]=k==='hen'?[t(['小さい もつれっこに戻った','大もつれに変身！','ほどけて 虹色に変身！'][G.ya.k]),t(['ほっと ひと安心','3か月、いたずらが大きくなる','3か月、いい事をしてくれる'][G.ya.k])]:k==='tsuku'?[t('もつれっこが {0}についた！',rwNa(G,a.p)),t('通りすがりに ほかの人へ移せる')]:k==='doku'?[t('{0} 町まるごと！',t(RWM[a.m][0])),t('決算のもうけが2倍')]:[a.s,a.u];rwMo(c,s,32,w?-5:8,19,RWI_,'center',244);if(w)rwMo(c,w,32,21,16,b?'#a8321f':'#7a5a1a','center',244);c.restore()}
+  else if(k==='tsumu'&&me){const q=RW.tr[0],x=rwSx(q.x),y=rwSy(q.y)-70-Math.sin(Math.min(1,u*2)*Math.PI)*26;rwO(c,x,y,24,24,'#fff');rwMono(c,RWM[a.m][3],x,y,.85);azTxt(c,t('名物を積んだ！'),mgsC(x,80,280),y-34,18,'#fff')}
+  else if(k==='katta'&&a.q!=null&&!me){const m=RWN[RWP[a.q].t];azTxt(c,t(a.f?'大きくした！':'買った！'),mgsC(rwSx(m.x),70,290),rwSy(m.y)-76,18,RWC4[G.p[a.p].c])}
+  else if(k==='utsu')azTxt(c,t('もつれっこが {0}へ移った！',rwNa(G,a.b)),180,150,21,'#ffb347')
+  else if(k==='arr')rwToutyaku(c,a,u,T);
+  else if(k==='lot'){const n=rwNagasa(a),v=u/n*14|0,ok=v>=11,m=ok?a.d:a.l[v*5%a.l.length]??a.d;rwKurai(c,'#0b1a2c88');rwKami(c,40,170,280,170,'#fff','#ff5a3c');for(let i=0;i<14;i++)rwO(c,54+i*19.5,184,4,4,(i+(T*8|0))%2&&!calm?'#ffe14a':'#ff5a3c',null);rwMo(c,t('次の目的地は…'),180,212,19,'#7a4a2c');rwMono(c,RWM[m][3],88,274,ok?1.350:1.1);rwMo(c,t(RWM[m][0]),204,288,ok?42:34,ok?'#e03a1c':'#8a7a70','center',176);if(ok)rwMo(c,t('ここから {0}マス',rwDist(m)[G.p[0].at]),204,316,17,RWI_,'center',170)}
+  else if(k==='ev'){const y=112;c.save();c.translate(0,calm?0:Math.max(0,.25-u)*-900);rwKami(c,14,y,332,264);rwEvE(c,a.e.i,30,y+16,T);rwMo(c,t(a.e.na),180,y+200,27,'#a8321f','center',300);rwMo(c,a.s,180,y+234,17,RWI_,'center',304);c.restore()}
+  else if(k==='sho'&&a.l.length){rwKurai(c);azTxt(c,t('がんばり賞'),180,140,32);a.l.slice(0,4).forEach((o,i)=>{const y=166+i*66;if(u<i*.3&&!calm)return;rwKami(c,24,y,312,58);rwKaoE(c,o.i,56,y+29,21,2);rwMo(c,t(o.k),88,y+26,19,'#a8321f','left',150);rwMo(c,t(o.k==='到着王'?'{0}回 到着':'{0}つの町',o.n),88,y+46,14.5,RWI_,'left',120);rwMo(c,'+'+rwYen(o.v),322,y+37,20,RWI_,'right',110)})}
+  else if(k==='ket')rwKessanE(c,a,u,T);else if(k==='fin')rwYusho(c,a,u,T);
+  for(const o of S.fx){c.save();if(o.w)c.translate(rwSx(o.x),rwSy(o.y));else c.translate(o.x,o.y);c.rotate(o.r);if(o.k==='kami'){c.scale(1,Math.cos(o.r*2)*.8+.2);c.fillStyle=o.c;c.fillRect(-4,-3,8,7)}else if(o.k==='sat'){rwQ(c,-9,-5,18,10,1.5,'#a8e0a0','#2f7d3c',1.5);rwO(c,0,0,2.8,2.8,'#fff','#2f7d3c',1.2)}else{rwO(c,0,0,6,6*Math.abs(Math.cos(o.r))+1,'#ffd23f','#a86a00',1.5)}c.restore()}}
+function rwKadoE(c,k,u,s){const e=calm?1:Math.min(1,u*4),y=232+(1-e)*120;rwKurai(c,'#0b1a2c66');rwHikari(c,180,y,RW.wa,'#fff3b033');c.save();c.translate(180,y);c.scale(calm?1:Math.cos((1-e)*3.140),1);rwFuda(c,k,0,0,118);c.restore();azTxt(c,s,180,128,24,'#ffe14a');if(e>=1){c.fillStyle='#33272be8';c.beginPath();c.roundRect(16,322,328,54,14);c.fill();const m=t(RWC[k][1]);rwGyo(c,m,180,m.length>(lang==='en'?36:18)?344:355,16,'#fff',300)}}
+// 到着：町の名物が大きく出て、汽車がすべりこむ
+function rwToutyaku(c,a,u,T){const G=RW.G,f=RWC4[G.p[a.p].c],e=calm?1:Math.min(1,u*3),b=calm?1:1+Math.sin(Math.min(1,u*2.2)*Math.PI)*.22;const g=c.createLinearGradient(0,56,0,500);g.addColorStop(0,'#2f7fd6');g.addColorStop(.62,'#ffd98a');g.addColorStop(1,'#ff9a5a');c.globalAlpha=Math.min(1,u*6);c.fillStyle=g;c.fillRect(-6,85,372,421);c.save();c.beginPath();c.rect(-6,85,372,421);c.clip();rwHikari(c,180,214,T,'#ffffff40');c.restore();c.globalAlpha=1;
+  c.fillStyle='#4e8a52';c.beginPath();c.ellipse(180,452,280,72,0,0,7);c.fill();const R=rnd(a.m+2);for(let i=0;i<9;i++){const h=24+R()*56,x=i*43-6;rwQ(c,x,412-h,34,h+14,2,['#fff3dc','#dbe8f4','#ffd9c0'][i%3],'#4a3a34',1.8);c.fillStyle='#ffc93c';for(let q=0;q<h/17-1;q++)for(const w of[7,20])c.fillRect(x+w,418-h+q*17,7,9)}
+  rwQ(c,-10,414,380,34,2,'#d9c6a4','#5a4030',2);c.fillStyle='#8d6844';for(let i=0;i<20;i++)c.fillRect(i*20-6,424,9,20);c.fillStyle='#55606c';c.fillRect(-6,427,372,4);c.fillRect(-6,438,372,4);
+  c.save();c.translate(180,214);c.scale(b*e,b*e);rwO(c,0,0,76,76,'#fff','#ff6b2c',7);rwMono(c,RWM[a.m][3],0,0,2.450);c.restore();
+  c.save();c.translate(180,116);c.scale(e,e);rwP(c,[[-160,-22],[160,-22],[148,0],[160,22],[-160,22],[-148,0]],'#e8402f');rwMo(c,t('{0}に到着！',t(RWM[a.m][0])),0,11,30,'#fff','center',278);c.restore();
+  for(let i=0,k=0;i<5;i++)if(!G.p.some(p=>p.c===i)||i!==G.p[a.p].c)c.drawImage(tuKaoE(i,k%2?2:4),30+k*80,456-(calm?0:Math.abs(Math.sin(T*6+k++*1.3))*12)+(calm?k++*0:0),42,42);
+  rwKisha(c,-90+Math.min(1,u*1.3)*262,430,G.p[a.p].c,1,T,{s:1.5,run:u<.77,kao:2});
+  if(u>.45){rwKami(c,60,302,240,a.b.length?84:62,'#fffaf0',RWCD[G.p[a.p].c]);rwMo(c,t('{0}へ お礼金',rwNa(G,a.p)),180,325,16,'#7a4a2c','center',220);const s=a.b.reduce((x,y)=>x+y[1],0),v=Math.min(1,(u-.45)/.7);rwMo(c,'+'+rwYen(Math.round((a.v+s)*v/10)*10),180,353,27,'#d8321a','center',220);if(a.b.length){a.b.forEach(([m],i)=>rwMono(c,RWM[m][3],84+i*25,370,.4));rwMo(c,t('名物の分 +{0}',rwYen(s)),290,376,14.5,RWI_,'right',128)}}}
+// 決算：棒がのびて、そのあと総資産の線
+function rwKessanE(c,a,u,T){const G=RW.G,pg=u<(RW.au?2:4.5)?0:1,U=pg?u-(RW.au?2:4.5):u;c.fillStyle='#24305c';c.fillRect(-6,56,372,450);rwHikari(c,180,150,T,'#ffffff0c');azTxt(c,pg?t('みんなの総資産'):t('{0}年目の決算',(G.m/12|0)+1),180,100,30);
+  if(!pg){const M=Math.max(1,...a.a.map(o=>o.s));a.a.forEach((o,i)=>{const y=122+i*88,v=calm?1:mgsC(U*.9-i*.25,0,1);rwKami(c,12,y,336,80,i?'#fffaf0':'#fff0b8');rwKaoE(c,i,44,y+40,22,v>=1&&o.s===M?2:0);rwMo(c,rwNa(G,i),74,y+28,17,RWI_,'left',90);rwMo(c,'+'+rwYen(o.s*v),336,y+30,24,'#d8321a','right',150);let x=74;const W=262*v*o.s/M,q=Object.entries(o.k).sort((A,B)=>B[1]-A[1]);c.fillStyle='#e6dccb';c.fillRect(74,y+42,262,22);for(const[k,z]of q){const w=W*z/o.s;c.fillStyle={k:'#ff8a3c',s:'#f25f5c',f:'#7f92a8',y:'#9a72d8',n:'#5cb85c',a:'#35a8e0'}[k];c.fillRect(x,y+42,w,22);if(w>34&&v>=1)rwMo(c,t(RWCAT[k]),x+w/2,y+58,14.5,'#fff','center',w-4);x+=w}c.strokeStyle=RWI_;c.lineWidth=2;c.strokeRect(74,y+42,262,22)})}
+  else{const h=a.h.length>49?a.h.filter((_,i)=>i%3===0||i===a.h.length-1):a.h,M=Math.max(...h.flat())*1.080,m=Math.min(0,...h.flat());rwKami(c,12,116,336,216);const X=i=>30+i/(h.length-1)*276,Y=v=>312-(v-m)/(M-m)*176;c.strokeStyle='#e2d6c2';c.lineWidth=1.5;c.beginPath();for(let i=0;i<5;i++){c.moveTo(28,136+i*44);c.lineTo(332,136+i*44)}c.stroke();const n=mgsC(U*.8,0.05,1)*(h.length-1);for(const i of[3,2,1,0]){c.strokeStyle=RWCD[G.p[i].c];c.lineWidth=i?4:6;c.lineCap=c.lineJoin='round';c.beginPath();let x=0,y=0;for(let k=0;k<=Math.ceil(n);k++){const f=Math.min(k,n),b=Math.floor(f),e=Math.min(h.length-1,b+1);x=X(f);y=Y(h[b][i]+(h[e][i]-h[b][i])*(f-b));k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.strokeStyle=RWC4[G.p[i].c];c.lineWidth=i?2:3;c.stroke();rwKaoE(c,i,x+6,y,i?12:15,0)}
+    a.ato.forEach((i,k)=>{const x=14+k%2*170,y=344+(k>>1)*56,o=a.mae.indexOf(i);rwKami(c,x,y,162,50,i?'#fffaf0':'#fff0b8');rwMo(c,t('{0}位',k+1),x+30,y+32,19,'#a8321f','center',40);rwKaoE(c,i,x+66,y+25,16,k?0:2);rwMo(c,rwYen(rwShi(G,i)),x+152,y+24,16,RWI_,'right',66);if(o!==k)rwMo(c,o>k?'▲':'▼',x+146,y+42,14,o>k?'#d8321a':'#3f7fc0')})}}
+// 最後：表しょう台。4位から順に出て、1位で紙ふぶき
+function rwYusho(c,a,u,T){const G=RW.G,w=a.j[0]===0,g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#1c1a4e');g.addColorStop(.6,'#7a3f9c');g.addColorStop(1,'#ff9a5a');c.fillStyle=g;c.fillRect(-6,-6,372,512);rwHikari(c,180,170,T,'#ffe14a2e');for(let i=0;i<24;i++)rwKira(c,i*61%360,20+i*37%180,2+(calm?1:Math.abs(Math.sin(T*2+i))*4),'#fff8d0');
+  const v=RW.au?u*2:u,P=[[180,250,104,150],[70,296,96,104],[290,322,96,78]];c.fillStyle='#4a2a5e';c.fillRect(-6,398,372,110);
+  [2,1,0].forEach(k=>{const i=a.j[k],[x,y,W,H]=P[k],on=calm||v>[2,1.3,.6][k];const e=calm?1:mgsC((v-[2,1.3,.6][k])*4,0,1);rwQ(c,x-W/2,y,W,H+8,4,['#ffd23f','#dfe6ee','#e09a5a'][k],RWI_,2.5);c.fillStyle='#ffffff44';c.fillRect(x-W/2+4,y+4,W-8,8);rwMo(c,t('{0}位',k+1),x,y+38,26,RWI_);if(!on)return;const j=calm?0:Math.abs(Math.sin(T*(k?3:5)+k))*(k?4:12);rwKisha(c,x+(k?0:4),y-4-(1-e)*220-j,G.p[i].c,k===2?-1:1,T,{s:k?1.050:1.420,kao:k===2?4:2});if(!k)rwKan(c,x-16,y-104-j-(1-e)*220,1.250);rwMo(c,rwNa(G,i),x,y+60,17,RWI_,'center',W-8);rwMo(c,rwYen(rwShi(G,i)),x,y+(k?77:84),k?14:18,'#a8321f','center',W-8)});
+  const l=a.j[3];rwKami(c,64,414,232,48,'#fffaf0','#5a4a6a');rwMo(c,t('{0}位',4),96,445,18,'#7a5a4a','center',44);rwKaoE(c,l,136,438,17,1);rwMo(c,rwNa(G,l),158,444,16,RWI_,'left',60);rwMo(c,rwYen(rwShi(G,l)),286,444,15,'#a8321f','right',72);if(calm||v>2.1){c.save();c.translate(180,66);const s=calm?1:1+Math.max(0,2.350-v)*2;c.scale(s,s);azTxt(c,w?t('あなたの優勝！'):t('{0}の優勝！',rwNa(G,a.j[0])),0,0,w?42:34);c.restore();if(!w)azTxt(c,t('あなたは{0}位',a.j.indexOf(0)+1),180,98,20,'#fff')}if(!calm&&RW.fx.length<70&&v>2)rwFubuki(3);}
+// ---- はじめの画面 ----
+function rwMenu(c){const S=RW,T=S.wa;c.drawImage(rwMenuE(),0,0,360,500);const x=calm?180:((T*46)%520)-80;rwKisha(c,x,202,S.me,1,T,{s:1.250,run:1,ni:[RWI('青森'),RWI('大阪'),RWI('東京')],kao:2});c.save();c.translate(180,66);c.rotate(-.03);const n=t('くつ鉄道');c.font='56px '+FONT;c.textAlign='center';c.lineJoin='round';c.strokeStyle='#5a2a1a';c.lineWidth=16;c.strokeText(n,0,14,320);c.strokeStyle='#fff';c.lineWidth=8;c.strokeText(n,0,14,320);c.fillStyle='#ff5a2c';c.fillText(n,0,14,320);c.restore();rwFukidashi(c,t('名物を積んで、日本を回ろう'),180,116);
+  rwKami(c,10,226,340,264);rwMo(c,t('だれで走る？'),180,254,17,'#7a4a2c');for(let i=0;i<5;i++){const X=52+i*64,e=S.me===i;S.bt.push({x:X-29,y:262,w:58,h:58,f:()=>{S.me=i;S.mt=40}});rwQ(c,X-27,263,54,54,14,e?'#ffe14a':'#fff',e?'#ff6b2c':'#b99a78',e?4:2);c.drawImage(tuKaoE(i,e?2:0),X-22,268-(e&&!calm?Math.abs(Math.sin(T*4))*4:0),44,44)}
+  const s=S.sv;if(s){rwB(c,24,330,312,54,t('続きから')+'  '+t('{0}年目',(s.m/12|0)+1)+' '+t('{0}月',rwTsuki(s)),()=>rwHajimeru(s),{c:'#4fae6a',g:'#26703c',z:21});rwMo(c,t('新しく始める（続きは消える）'),180,404,15,'#7a4a2c');[1,3,10].forEach((y,i)=>rwB(c,24+i*106,412,100,52,t('{0}年',y),()=>rwEraNen(y),{z:23}))}
+  else{rwB(c,24,330,312,60,'',()=>rwEraNen(1),{});rwMo(c,t('{0}年',1),92,370,28,'#fff');rwMo(c,t('約6分。ランキングにのる'),226,367,17,'#fff','center',206);[3,10].forEach((y,i)=>{rwB(c,24+i*160,402,152,56,'',()=>rwEraNen(y),{c:'#3f9ff5',g:'#1f5f9c'});rwMo(c,t('{0}年',y),100+i*160,426,22,'#fff');rwMo(c,t(i?'じっくり 約55分':'約20分'),100+i*160,447,15,'#fff','center',140)});rwYubi(c,318,378)}
+  rwMo(c,t('途中でやめても、続きから遊べる'),180,481,14.5,'#7a4a2c')}
+let RWMZ;const rwMenuE=()=>RWMZ||=m2Kami(360,500,c=>{mgsSora(c,'#58c0f5','#c9efff','#fff1c9');const R=rnd(3);for(const[x,y,s]of[[60,130,.7],[300,60,.8],[210,146,.5]])mgsKumo(c,x,y,s,'#ffffffdd');rwYama(c,{k:'fuji',x:262,y:176,s:1.7,r:0},0);for(let i=0;i<14;i++)rwKiE(c,{k:'ki',x:i*28+R()*10,y:182+R()*6,s:1.2+R()*.4,r:R()},0);c.fillStyle='#8fd070';c.fillRect(0,186,360,320);rwQ(c,-10,194,380,22,2,'#d9c6a4','#5a4030',2);c.fillStyle='#8d6844';for(let i=0;i<24;i++)c.fillRect(i*16,198,7,14);c.fillStyle='#55606c';c.fillRect(0,200,360,3);c.fillRect(0,207,360,3)});
+MGS.tt={na:'くつ鉄道',se:'サイコロで日本一周。名物を届けて、お店を買おう',h:0,by:165,
+  hajime(){rwTsukuru();azS('gt');mgsD.l=0;Object.assign(RW,{st:'menu',G:null,g:null,a:null,me:RW.me??0,mt:12,wa:0,bt:[],osi:null,pt:null,sv:rwAru(),fx:[],pop:[]});if(RW.sv)RW.mt=40},
+  step(d){if(Number.isFinite(d))rwStep(d)},tap(x,y){if(!Number.isFinite(x+y))return;RW.osi=[x,y];RW.dn=[x,y]},hanasu(x,y){const d=RW.dn,m=RW.pt?.mo;RW.osi=null;RW.dn=null;if(MG.pt.size<2)RW.pt=null;if(!d||!Number.isFinite(x+y)||m||Math.hypot(x-d[0],y-d[1])>16)return;rwOsu(x,y)},
+  // スペースキー：いちばん大事なボタン
+  osu(){const S=RW;S.sw=1;if(S.st==='menu')return S.sv?rwHajimeru(S.sv):rwEraNen(1);if(S.au){S.au=0;S.tt=0;return}if(rwOne()){const w=S.a.w;if(S.hk||S.zen){S.hk=S.zen=0;return}rwErabi(w==='move'?S.mv?S.mv.n:S.os:w==='who'?rwKangae(S.G,0,S.a):w==='town'?rwKangae(S.G,0,S.a):null)}else S.tap=1},
+  draw(c){if(RW.st!=='menu'&&RW.G){const k=RW.a?.k;if(k!=='ket'&&k!=='fin')rwChizuGa(c)}},hud(c){if(RW.osi&&!MG.pt.size)RW.osi=null;rwUi(c)},
+  kekka(){const G=RW.G;if(!G)return t('{0}点',MG.s);return t('{0}位',rwJun(G).indexOf(0)+1)+'　'+t('{0}点',MG.s)}};
+mnTsuika('tt','<path fill="#8fd070" d="M2 27h40v7H2z"/><path fill="#ff6f5e" d="M6 26V9l8-1 5 5 9 4 8 3 2 6z"/><path fill="#fff" d="M5 23h34v5H5z"/><path fill="#4c5563" d="M25 16V7h6v11z"/><circle cx="13" cy="30" r="4" fill="#ffd23f"/><circle cx="23" cy="30" r="4" fill="#ffd23f"/><circle cx="33" cy="30" r="4" fill="#ffd23f"/>');
 // ---- ミニゲームの1日の回数 ----  12/30 0:57 会長「1日遊べる回数を制限して、一定まで遊んだら広告を見ないと遊べないように」
 // MNF=1日に無料で遊べる回数（全部のミニゲームの合計）、MNA=広告1回で増える回数。「広告なし」を買った人は広告を見せずに何回でも。今日の勝負・ガチャ・UFOは数えない
 // 数は kutsu_mise の nd（日付）nn（遊んだ数）nt（広告で増えた数）。引き継ぎコードでも一緒に移る
@@ -4184,7 +5228,7 @@ function phE(now=0){phId=0;if(!PH_ON||!$('mn').classList.contains('on'))return;c
 // ---- ゲームごとの住所 ----  12/30 3:12 会長「別の住所があって、これ全部オーバーチュアのホームページに載せといてほしい」
 // omt-inc.com/game/kutsu-race/ などの小さなページ（道具/住所を作る.py が作る）が、この画面を読みこんで KUTSU_G にゲームの名前を入れる。…/?g=re でも同じ物が開く
 // 記録・ポイント・1日の回数は、くつタワーと同じ物を使う。ここに足したら 道具/住所を作る.py を走らせる
-const IES={re:'kutsu-race',bo:'kutsu-daibouken',sei:'kutsu-seijin',kya:'kutsu-catch',awa:'sayu-soroe',to:'kutsu-tobashi',ju:'kutsu-jump',ga:'kutsu-gattai',hk:'hako-kuzushi',tu:'kutsu-tsunagi',ta:'kutsu-tataki',si:'kutsu-shiwake',da:'tencho-miteru',mi:'kutsu-migaki'};
+const IES={re:'kutsu-race',bo:'kutsu-daibouken',sei:'kutsu-seijin',kya:'kutsu-catch',awa:'sayu-soroe',to:'kutsu-tobashi',ju:'kutsu-jump',ga:'kutsu-gattai',hk:'hako-kuzushi',tu:'kutsu-tsunagi',ta:'kutsu-tataki',si:'kutsu-shiwake',da:'tencho-miteru',mi:'kutsu-migaki',tt:'kutsu-tetsudo'};
 const IE={k:''},ieG=()=>typeof KUTSU_G==='string'?KUTSU_G:new URLSearchParams(location.search).get('g')||'';
 function ieE(){const k=IE.k,h=omY().mh[k]||0;$('iet').textContent=t(MGS[k].na);$('iet').style.fontSize=`min(${Math.min(15,88/t(MGS[k].na).length*(lang==='en'?1.7:1))}vw,60px)`;document.title=t(MGS[k].na);$('ies').textContent=t(MGS[k].se);$('ieb').textContent=h?t('ベスト {0}点',h):'';mnE();$('ien').textContent=$('mnr').textContent}
 {const v0=view,a0=arrive,s0=$('mnx').onclick;
