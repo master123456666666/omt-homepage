@@ -126,6 +126,13 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 @media(max-height:705px){#start.hon #hon canvas{display:none}#start.hon #hon button{min-height:44px;padding:2px}#start.hon #rto li:nth-child(n+2){display:none}}
 @media(max-height:610px){#start.hon #hmb{display:none}}@media(max-height:548px){#start.hon #rt{display:none}}
 @media(min-width:361px) and (max-height:565px){#start.hon #gcb,#start.hon #ufb{min-height:46px;padding:1px 0}#start.hon #gcb svg,#start.hon #ufb svg{height:22px}#start.hon #ufb{bottom:calc(100% + 59px)}}
+/* くつパーティーの最初の画面（ミニゲームの一覧 #mn を、別のゲームの顔にする） */
+#phd[hidden]{display:none}#mn.ph{background:linear-gradient(#ffb03a,#ff7a4d 46%,#e8508a);padding:0 14px 16px;gap:10px;display:none;overflow-y:auto;align-content:start}#mn.ph.on{display:flex;flex-direction:column}#mn.ph>*{flex:none}
+#mn.ph .gh{order:0;display:flex;justify-content:flex-end;min-height:46px;margin:10px 0 0}#mn.ph .gh h2{display:none}#mn.ph #mnx{position:absolute;top:10px;left:12px;min-height:44px;margin:0;padding:0 16px;font-size:17px;border-radius:22px;background:#17364ab0;color:#fff;box-shadow:none}
+#mn.ph #phd{order:1;text-align:center}#phc{position:static;display:block;width:100%;max-width:400px;height:auto;margin:-6px auto 4px}#phg{width:100%;min-height:78px;border-radius:16px;background:var(--y);color:var(--ink);box-shadow:0 6px 0 #0005;padding:8px}#phg:active{transform:translateY(3px);box-shadow:0 3px 0 #0005}#phg b{display:block;font-weight:400;font-size:29px;line-height:1.2}#phg small{display:block;font-size:min(14px,3.6vw)}#phd h3{font-weight:400;font-size:21px;margin:18px 0 0;text-align:left;text-shadow:0 2px 0 #0004}
+#mn.ph #mnr{order:2;color:#fff;font-size:15px;margin:-6px 0 0;text-align:left}#mn.ph #mnl{order:3;overflow:visible;padding:0;grid-template-columns:1fr 1fr;gap:10px}#mn.ph #mjb{order:4;margin-top:4px;background:#fff}#mn.ph #mna{order:5;font-size:13px;opacity:1}
+#mn.ph #mnl button{grid-template-columns:1fr;justify-items:center!important;align-content:center;text-align:center;gap:2px;min-height:112px!important;border-radius:16px;padding:8px 4px!important}#mn.ph #mnl b{font-size:min(18px,4.5vw);line-height:1.2}#mn.ph #mnl small{display:none}#mn.ph #mnl svg{width:58px!important;height:46px!important}
+#mn.ph #mnp{color:#fff;text-shadow:0 2px 0 #0005}#mn.ph #mnk_ga,#mn.ph #mnk_tu{order:-1}#mn.ph #mnl #mnk_kyou{order:1;grid-column:1/-1;min-height:92px!important}
 #rt{display:block;color:#fff;margin:12px auto 0;width:min(78vw,290px);padding:7px 14px 8px;border-radius:12px;background:#0d3f63e0;text-shadow:none;font-size:17px;line-height:1.25}#rt[hidden]{display:none}#rth,#rtm{font-size:14px;color:var(--y);float:left}#rtm{float:right;color:#fff}#rt ol{clear:both}#rt:active{transform:translateY(2px)}#rt ol{list-style:none;margin:0;padding:0;text-align:left}#rt li{display:grid;grid-template-columns:44px 1fr auto;padding:1px 0}#rt li.now{color:var(--y)}#rt li:nth-child(n+4):not(.now){display:none}#rt b{font-weight:400}#rt li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-height:700px){#rt{margin-top:7px;font-size:15px;padding:5px 12px}#rth,#rtm{font-size:12px}#rt li:nth-child(n+4){display:none}}
 /* 結果の数字の横に置く写真の札。下の「挑戦状を送る」を押し下げない高さにする */
 #shot[hidden]{display:none}#shot{padding:0;width:80px;font-size:13px;line-height:1.3;display:grid;justify-items:center;align-content:center;gap:5px}#shot canvas{position:static;width:66px;height:117px;border:3px solid #fff;border-radius:3px;rotate:3deg;box-shadow:0 4px 0 #0006}#shot:active canvas{transform:translateY(3px)}#shot:disabled{opacity:.6}
@@ -224,6 +231,7 @@ h1.zh{-webkit-text-stroke:0;text-shadow:0 .05em 0 #1b1b1b;font-size:clamp(60px,2
 <section class="ov" id="dr" aria-labelledby="drh"><h2 id="drh" data-t="買った物を戻す">買った物を戻す</h2><div class="dsc"><p data-t="スマホを変えた時や、道具が届かない時に使います。">スマホを変えた時や、道具が届かない時に使います。</p><label for="drc" data-t="注文の確認メールにある「確認番号」">注文の確認メールにある「確認番号」</label><input id="drc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><p id="drm" role="status"></p></div><div class="dsb"><button id="drx" data-t="戻る">戻る</button><button id="drk" class="y" data-t="戻す">戻す</button></div></section>
 <section class="ov" id="pa"><canvas id="pac" width="720" height="1000"></canvas><div id="pab"><button id="pan"></button><button id="pax" data-t="← やめる">← やめる</button></div></section>
 <div id="mgt" hidden></div><div id="hon" hidden><button id="honp"><canvas width="228" height="76"></canvas><span data-t="くつパーティー">くつパーティー</span></button><button id="honga"><canvas width="152" height="76"></canvas><span data-t="くつ合体">くつ合体</span></button><button id="hontu"><canvas width="152" height="76"></canvas><span data-t="くつつなぎ">くつつなぎ</span></button></div>
+<div id="phd" hidden><canvas id="phc" width="720" height="440"></canvas><button id="phg"><b data-t="4人で勝負">4人で勝負</b><small data-t="サイコロとミニゲームで、明治通り店を目指す">サイコロとミニゲームで、明治通り店を目指す</small></button><h3 data-t="1人で遊ぶ">1人で遊ぶ</h3></div>
 <button id="shot" hidden data-a="写真を送る" aria-label="写真を送る"><canvas></canvas><span data-t="写真">写真</span></button>
 <section class="ov" id="os" role="dialog" aria-labelledby="ost"><b id="osb2" aria-hidden="true"></b><div id="osp"><img alt="" id="os1"><img alt="" id="os2"><img alt="" id="os3"></div><div id="osq" hidden><button id="oq1"></button><button id="oq2"></button></div><div id="osl" hidden></div><span id="osr" data-t="広告">広告</span><div id="osc" role="timer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle cx="22" cy="22" r="19" id="osw"/></svg><b id="osn"></b></div><button id="osx" hidden aria-label="閉じる" data-a="閉じる"><svg viewBox="0 0 40 40"><path d="M10 10l20 20M30 10 10 30"/></svg></button><div id="osb"><p id="osd"></p><h2 id="ost">CANVAS CHAOS</h2><p id="osm"></p><a id="osa" target="_blank" rel="noopener" >詳しく見る</a><button id="osk" hidden data-t="広告をなくす">広告をなくす</button></div></section>
 <div id="tmf" aria-hidden="true"></div>
@@ -645,6 +653,7 @@ const WORDS={
 'サイコロを振る':["Roll the dice","掷骰子"],'{0}回戦':["Round {0}","第{0}回合"],'{0}の番':["{0}'s turn","轮到{0}"],'2マス進む！':["Forward 2!","前进2格！"],'2マス戻る…':["Back 2…","后退2格…"],'入れかわり！':["Swap places!","交换位置！"],
 '次のゲームは…':["Next game…","下一个游戏…"],'ゲームを始める':["Start game","开始游戏"],'45秒で、点の高い順に進む':["45 seconds. Top scores move ahead","45秒内按得分前进"],'ゲームの結果':["Game results","游戏结果"],'+{0}マス':["+{0}","+{0}格"],'道に戻る':["Back to the board","回到路上"],'結果を見る':["See results","查看结果"],
 '{0}の勝ち！':["{0} wins!","{0}获胜！"],'あなたの優勝！':["You win the party!","你是冠军！"],'もう一回遊ぶ':["Play again","再玩一次"],'おわる':["Finish","结束"],'あと{0}秒':["{0}s left","还剩{0}秒"],
+'4人で勝負':["4-player match","4人对战"],'サイコロとミニゲームで、明治通り店を目指す':["Dice and mini games. Race to the Meiji-dori store","掷骰子玩小游戏，冲向明治通店"],'1人で遊ぶ':["Play solo","单人游戏"],'← くつタワー':["← Shoe Tower","← 叠鞋塔"],'ミニゲームもここ':["Mini games here","小游戏也在这里"],
 'いまのランキング':["Ranking now","现在的排名"],
 'ハードのランキング':["Hard ranking","困难排名"],
 'これ、\n耐えた。':["This one\nheld.","这只\n撑住了。"],
@@ -2706,6 +2715,22 @@ $('pac').onclick=e=>{if(PTY.st!=='era')return;const r=$('pac').getBoundingClient
   $('honp').onclick=ptyHiraku;$('honga').onclick=()=>mnAsobu('ga');$('hontu').onclick=()=>mnAsobu('tu');
   const honE=()=>{const f=(i,a)=>{const c=$(i)?.querySelector?.('canvas')?.getContext('2d');if(!c)return;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,120,40);a(c)};f('honp',c=>[0,1,2,3].forEach(i=>ptyKao(c,i,16+i*27,20,17,i%2?0:2)));f('hontu',c=>[3,3,4].forEach((k,i)=>ptyKao(c,k,15+i*23,20,15,2)));f('honga',c=>{for(const[i,x,y,r]of[[3,18,24,14],[2,52,19,19]]){c.fillStyle=TUK[i][1];c.strokeStyle=TUK[i][2];c.lineWidth=2.5;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();azPic(c,azS(TUK[i][0]),x,y,0,0,r*1.6/SW)}})};
   lobby=()=>{l0();const on=PA_ON&&!chal;$('hon').hidden=!on;$('start').classList.toggle('hon',on);if(on){honE();setTimeout(honE,900)}}}
+// ---- くつパーティーを別のゲームにする ----  12/30 2:23 会長「もう一個別ゲームみたいなの作って…その中にバンバン入れても」・2:24「（くつタワーは）1個前のバージョンの方がいい」
+// くつタワーの最初の画面は、3つの入口を足す前の形に戻す。ミニゲームの一覧を、くつパーティーの最初の画面にする。…/?g=party で、いきなりこちらが開く
+// 12/30 2:28 会長「本番に出していいよ」。false にすると、入口3つの形に戻る
+let PH_ON=true;
+const PHC=[4,2,0,1,3];let phId=0;
+function phE(now=0){phId=0;if(!PH_ON||!$('mn').classList.contains('on'))return;const c=$('phc').getContext('2d'),T=calm?0:now/1e3;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,360,220);
+  c.fillStyle='#fff3';for(let i=0;i<12;i++){c.beginPath();c.moveTo(180,150);c.arc(180,150,300,i*Math.PI/6+T*.12,(i+.5)*Math.PI/6+T*.12);c.fill()}
+  for(let i=0;i<22;i++){c.fillStyle=['#ffe14a','#5cc8f2','#79d38c','#fff','#c3a4ff'][i%5];c.fillRect((i*83)%352,(i*47+T*22)%214,6,9)}
+  [0,4,1,3,2].forEach(k=>{const x=180+(k-2)*63,m=k===2,r=m?42:32-(k%4?0:2);ptyKao(c,PHC[k],x,(m?166:174)-(calm?0:Math.abs(Math.sin(T*3+k*.9))*9),r,k%2?0:2)});
+  azTxt(c,t('くつパーティー'),180,92,50,'#ffe14a',340);if(!calm)phId=requestAnimationFrame(phE)}
+{const v0=view,a0=arrive,e0=mnE,k0=$('pax').onclick,l0=lobby,sp=$('kygo').children;$('mn').append($('phd'));$('phg').onclick=ptyHiraku;
+  const na=()=>{$('mn').classList.toggle('ph',PH_ON);$('phd').hidden=!PH_ON;if(!PH_ON)return;PA_ON=false;const f=(e,s)=>{if(e){e.dataset.t=s;e.textContent=t(s)}};f(sp[0],'くつパーティー');f(sp[1],'ミニゲームもここ');f($('mnx'),'← くつタワー')};
+  lobby=()=>{na();l0()};mnE=()=>{na();e0()};
+  view=v=>{v0(v);if(v==='mn'&&PH_ON){$('mn').scrollTop=0;if(!phId)phE(performance.now());setTimeout(()=>{if(calm)phE()},900)}};
+  $('pax').onclick=()=>{k0();if(PH_ON)mnHiraku()};
+  arrive=()=>{a0();if(PH_ON&&!chal&&new URLSearchParams(location.search).get('g')==='party')mnHiraku()}}
 // ---- 最初の画面のランキング ----  上の3人と、自分。順位の出し方は結果の画面（board）と同じ物を借りる
 {const l0=lobby,b0=board;
   const top=()=>{if(mode!=='start')return;const on=!chal&&(!!srv||others.length>0);$('rt').hidden=!on;if(!on)return;
