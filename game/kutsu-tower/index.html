@@ -3078,7 +3078,7 @@ function dkSusumu(d){const P=dkOsu(),D=DK,x0=D.x,z0=D.z;D.st-=d;let v=0;if(D.su>
   if(P&&to!=null&&D.v>0&&!D.sk||D.kabe&&P)D.x+=mgsC(to-D.x,-yk*d,yk*d);D.x=mgsC(D.x,-DKW+10,DKW-10);
   for(const o of D.o){if(o.z>z0+60)break;if(o.z<z0-30)continue;if(dkKata(o)&&dkIru(o,D.x)){if(z0<=o.z-15&&z>o.z-16){z=Math.max(z0,o.z-16);if(!(D.bu>0)&&!o.g&&D.v>50){o.g=1;D.v=0;D.st=.18;o.yu=.4;dkMoji(t('ごつん！'),'#fff',.6);mgOto(150,.12,'square',.1);const w=D.w.find(w=>w.st==='kz'&&w.n<4&&w.ev!=='ha');if(w){w.n++;w.po=.5}}D.bu=.5;D.kabe=o}else if(z>o.z-15.9&&z<o.z+12)D.x=o.x+(x0<o.x?-1:1)*(o.hw+13)}
     if(!dkKata(o)&&!o.d&&(o.t==='co'||o.t==='ku'||o.t==='ai')){const R=dkNin()?70:o.t==='ai'?33:27;if(Math.abs(o.x-D.x)<R&&Math.abs(o.z-z)<(dkNin()?40:16))dkTotta(o)}else dkFumu(o,d)}
-  if(D.z>=z0)D.z=z;if(D.sc){D.mv=0;return}const m=(Math.abs(D.z-z0)+Math.abs(D.x-x0)*.6)/d>14&&D.z>=z0;if(m){if(!D.mv)D.ru=0;D.ru+=D.z-z0;D.ph+=(D.z-z0)*.062;if((D.as=(D.as||0)+D.z-z0)>26){D.as=0;mgOto(D.ab^=1?210:236,.025,'triangle',.035)}}else if(D.mv){D.tm=MG.T;D.pz=1+mgI(3);D.hz=.2}D.mv=m?1:0;
+  if(D.z>=z0)D.z=z;if(D.sc){D.mv=0;return}const m=(Math.abs(D.z-z0)+Math.abs(D.x-x0)*.6)/d>14&&D.z>=z0;if(m){if(!D.mv)D.ru=0;D.ru+=D.z-z0;D.ph+=(D.z-z0)*.062;if((D.as=(D.as||0)+D.z-z0)>26){D.as=0;mgOto((D.ab^=1)?210:236,.025,'triangle',.035)}}else if(D.mv){D.tm=MG.T;D.pz=1+mgI(3);D.hz=.2}D.mv=m?1:0;
   if(D.z>D.mx){const a=D.mx/DKI|0;D.mx=D.z;MG.s+=((D.z/DKI|0)-a)*(dkNin()?2:1)}
   if(D.nk&&P){D.nk=0;D.nin=5;dkMoji(t('しのびモード！'),'#d9b8ff',1.2);mgsNaru([0,7,12,19],60);mgsPun(180+D.x,DKP-50,'#b184ff',22);if(!calm)MG.sh=.12}}
 // 一緒に進む2人。見られた時に、うっかり動いて転がって戻る
@@ -7147,7 +7147,7 @@ function tuHanasu(){const c=TUG.c;TUG.c=[];if(TUG.st!=='on'||c.length<3||!c.ever
   if(n>=6){if(n>=8)TUG.ki={k:e.k,n,l:1.1,l0:1.1};else TUG.ms=[t('{0}つなぎ！',n),1.1];if(n>=8)MG.sh=.2;buzz(40+n*4)}}
 // 特別な箱：-1 は爆弾（まわりを消す） -2 は虹（いちばん多い靴を全部消す）
 function tuHako(o){if(!tuAru(o)&&!o.bo)return;o.bo=0;let l;if(o.k===-1)l=TUG.l.filter(q=>q!==o&&tuAru(q)&&(q.x-o.x)**2+(q.y-o.y)**2<82*82);else{const n=[0,0,0,0,0];for(const q of TUG.l)if(q.k>=0&&tuAru(q))n[q.k]++;const k=n.indexOf(Math.max(...n));l=TUG.l.filter(q=>q.k===k)}
-  o.kt??=0;TUG.wv.push([o.x,o.y,.4,o.k===-1?'#ff6b2c':'#fff']);MG.sh=.25;buzz(70);mgOto(o.k===-1?90:180,.3,'sawtooth',.13);tuKesu(l,1)}
+  o.kt??=0;o.no??=0;TUG.wv.push([o.x,o.y,.4,o.k===-1?'#ff6b2c':'#fff']);MG.sh=.25;buzz(70);mgOto(o.k===-1?90:180,.3,'sawtooth',.13);tuKesu(l,1)}
 function tuMazeru(j){if(TUG.end||!j&&TUG.mz>0)return;if(!j)TUG.mz=6;TUG.c=[];for(const o of TUG.l){if(!tuAru(o))continue;o.px=o.x+mgR(-9,9);o.py=o.y+mgR(4,14)}const l=TUG.l.filter(o=>o.k>=0&&tuAru(o));for(let i=l.length-1;i>0;i--){const q=mgI(i+1);[l[i].k,l[q].k]=[l[q].k,l[i].k]}for(const o of l)o.z=.18;MG.sh=.15;mgOto(220,.18,'triangle',.12)}
 function tuWaza(){if(TUG.g<TUH||TUG.end||TUG.st!=='on')return;TUG.g=0;TUG.c=[];TUG.wa=1.1;const k=TUG.ai,L=TUG.l.filter(tuAru);m2Fan();buzz([30,20,60]);
   if(k===0){const y=TUF-150;TUG.ob=[y,.55];tuKesu(L.filter(o=>Math.abs(o.y-y)<46).sort((a,b)=>a.x-b.x),1)}
@@ -8040,7 +8040,9 @@ function arrive(){const p=new URLSearchParams(location.search),m=/^([0-9a-z]{1,6
   if(m){const seed=parseInt(m[1],36),s=parseInt(m[3],36),pool=fromMask(big36(m[2]));if(seed<2**31&&pool.length>=5&&s>0&&s<1e5)chal={seed,pool,s,n:cut(p.get('n')),r:+p.get('r')||0,ex:(p.get('e')||'').split('.').filter(Boolean).map(Number)}}
   lobby();if(WEB&&/^[a-z2-9]{6}$/.test(p.get('b')||'')){inv=p.get('b');vs(t('対戦の誘い'),t('1つの塔に、交代で積む'),'vsj','vsc')}}
 
-function beep(f,d,type,vol){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(f<200?.5:1.02),t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}
+// 音の数がおかしい時は、鳴らさないだけにする（12/31 くつつなぎが「時間です！」のあと、音の誤りで固まった）。試験では otoNg が誤りを知らせる
+let otoNg=()=>{};
+function beep(f,d,type,vol){if(!sound||!ac)return;if(!(f>0&&f<1/0&&d>0&&d<1/0&&vol>=0&&vol<1/0))return otoNg(f,d,vol);const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(f<200?.5:1.02),t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}
 
 // ---- 絵 ----
 let amE=0,amD=1;   // 台風の雨の濃さと向き
